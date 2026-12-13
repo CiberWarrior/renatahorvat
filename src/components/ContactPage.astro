@@ -121,7 +121,7 @@ const whatsappUrl = getWhatsappUrl(locale);
               <label for="message" class="mb-1.5 block text-sm font-medium text-ink">{c.messageLabel} <span class="text-allele">*</span></label>
               <span id="message-counter" class="text-xs text-ink-soft">0 / 1000</span>
             </div>
-            <textarea id="message" name="message" maxlength="1000" rows="6" class="w-full rounded-md border border-rule bg-paper px-4 py-3 text-ink placeholder:text-ink-soft/70 focus:border-sci focus:outline-none focus:ring-2 focus:ring-sci/20 resize-y" placeholder={c.messagePlaceholder} aria-describedby="message-error"></textarea>
+            <textarea id="message" name="message" maxlength="1000" rows="6" class="w-full scroll-mt-28 rounded-md border border-rule bg-paper px-4 py-3 text-ink placeholder:text-ink-soft/70 focus:border-sci focus:outline-none focus:ring-2 focus:ring-sci/20 resize-y" placeholder={c.messagePlaceholder} aria-describedby="message-error"></textarea>
             <div id="message-error" class="mt-1 hidden text-sm text-red-700" role="alert"></div>
           </div>
 
@@ -429,6 +429,12 @@ const whatsappUrl = getWhatsappUrl(locale);
             buttonLoader?.classList.add('hidden');
           }
         });
+
+        // Prefill when a page links here with ?message= (MeetFlow demo button).
+        const presetMessage = new URLSearchParams(window.location.search).get('message');
+        if (presetMessage && messageInput && !messageInput.value.trim()) {
+          messageInput.value = presetMessage.slice(0, messageInput.maxLength || 1000);
+        }
 
         // Character counter
         if (messageInput && messageCounter) {

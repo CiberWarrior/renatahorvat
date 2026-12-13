@@ -1,5 +1,14 @@
 export type ProjectCategory = 'elearning' | 'society' | 'conference' | 'business' | 'other';
 
+// One colour per kind of project, so the dot carries information
+export const categoryColor: Record<ProjectCategory, string> = {
+  conference: '#2f5fa8',
+  society: '#1f6b5c',
+  elearning: '#c2547a',
+  business: '#7a5a3a',
+  other: '#b7791f',
+};
+
 export interface Project {
   title: string;
   summary: string;
