@@ -20,7 +20,7 @@ export interface PricesContent {
   includesLabel: string;
   newHeading: string;
   newIntro: string;
-  packages: { name: string; price: string; for: string; pages: string; includes: string[]; need: QuizNeed }[];
+  packages: { name: string; price: string; for: string; includes: string[]; need: QuizNeed }[];
   custom: { eyebrow: string; name: string; text: string; button: string };
   notes: string[];
   existingHeading: string;
@@ -41,18 +41,18 @@ export interface PricesContent {
 }
 
 const en: PricesContent = {
-  title: 'Website Design Pricing | Renata Horvat',
+  title: 'Website design for science, societies and small businesses | Renata Horvat',
   description:
-    'Website prices from €500. A larger site, optimisation and one automated process are quoted after a short conversation. Zagreb, Croatia.',
+    'Website design for research projects, scientific societies and small businesses in Zagreb, from €500. Ask for a quote after a short conversation.',
   keywords:
-    'academic website pricing, scientific society website cost, conference website price, e-learning platform price, research project website, small business website cost, sole trader website, web design pricing Croatia, website cost Zagreb',
+    'academic website design, scientific society website, conference website design, e-learning website, research project website, small business website Zagreb, sole trader website Croatia, website quote Zagreb, web design for scientists',
   eyebrow: 'Pricing',
-  heading: 'Prices and packages',
+  heading: 'Website design packages',
   intro:
-    'The price is a starting point. We agree the exact scope in a short conversation, with no obligation.',
+    'Clear packages for research projects, societies and small businesses. The price is a starting point — we agree the exact scope after a short conversation, with no obligation.',
   choicesLabel: 'What do you need?',
   choices: [
-    { id: 'new', title: 'A new website', text: 'One page or a small website, from €500.' },
+    { id: 'new', title: 'A new website', text: 'For a project, a society, a trade or an individual, from €500.' },
     { id: 'existing', title: 'I already have a website', text: 'Optimisation or automating one process.' },
     { id: 'other', title: 'Something else', text: 'Conference, e-learning, design, advertising.' },
   ],
@@ -60,29 +60,27 @@ const en: PricesContent = {
   quote: 'Ask for a quote',
   includesLabel: 'Included',
   newHeading: 'A new website',
-  newIntro: 'Choose the package closest to what you need. We can adjust it when we talk.',
+  newIntro: 'Choose the package closest to your project. We can adjust it when we talk.',
   packages: [
     {
-      name: 'One page',
+      name: 'Website for a project or trade',
       price: '€500',
-      for: 'A research project, a trade or a sole trader.',
-      pages: '1 page',
+      for: 'A research project, a sole trader, a small business or an individual who needs a clear online presence.',
       includes: [
-        'One page',
+        'A focused page with your key information',
         'Contact form',
         'Placing your logo',
-        'Connecting your own web address',
+        'Connecting your own domain',
       ],
       need: 'one-page',
     },
     {
-      name: 'Small website',
+      name: 'Website for societies and associations',
       price: '€1,000',
-      for: 'A society, a research group, or a trade with several services.',
-      pages: 'Up to 5 pages',
+      for: 'A scientific society, an association or an organisation with several services and sections.',
       includes: [
-        'Everything in the One page package',
-        'Up to five pages',
+        'Everything in the smaller package',
+        'Several pages for content and services',
         'News and events, if you need them',
       ],
       need: 'small-site',
@@ -176,20 +174,19 @@ const en: PricesContent = {
   ctaContact: 'Send a message',
 };
 
-// Croatian draft. Amounts are the same as in English; only the number format is Croatian (1.000 €).
 const hr: PricesContent = {
-  title: 'Cjenik izrade web stranica | Renata Horvat',
+  title: 'Izrada web stranica za znanost, društva i obrte | Renata Horvat',
   description:
-    'Cijene web stranica od 500 €. Veća stranica, optimizacija i automatizacija jednog procesa dobivaju ponudu nakon kratkog razgovora. Zagreb, Hrvatska.',
+    'Izrada web stranica za istraživačke projekte, znanstvena društva i male tvrtke u Zagrebu, od 500 €. Zatražite ponudu nakon kratkog razgovora.',
   keywords:
-    'cijena akademske web stranice, cijena web stranice znanstvenog društva, cijena web stranice konferencije, cijena platforme za e-učenje, web stranica istraživačkog projekta, cijena web stranice za malu tvrtku, cijena web stranice za obrt, cijene web dizajna Hrvatska, cijena web stranice Zagreb',
+    'izrada web stranica Zagreb, akademska web stranica, web stranica znanstvenog društva, web stranica konferencije, e-učenje, web stranica istraživačkog projekta, web stranica za obrt, web dizajn za znanstvenike, cijena izrade web stranice Zagreb',
   eyebrow: 'Cjenik',
-  heading: 'Cijene i paketi',
+  heading: 'Izrada web stranica — paketi i ponude',
   intro:
-    'Cijena je početna. Točan opseg dogovaramo u kratkom razgovoru, bez obveze.',
+    'Jasni paketi za istraživačke projekte, društva i male tvrtke. Cijena je početna — točan opseg dogovaramo nakon kratkog razgovora, bez obveze.',
   choicesLabel: 'Što vam treba?',
   choices: [
-    { id: 'new', title: 'Nova web stranica', text: 'Jedna stranica ili mala web stranica, od 500 €.' },
+    { id: 'new', title: 'Nova web stranica', text: 'Za projekt, društvo, obrt ili fizičku osobu, od 500 €.' },
     { id: 'existing', title: 'Već imam web stranicu', text: 'Optimizacija ili automatizacija jednog procesa.' },
     { id: 'other', title: 'Nešto drugo', text: 'Konferencija, e-učenje, dizajn, oglašavanje.' },
   ],
@@ -197,29 +194,27 @@ const hr: PricesContent = {
   quote: 'Zatražite ponudu',
   includesLabel: 'Uključuje',
   newHeading: 'Nova web stranica',
-  newIntro: 'Odaberite paket koji je najbliži onome što trebate. Prilagodit ćemo ga u razgovoru.',
+  newIntro: 'Odaberite paket koji je najbliži vašem projektu. Prilagodit ćemo ga u razgovoru.',
   packages: [
     {
-      name: 'Jedna stranica',
+      name: 'Web stranica za projekt ili obrt',
       price: '500 €',
-      for: 'Istraživački projekt, obrt ili samostalna djelatnost.',
-      pages: '1 stranica',
+      for: 'Istraživački projekt, obrt, mala tvrtka ili fizička osoba kojima treba jasan nastup online.',
       includes: [
-        'Jedna stranica',
+        'Fokusirana stranica s ključnim informacijama',
         'Kontaktni obrazac',
         'Postavljanje vašeg logotipa',
-        'Povezivanje vlastite web adrese',
+        'Povezivanje vlastite domene',
       ],
       need: 'one-page',
     },
     {
-      name: 'Mala web stranica',
+      name: 'Web stranica za društva i udruge',
       price: '1.000 €',
-      for: 'Društvo, istraživačka skupina ili obrt s više usluga.',
-      pages: 'Do 5 stranica',
+      for: 'Znanstveno društvo, udruga ili organizacija s više usluga i sadržaja.',
       includes: [
-        'Sve iz paketa Jedna stranica',
-        'Do pet stranica',
+        'Sve iz manjeg paketa',
+        'Više stranica za sadržaj i usluge',
         'Novosti i događanja, ako ih treba',
       ],
       need: 'small-site',
