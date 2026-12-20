@@ -18,8 +18,8 @@ const {
   illustration = false,
 } = Astro.props as Props;
 const track = (cta: string) => `if(typeof window.gtag !== 'undefined') window.gtag('event', 'cta_click', { cta_type: '${cta}', cta_location: '${location}' })`;
-const mainClass = 'cta-main order-first group inline-flex items-center justify-center gap-2.5 rounded-full bg-paper py-3 pl-4 pr-5 font-medium text-ink transition-colors hover:bg-sci-soft';
-const secondClass = 'group inline-flex items-center justify-center gap-2.5 rounded-full border border-paper/30 py-3 pl-4 pr-5 font-medium text-paper transition-colors hover:border-paper/70 hover:bg-paper/5';
+const mainClass = 'cta-main order-first group inline-flex items-center justify-center gap-2.5 rounded-md bg-paper py-3 pl-4 pr-5 font-medium text-ink transition-colors hover:bg-sci-soft';
+const secondClass = 'group inline-flex items-center justify-center gap-2.5 rounded-md border border-paper/30 py-3 pl-4 pr-5 font-medium text-paper transition-colors hover:border-paper/70 hover:bg-paper/5';
 ---
 
 <section class="relative overflow-hidden bg-ink py-16 text-paper sm:py-20" aria-labelledby={`cta-heading-${location}`}>

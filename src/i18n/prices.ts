@@ -13,6 +13,8 @@ export interface PricesContent {
   eyebrow: string;
   heading: string;
   intro: string;
+  faqHeading: string;
+  faq: [string, string][];
   choicesLabel: string;
   choices: { id: string; title: string; text: string }[];
   from: string;
@@ -50,6 +52,13 @@ const en: PricesContent = {
   heading: 'Website design packages',
   intro:
     'Clear packages for research projects, societies and small businesses. The price is a starting point — we agree the exact scope after a short conversation, with no obligation.',
+  faqHeading: 'Frequently asked questions',
+  faq: [
+    ['What should I send you to get started?', 'A few lines about your audience and what you want visitors to do are enough. If you have a website, send me the link.'],
+    ['How do I choose between the two packages?', 'A single page works well for a short introduction and contact details. If visitors need to explore services, news or events, separate pages make it easier to find their way around.'],
+    ['When will I know the final price?', 'Once we agree on the content and features, I’ll send you a written quote with the scope, price and timeline.'],
+    ['Can I ask you to improve my existing site?', 'Yes. Send me the link and tell me what gets in the way. We can focus on a specific issue or automate a task you repeat often.'],
+  ],
   choicesLabel: 'What do you need?',
   choices: [
     { id: 'new', title: 'A new website', text: 'For a project, a society, a trade or an individual, from €500.' },
@@ -183,7 +192,14 @@ const hr: PricesContent = {
   eyebrow: 'Cjenik',
   heading: 'Izrada web stranica — paketi i ponude',
   intro:
-    'Jasni paketi za istraživačke projekte, društva i male tvrtke. Cijena je početna — točan opseg dogovaramo nakon kratkog razgovora, bez obveze.',
+    'Paketi vam pomažu procijeniti budžet. Nakon kratkog razgovora o sadržaju i funkcionalnostima pripremam ponudu za vaš projekt.',
+  faqHeading: 'Česta pitanja',
+  faq: [
+    ['Što vam trebam poslati za početak?', 'Dovoljno je nekoliko rečenica o tome kome se obraćate i što želite da posjetitelji učine na stranici. Ako već imate web stranicu, pošaljite mi poveznicu.'],
+    ['Kako odabrati paket?', 'Za kratko predstavljanje i kontakt obično je dovoljna jedna stranica. Ako objavljujete novosti, najave događanja ili opise više usluga, posjetitelji će se lakše snaći na zasebnim podstranicama.'],
+    ['Kada ću znati konačnu cijenu?', 'Kad dogovorimo sadržaj i funkcionalnosti, šaljem vam pisanu ponudu s opisom posla, cijenom i rokovima.'],
+    ['Možete li doraditi postojeću stranicu?', 'Da. Pošaljite mi poveznicu i opišite što vam otežava rad. Možemo se posvetiti jednom problemu ili automatizirati zadatak koji često ponavljate.'],
+  ],
   choicesLabel: 'Što vam treba?',
   choices: [
     { id: 'new', title: 'Nova web stranica', text: 'Za projekt, društvo, obrt ili fizičku osobu, od 500 €.' },
@@ -201,7 +217,7 @@ const hr: PricesContent = {
       price: '500 €',
       for: 'Istraživački projekt, obrt, mala tvrtka ili fizička osoba kojima treba jasan nastup online.',
       includes: [
-        'Fokusirana stranica s ključnim informacijama',
+        'Jedna stranica s ključnim informacijama',
         'Kontaktni obrazac',
         'Postavljanje vašeg logotipa',
         'Povezivanje vlastite domene',

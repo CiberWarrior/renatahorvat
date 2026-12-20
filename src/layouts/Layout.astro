@@ -17,6 +17,7 @@ interface Props {
   keywords?: string;
   canonical?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   gaId?: string;
   structuredData?: object | object[];
   breadcrumbs?: Array<{ name: string; url: string }>;
@@ -34,6 +35,7 @@ const {
   keywords = "web designer Zagreb, web design Croatia, conference website, society website, university website, small business website, graphic designer Zagreb, Renata Horvat",
   canonical = Astro.url.href,
   ogImage = DEFAULT_OG_IMAGE,
+  ogImageAlt,
   gaId = import.meta.env.PUBLIC_GA_ID || "G-XXXXXXXXXX",
   structuredData,
   breadcrumbs,
@@ -106,6 +108,7 @@ const fontCssUrl = '/fonts/portfolio.css';
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={absoluteOgImage} />
+    {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
     {ogImage === DEFAULT_OG_IMAGE && (
       <>
         <meta property="og:image:width" content="900" />

@@ -16,10 +16,10 @@ const en = {
   'nav.language': 'Language',
 
   'hero.eyebrow': 'Web design · Zagreb',
-  'hero.titleStart': 'From idea to ',
-  'hero.titleEmphasis': 'website',
+  'hero.titleStart': 'I design websites that ',
+  'hero.titleEmphasis': 'tell your story',
   'hero.text':
-    'I design and build websites for scientists, educators, institutions and small businesses. From your initial materials through to launch, I help you identify what matters, organise your content and present what you do.',
+    'I work with researchers, educators and small businesses. Together we turn your ideas into a website that’s easy to explore.',
   'hero.talk': 'Talk about a project',
 
   'cta.heading': 'Have a project in mind?',
@@ -53,6 +53,8 @@ const en = {
   'work.intro':
     'Websites and online platforms for universities, conferences, scientific societies, small businesses and independent professionals.',
   'work.featured': 'Featured',
+  'work.previous': '← Previous project',
+  'work.next': 'Next project →',
   'work.all': 'Projects by area',
   'work.group.conference': 'Conferences & scientific events',
   'work.group.society': 'Societies & collections',
@@ -78,7 +80,7 @@ const en = {
   'home.services.heading': 'What do I do?',
   'home.services.pricing': 'Pricing',
   'home.services.intro':
-    'Websites are my core work. When a project needs it, I also create illustrations and ads and manage social media.',
+    'I can also illustrate a complex process, design your printed materials or help you reach people online.',
   'home.services.web.title': 'Web design & build',
   'home.services.web.text':
     'Clear, distinctive websites for scientists, educators, institutions and small businesses.',
@@ -102,24 +104,24 @@ const en = {
 
   'home.about.portraitAlt': 'Portrait of Renata Horvat',
   'home.about.caption': 'Zagreb',
-  'home.about.heading': 'I turn complex ideas into clear websites.',
+  'home.about.heading': 'Hello, I’m Renata.',
   'home.about.p1':
-    'For over 20 years I\'ve worked with universities, scientific societies and small businesses. My background in science communication helps me keep content clear and visually distinctive.',
+    'Sometimes I start with a sketch, sometimes with a whole textbook. For over 20 years I’ve worked with universities, scientific societies and small businesses. I draw, design and build websites, always asking the same question. What will help someone understand this idea?',
   'home.about.years': 'Years',
   'home.about.projects': 'Projects',
   'home.about.institutions': 'Institutions',
 
   'meetflow.badge': 'Coming soon',
   'meetflow.title': 'MeetFlow',
-  'meetflow.subtitle': 'A platform for running scientific and professional conferences',
+  'meetflow.subtitle': 'One workspace for conference organisers',
   'meetflow.description':
-    'From the first registration to the last audience vote, all in one place. MeetFlow saves organisers time and spreadsheets, and gives participants a clear, simple path through the conference.',
-  'meetflow.feature1': 'Registrations and fees',
-  'meetflow.feature2': 'Abstracts and peer review',
-  'meetflow.feature3': 'Book of abstracts in PDF and Word',
-  'meetflow.feature4': 'Conference programme',
-  'meetflow.feature5': 'Check-in and per-session attendance',
-  'meetflow.feature6': 'Poster evaluation and audience voting',
+    'Track registrations, review abstracts and build your programme in Croatian or English.',
+  'meetflow.feature1': 'Registration and fees',
+  'meetflow.feature2': 'Abstract review',
+  'meetflow.feature3': 'Book of abstracts',
+  'meetflow.feature4': 'Programme',
+  'meetflow.feature5': 'Session attendance',
+  'meetflow.feature6': 'Poster voting',
   'meetflow.feature7': 'In Croatian and English',
   'meetflow.cta': 'Request a demo',
   'meetflow.alt1': 'MeetFlow – conference dashboard',
@@ -180,10 +182,10 @@ const hr: Record<UiKey, string> = {
   'nav.language': 'Jezik',
 
   'hero.eyebrow': 'Izrada web stranica · Zagreb',
-  'hero.titleStart': 'Od ideje do ',
-  'hero.titleEmphasis': 'weba',
+  'hero.titleStart': 'Dizajniram web koji ',
+  'hero.titleEmphasis': 'priča vašu priču',
   'hero.text':
-    'Osmišljavam i izrađujem web stranice za znanstvenike, edukatore, ustanove i male tvrtke. Od prvih materijala do objave pomažem vam razraditi što je važno, organizirati sadržaj i predstaviti ono što radite.',
+    'Za znanstvenike, nastavnike, ustanove i male tvrtke izrađujem web stranice na kojima posjetitelji lako pronalaze ono što ih zanima.',
   'hero.talk': 'Razgovarajmo o projektu',
 
   'cta.heading': 'Imate projekt na umu?',
@@ -217,6 +219,8 @@ const hr: Record<UiKey, string> = {
   'work.intro':
     'Web stranice i online platforme za sveučilišta, konferencije, znanstvena društva, male tvrtke i\u00A0obrte.',
   'work.featured': 'Izdvojeno',
+  'work.previous': '← Prethodni projekt',
+  'work.next': 'Sljedeći projekt →',
   'work.all': 'Projekti po područjima',
   'work.group.conference': 'Konferencije i znanstveni skupovi',
   'work.group.society': 'Društva i zbirke',
@@ -242,7 +246,7 @@ const hr: Record<UiKey, string> = {
   'home.services.heading': 'Što radim?',
   'home.services.pricing': 'Cjenik',
   'home.services.intro':
-    'Web stranice su moj glavni posao. Kad vašem projektu zatrebaju, radim i ilustracije, oglase i vodim društvene mreže.',
+    'Uz izradu web stranice mogu ilustrirati složen proces, oblikovati tiskane materijale ili osmisliti kampanju za vašu publiku.',
   'home.services.web.title': 'Dizajn i izrada web stranica',
   'home.services.web.text':
     'Jasne, prepoznatljive web stranice za znanstvenike, edukatore, ustanove i male tvrtke.',
@@ -266,24 +270,24 @@ const hr: Record<UiKey, string> = {
 
   'home.about.portraitAlt': 'Portret Renate Horvat',
   'home.about.caption': 'Zagreb',
-  'home.about.heading': 'Složene ideje pretvaram u jasne web stranice.',
+  'home.about.heading': 'Bok, ja sam Renata.',
   'home.about.p1':
-    'Više od 20 godina radim sa sveučilištima, znanstvenim društvima i malim tvrtkama. Iskustvo u znanstvenoj komunikaciji pomaže mi da sadržaj bude jasan i vizualno prepoznatljiv.',
+    'Ponekad krenem od skice, a ponekad od cijelog udžbenika. Više od 20 godina surađujem sa sveučilištima, znanstvenim društvima i malim tvrtkama. Dok crtam ilustraciju ili slažem stranicu, uvijek se pitam kako bih tu temu približila nekome tko se s njom susreće prvi put.',
   'home.about.years': 'godina',
   'home.about.projects': 'projekata',
   'home.about.institutions': 'institucija',
 
   'meetflow.badge': 'Uskoro',
   'meetflow.title': 'MeetFlow',
-  'meetflow.subtitle': 'Platforma za vođenje znanstvenih i stručnih konferencija',
+  'meetflow.subtitle': 'Jedno mjesto za organizaciju konferencije',
   'meetflow.description':
-    'Od prve prijave do posljednjeg glasa publike, sve na jednom mjestu. MeetFlow organizatorima štedi vrijeme i tablice, a sudionicima daje jasan i jednostavan put kroz konferenciju.',
+    'Pratite prijave, pregledajte sažetke i sastavite program na hrvatskom ili engleskom jeziku.',
   'meetflow.feature1': 'Prijave i kotizacije',
-  'meetflow.feature2': 'Sažeci i recenzije',
-  'meetflow.feature3': 'Knjiga sažetaka u PDF-u i Wordu',
-  'meetflow.feature4': 'Program konferencije',
-  'meetflow.feature5': 'Check-in i prisutnost po sesijama',
-  'meetflow.feature6': 'Ocjenjivanje postera i glasanje publike',
+  'meetflow.feature2': 'Recenzije sažetaka',
+  'meetflow.feature3': 'Knjiga sažetaka',
+  'meetflow.feature4': 'Program skupa',
+  'meetflow.feature5': 'Praćenje dolazaka',
+  'meetflow.feature6': 'Glasanje za postere',
   'meetflow.feature7': 'Na hrvatskom i engleskom',
   'meetflow.cta': 'Zatražite demo',
   'meetflow.alt1': 'MeetFlow – nadzorna ploča konferencije',

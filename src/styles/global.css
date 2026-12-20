@@ -40,7 +40,7 @@
   }
 
   /* Skip link: hidden until focused */
-  .sr-only:focus,
+  a.sr-only:focus,
   .focus\:not-sr-only:focus {
     position: fixed !important;
     width: auto !important;
@@ -125,4 +125,31 @@ textarea.border-red-500 {
 /* A drawn illustration waits until it scrolls into view (only when the script has marked the page) */
 .js-motion .tt-svg:not(.tt-play) * {
   animation-play-state: paused;
+}
+
+/* Keep keyboard targets clear of the sticky header. */
+:is(input, textarea, button, summary, .quiz-step h2) { scroll-margin-block: 6rem; }
+.bg-ink :focus-visible { outline-color: var(--color-paper); }
+.quiz-answer:has(input:focus-visible) {
+  outline: 2px solid var(--color-sci);
+  outline-offset: 2px;
+}
+.project-tag[aria-pressed="true"] { background: var(--color-sci-soft); }
+:is(#quiz-form, #contact-form) button[type="submit"] {
+  min-height: 3rem;
+  gap: .5rem;
+}
+@media (max-width: 40rem) {
+  :is(#quiz-form, #contact-form) button[type="submit"] { width: 100%; }
+}
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    :where(a, button, summary) {
+      transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, translate .2s ease;
+    }
+    :where(button, a).rounded-md:active { translate: 0 1px; }
+    footer a[href="#main-content"] span { transition: translate .2s ease, color .2s ease, background-color .2s ease; }
+    footer a[href="#main-content"]:hover span { translate: 0 -3px; }
+  }
 }

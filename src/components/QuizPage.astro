@@ -40,10 +40,10 @@ const starPath = 'M0 -11 Q2 -11 4 -4 L11 -3 Q14 -2 10 2 L6 6 L7 12 Q7 14 3 12 L0
 <Layout title={q.title} description={q.description} keywords={c.keywords} breadcrumbs={breadcrumbs}>
   <Header />
 
-  <section class="border-b border-rule py-14 sm:py-16">
+  <section class="pt-10 sm:pt-14">
     <div class="mx-auto max-w-2xl space-y-5 px-4 sm:px-6">
       <p class="font-mono text-xs uppercase tracking-[.08em] text-ink-soft">{locale === 'hr' ? 'Kviz' : 'Quiz'}</p>
-      <h1 class="font-serif text-4xl font-medium leading-tight text-ink sm:text-5xl">
+      <h1 id="quiz-heading" class="font-serif text-4xl font-medium leading-tight text-ink sm:text-5xl">
         {headingLines.map((line) => (
           <span class="block">{line}</span>
         ))}
@@ -52,9 +52,9 @@ const starPath = 'M0 -11 Q2 -11 4 -4 L11 -3 Q14 -2 10 2 L6 6 L7 12 Q7 14 3 12 L0
     </div>
   </section>
 
-  <section class="py-14 sm:py-16" aria-labelledby="quiz-heading">
+  <section class="pt-8 pb-14 sm:pt-10 sm:pb-16" aria-labelledby="quiz-heading">
     <div class="mx-auto max-w-2xl px-4 sm:px-6">
-      <div id="quiz-success" class="quiz-success hidden relative overflow-hidden rounded-md border border-sci/30 bg-sci-soft px-5 pb-6 pt-4 text-center" role="status">
+      <div id="quiz-success" class="quiz-success hidden relative overflow-hidden rounded-2xl border border-sci/30 bg-sci-soft px-5 pb-6 pt-4 text-center" role="status" tabindex="-1">
         <!-- Decorative celebration: an umbrella opens and the hero stars fall. -->
         <div class="quiz-celebration pointer-events-none relative mx-auto h-24 w-full" aria-hidden="true">
           <svg width="0" height="0" class="absolute" focusable="false"><defs><linearGradient id="quiz-star-gradient" x2=".4" y2="1"><stop stop-color="#bd00fa" /><stop offset=".48" stop-color="#4338ff" /><stop offset="1" stop-color="#00cedf" /></linearGradient></defs></svg>
@@ -111,7 +111,7 @@ const starPath = 'M0 -11 Q2 -11 4 -4 L11 -3 Q14 -2 10 2 L6 6 L7 12 Q7 14 3 12 L0
             </h2>
             <div class="grid gap-2" role="radiogroup" aria-labelledby={`quiz-q-${question.id}`}>
               {question.answers.map((answer) => (
-                <label class="quiz-answer group flex cursor-pointer items-center gap-3 rounded-xl border border-rule bg-paper px-4 py-3 text-[15px] text-ink transition-all hover:-translate-y-px hover:border-sci hover:shadow-[0_10px_24px_-18px_rgb(21_33_30/.6)] has-[:checked]:border-sci has-[:checked]:bg-sci-soft has-[:checked]:text-sci motion-reduce:hover:translate-y-0">
+                <label class="quiz-answer group relative flex cursor-pointer items-center gap-3 rounded-xl border border-rule bg-paper px-4 py-3 text-[15px] text-ink transition-all hover:-translate-y-px hover:border-sci hover:shadow-[0_10px_24px_-18px_rgb(21_33_30/.6)] has-[:checked]:border-sci has-[:checked]:bg-sci-soft has-[:checked]:text-sci motion-reduce:hover:translate-y-0">
                   <input
                     type="radio"
                     class="sr-only"
@@ -146,29 +146,29 @@ const starPath = 'M0 -11 Q2 -11 4 -4 L11 -3 Q14 -2 10 2 L6 6 L7 12 Q7 14 3 12 L0
 
           <div>
             <label for="quiz-name" class="mb-1.5 block text-sm font-medium text-ink">{c.nameLabel} <span class="text-allele">*</span></label>
-            <input type="text" id="quiz-name" name="name" autocomplete="name" class="w-full rounded-md border border-rule bg-paper px-4 py-3 text-ink placeholder:text-ink-soft/70 focus:border-sci focus:outline-none focus:ring-2 focus:ring-sci/20" placeholder={c.namePlaceholder} />
+            <input type="text" id="quiz-name" required aria-describedby="quiz-name-error" name="name" autocomplete="name" class="w-full rounded-md border border-rule bg-paper px-4 py-3 text-ink placeholder:text-ink-soft focus:border-sci focus:outline-none focus:ring-2 focus:ring-sci/20" placeholder={c.namePlaceholder} />
             <p id="quiz-name-error" class="mt-1 hidden text-sm text-red-700" role="alert"></p>
           </div>
           <div>
             <label for="quiz-email" class="mb-1.5 block text-sm font-medium text-ink">{c.emailLabel} <span class="text-allele">*</span></label>
-            <input type="email" id="quiz-email" name="email" autocomplete="email" class="w-full rounded-md border border-rule bg-paper px-4 py-3 text-ink placeholder:text-ink-soft/70 focus:border-sci focus:outline-none focus:ring-2 focus:ring-sci/20" placeholder={c.emailPlaceholder} />
+            <input type="email" id="quiz-email" required aria-describedby="quiz-email-error" name="email" autocomplete="email" class="w-full rounded-md border border-rule bg-paper px-4 py-3 text-ink placeholder:text-ink-soft focus:border-sci focus:outline-none focus:ring-2 focus:ring-sci/20" placeholder={c.emailPlaceholder} />
             <p id="quiz-email-error" class="mt-1 hidden text-sm text-red-700" role="alert"></p>
           </div>
           <div>
             <label for="quiz-phone" class="mb-1.5 block text-sm font-medium text-ink">{q.phoneLabel} <span class="font-normal text-ink-soft">{c.optional}</span></label>
-            <input type="tel" id="quiz-phone" name="phone" autocomplete="tel" class="w-full rounded-md border border-rule bg-paper px-4 py-3 text-ink placeholder:text-ink-soft/70 focus:border-sci focus:outline-none focus:ring-2 focus:ring-sci/20" placeholder={q.phonePlaceholder} />
+            <input type="tel" id="quiz-phone" name="phone" autocomplete="tel" class="w-full rounded-md border border-rule bg-paper px-4 py-3 text-ink placeholder:text-ink-soft focus:border-sci focus:outline-none focus:ring-2 focus:ring-sci/20" placeholder={q.phonePlaceholder} />
           </div>
           <div>
             <label for="quiz-website" class="mb-1.5 block text-sm font-medium text-ink">{q.websiteLabel} <span class="font-normal text-ink-soft">{c.optional}</span></label>
-            <input type="url" id="quiz-website" name="website" autocomplete="url" inputmode="url" class="w-full rounded-md border border-rule bg-paper px-4 py-3 text-ink placeholder:text-ink-soft/70 focus:border-sci focus:outline-none focus:ring-2 focus:ring-sci/20" placeholder={q.websitePlaceholder} />
+            <input type="url" id="quiz-website" name="website" autocomplete="url" inputmode="url" class="w-full rounded-md border border-rule bg-paper px-4 py-3 text-ink placeholder:text-ink-soft focus:border-sci focus:outline-none focus:ring-2 focus:ring-sci/20" placeholder={q.websitePlaceholder} />
           </div>
           <div>
             <label for="quiz-note" class="mb-1.5 block text-sm font-medium text-ink">{q.noteLabel} <span class="font-normal text-ink-soft">{c.optional}</span></label>
-            <textarea id="quiz-note" name="note" maxlength="400" rows="3" class="w-full resize-y rounded-md border border-rule bg-paper px-4 py-3 text-ink placeholder:text-ink-soft/70 focus:border-sci focus:outline-none focus:ring-2 focus:ring-sci/20" placeholder={q.notePlaceholder}></textarea>
+            <textarea id="quiz-note" name="note" maxlength="400" rows="3" class="w-full resize-y rounded-md border border-rule bg-paper px-4 py-3 text-ink placeholder:text-ink-soft focus:border-sci focus:outline-none focus:ring-2 focus:ring-sci/20" placeholder={q.notePlaceholder}></textarea>
           </div>
           <div>
             <div class="flex items-start gap-3">
-              <input type="checkbox" id="quiz-gdpr" name="gdpr_consent" class="mt-1 h-4 w-4 rounded border-rule text-sci focus:ring-sci" />
+              <input type="checkbox" id="quiz-gdpr" required aria-describedby="quiz-gdpr-error" name="gdpr_consent" class="mt-1 h-4 w-4 rounded border-rule text-sci focus:ring-sci" />
               <label for="quiz-gdpr" class="text-sm leading-relaxed text-ink-soft">
                 {c.consentBefore}<a href={pageHref('/privacy-policy', locale)} target="_blank" class="text-sci underline underline-offset-2">{c.consentLink}</a>{c.consentAfter}<span class="text-allele">*</span>
               </label>
@@ -182,8 +182,8 @@ const starPath = 'M0 -11 Q2 -11 4 -4 L11 -3 Q14 -2 10 2 L6 6 L7 12 Q7 14 3 12 L0
           </button>
         </fieldset>
 
-        <div class="border-t border-rule bg-paper px-5 py-4 sm:px-6">
-          <button type="button" id="quiz-back" class="hidden text-sm font-medium text-ink-soft hover:text-sci">
+        <div class="border-t border-rule bg-paper px-5 py-1 sm:px-6 has-[.hidden]:hidden">
+          <button type="button" id="quiz-back" class="hidden min-h-11 text-sm font-medium text-ink-soft hover:text-sci">
             ← {q.back}
           </button>
         </div>
@@ -213,7 +213,7 @@ const starPath = 'M0 -11 Q2 -11 4 -4 L11 -3 Q14 -2 10 2 L6 6 L7 12 Q7 14 3 12 L0
       const m = JSON.parse(form.dataset.messages || '{}') as Record<string, string | boolean>;
       let current = 0;
 
-      const show = (index: number) => {
+      const show = (index: number, moveFocus = true) => {
         current = index;
         const onDetails = index >= questionSteps.length;
         questionSteps.forEach((step, stepIndex) => step.classList.toggle('hidden', onDetails || stepIndex !== index));
@@ -253,7 +253,7 @@ const starPath = 'M0 -11 Q2 -11 4 -4 L11 -3 Q14 -2 10 2 L6 6 L7 12 Q7 14 3 12 L0
         const focusTarget = onDetails
           ? detailsStep?.querySelector<HTMLElement>('h2')
           : questionSteps[index]?.querySelector<HTMLElement>('h2');
-        focusTarget?.focus();
+        if (moveFocus) focusTarget?.focus();
         if (onDetails) {
           const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -310,7 +310,10 @@ const starPath = 'M0 -11 Q2 -11 4 -4 L11 -3 Q14 -2 10 2 L6 6 L7 12 Q7 14 3 12 L0
           gdprError.textContent = gdprConsent ? '' : (m.gdprRequired as string);
           gdprError.classList.toggle('hidden', gdprConsent);
         }
-        if (nameError || emailError || !gdprConsent) return;
+        if (nameError || emailError || !gdprConsent) {
+          document.getElementById(nameError ? 'quiz-name' : emailError ? 'quiz-email' : 'quiz-gdpr')?.focus();
+          return;
+        }
 
         const lines = [form.dataset.summary || 'Quiz'];
         let projectType = '';
@@ -358,6 +361,7 @@ const starPath = 'M0 -11 Q2 -11 4 -4 L11 -3 Q14 -2 10 2 L6 6 L7 12 Q7 14 3 12 L0
           const successBox = document.getElementById('quiz-success');
           successBox?.classList.remove('hidden');
           successBox?.classList.add('is-celebrating');
+          successBox?.focus({ preventScroll: true });
           successBox?.scrollIntoView({
             block: 'center',
             behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
@@ -383,7 +387,7 @@ const starPath = 'M0 -11 Q2 -11 4 -4 L11 -3 Q14 -2 10 2 L6 6 L7 12 Q7 14 3 12 L0
         preset.checked = true;
         show(1);
       } else {
-        show(0);
+        show(0, false);
       }
     });
   </script>
