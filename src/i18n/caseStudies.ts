@@ -12,6 +12,7 @@ export interface CaseStudy {
   covers: string[];
   /** Optional client quote. Only add text the client has actually written and agreed to publish. */
   testimonial?: { quote: string[]; by: string };
+  availability?: string;
   visit: string;
   back: string;
 }
@@ -58,7 +59,7 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
       description:
         'Studija slučaja: web stranica XI. međunarodnog kongresa dipterologije u Zagrebu, 11.–16. srpnja 2027., s registracijom, prijavom sažetaka, lokacijom i sponzorskim paketima.',
       eyebrow: 'Studija slučaja · Kongres · Zagreb 2027.',
-      lead: 'Web stranica XI. međunarodnog kongresa dipterologije, koji se održava u Zagrebu od 11. do 16. srpnja 2027.',
+      lead: 'Za međunarodni kongres dipterologije u Zagrebu izradila sam web-stranicu s posebnim naglaskom na prijavu sažetaka. Autore kroz cijeli postupak vode kratke upute, od preuzimanja predloška do potvrde e-poštom.',
       imageAlt: 'Početna stranica web stranice kongresa ICD11',
       facts: [
         { label: 'Projekt', value: 'Web stranica kongresa' },
@@ -70,15 +71,11 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
             'Organizacijski odbor ICDXI i Croatian Association of Freshwater Ecologists (CAFE), pod pokroviteljstvom Dipterists Society',
         },
       ],
-      coversHeading: 'Što web stranica sadrži',
+      coversHeading: 'Što sudionici mogu učiniti?',
       covers: [
-        'Program, odbore i izlete',
-        'Registraciju s pregledom važnih datuma: rana prijava, prijava sažetaka i redovita registracija',
-        'Prijavu sažetaka: upute korak po korak, Word predložak i online obrazac za učitavanje koji šalje potvrdu e-poštom',
-        'Mjesto održavanja (hotel Westin), smještaj i svečanu večeru kongresa',
-        'Pakete za sponzore i izlagače',
-        'Prijavu na newsletter i e-mail kampanju u Mailchimpu kojom se obavijesti o kongresu šalju na oko 900 e-mail adresa',
-        'Praktične informacije i kontakt',
+        'Provjeriti rokove za prijavu i slanje sažetaka',
+        'Preuzeti predložak i predati sažetak putem obrasca',
+        'Pregledati program kongresa i ponudu izleta',
       ],
       visit: 'Posjetite web stranicu',
       back: 'Svi radovi',
@@ -124,7 +121,7 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
       description:
         'Studija slučaja: web stranica 19. međunarodnog simpozija o Trichopterama u Zagrebu, 19.–23. srpnja 2027., s registracijom, prijavom sažetaka, programom i lokacijom.',
       eyebrow: 'Studija slučaja · Simpozij · Zagreb 2027.',
-      lead: 'Web stranica 19. međunarodnog simpozija o Trichopterama, koji se održava u Zagrebu od 19. do 23. srpnja 2027.',
+      lead: 'Za međunarodni simpozij o tularima (Trichoptera) u Zagrebu povezala sam praktične informacije za sudionike s pričom o skupu koji okuplja istraživače od 1974. godine. Posebno mjesto na stranici ima galerija odabranih vrsta tulara.',
       imageAlt: 'Početna stranica web stranice simpozija IST 2027',
       facts: [
         { label: 'Projekt', value: 'Web stranica simpozija' },
@@ -135,16 +132,11 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
           value: 'Hrvatsko biološko društvo, uz suorganizaciju Sveučilišta u Zagrebu i Prirodoslovno-matematičkog fakulteta',
         },
       ],
-      coversHeading: 'Što web stranica sadrži',
+      coversHeading: 'Što sudionici mogu učiniti?',
       covers: [
-        'Odbrojavanje do simpozija na početnoj stranici',
-        'Priču o simpoziju, koji se održava svake tri godine od 1974.',
-        'Odbore i kontakt',
-        'Registraciju s važnim datumima: otvaranje registracije, rana prijava, rok za sažetke i obavijest o prihvaćanju',
-        'Prijavu sažetaka',
-        'Mjesto održavanja i program',
-        'Galeriju odabranih vrsta Trichoptera',
-        'Politiku privatnosti',
+        'Provjeriti važne datume i rokove za ranu prijavu',
+        'Prijaviti se za simpozij i poslati sažetak',
+        'Pregledati program i pronaći mjesto održavanja',
       ],
       visit: 'Posjetite web stranicu',
       back: 'Svi radovi',
@@ -187,7 +179,7 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
       description:
         'Studija slučaja: dvojezična web stranica za priručnik o izradi prirodnih parfema, s pregledom poglavlja, recenzijama, edukacijom, događanjima i online naručivanjem.',
       eyebrow: 'Studija slučaja · Priručnik · HR / EN',
-      lead: 'Dvojezična web stranica, na hrvatskom i engleskom, za priručnik o izradi prirodnih parfema i povezanu edukaciju.',
+      lead: 'Za Slobodanku Poštić izradila sam dvojezičnu web-stranicu o izradi prirodnih parfema. Botanički motivi s naslovnice njezina priručnika povezuju knjigu i web u prepoznatljivu cjelinu.',
       imageAlt: 'Početna stranica web stranice Mirisni potpisi',
       facts: [
         { label: 'Projekt', value: 'Web stranica priručnika' },
@@ -195,16 +187,11 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
         { label: 'Autorica', value: 'Slobodanka Poštić' },
         { label: 'Jezici', value: 'Hrvatski i engleski' },
       ],
-      coversHeading: 'Što web stranica sadrži',
+      coversHeading: 'Što posjetitelji mogu učiniti?',
       covers: [
-        'Uvod u priručnik i pregled svih 15 poglavlja',
-        'Sadržaj priručnika',
-        'Recenzije stručnjaka',
-        'Edukaciju i događanja, s novostima',
-        'Besplatne botaničke pozadine za desktop i mobitel',
-        'Informacije o autorici',
-        'Poveznice na zajednicu: Facebook grupu i Instagram',
-        'Online naručivanje priručnika',
+        'Pregledati sadržaj svih 15 poglavlja',
+        'Pronaći najave tečajeva i događanja',
+        'Naručiti priručnik izravno na stranici',
       ],
       visit: 'Posjetite web stranicu',
       back: 'Svi radovi',
@@ -246,7 +233,7 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
       description:
         'Studija slučaja: mrežni udžbenik i praktikum za kolegij bakteriologije na Prirodoslovno-matematičkom fakultetu Sveučilišta u Zagrebu, s 23 poglavlja, protokolima i provjerom znanja.',
       eyebrow: 'Studija slučaja · E-udžbenik · PMF',
-      lead: 'Mrežni udžbenik i praktikum za kolegij bakteriologije na Prirodoslovno-matematičkom fakultetu Sveučilišta u Zagrebu.',
+      lead: 'Za studente biologije zagrebačkog PMF-a izradila sam mrežni praktikum iz bakteriologije. Praktikum ima 23 samostalna poglavlja pa studenti tijekom vježbe mogu otvoriti upravo onaj postupak koji izvode.',
       imageAlt: 'Početna stranica mrežnog udžbenika iz bakteriologije',
       facts: [
         { label: 'Projekt', value: 'Mrežni udžbenik i praktikum' },
@@ -254,15 +241,11 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
         { label: 'Za koga', value: 'Studenti biologije, besplatno' },
         { label: 'Jezik', value: 'Hrvatski' },
       ],
-      coversHeading: 'Što web stranica sadrži',
+      coversHeading: 'Što studenti mogu učiniti?',
       covers: [
-        'Predgovor s uvodom i uputama za korištenje udžbenika',
-        'Sadržaj sa svih 23 poglavlja bakteriološkog praktikuma',
-        'Protokole korak po korak: sterilizaciju, bojenja, brojanja i biokemijske testove',
-        'Fotografije očekivanih rezultata, da ih studenti mogu usporediti sa svojima',
-        'Svako poglavlje kao samostalnu cjelinu s jasnim ciljevima',
-        'Provjeru znanja iz svih poglavlja',
-        'Rječnik i pretragu',
+        'Pratiti postupke bojenja i brojanja bakterija korak po korak',
+        'Usporediti svoje rezultate s fotografijama očekivanih rezultata',
+        'Provjeriti znanje iz svih poglavlja',
       ],
       visit: 'Posjetite web stranicu',
       back: 'Svi radovi',
@@ -303,22 +286,18 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
       description:
         'Studija slučaja: web stranica Hrvatskog biološkog društva, s web stranicama kongresa koji se održava svake tri godine te online prijavom i učitavanjem radova za natjecanja učenika iz biologije.',
       eyebrow: 'Studija slučaja · Društvo · Hrvatska',
-      lead: 'Web stranica Hrvatskog biološkog društva, na kojoj su i stranice Hrvatskog biološkog kongresa te prijave za natjecanja učenika iz biologije.',
+      lead: 'Za Hrvatsko biološko društvo izradila sam web-stranicu koju koriste članovi društva, sudionici kongresa i učenici. Svako izdanje Hrvatskog biološkog kongresa ima svoju stranicu, a učenici se za natjecanja mogu prijaviti putem interneta.',
       imageAlt: 'Početna stranica web stranice Hrvatskog biološkog društva',
       facts: [
         { label: 'Projekt', value: 'Web stranica društva, web stranice kongresa i prijave za natjecanja' },
         { label: 'Društvo', value: 'Hrvatsko biološko društvo (HBD-SBC), dobrovoljna neprofitna udruga biologa' },
         { label: 'Jezik', value: 'Hrvatski' },
       ],
-      coversHeading: 'Što web stranica sadrži',
+      coversHeading: 'Što posjetitelji mogu učiniti?',
       covers: [
-        'Novosti, informacije o društvu, članstvo i kontakt',
-        'Hrvatski biološki kongres, koji se održava svake tri godine, s web stranicom za svaki kongres',
-        'Natjecanja učenika iz biologije, na kojima se učenici prijavljuju i učitavaju radove online',
-        'Bioznalac, učenička istraživanja',
-        'Plaketu Zdravko Lorković za doprinos biologiji',
-        'Educatio Biologiae, podršku poučavanju biologije',
-        'Predavanja i stručne skupove',
+        'Pronaći informacije o članstvu i predavanjima',
+        'Pregledati pojedina izdanja Hrvatskog biološkog kongresa',
+        'Prijaviti se na učeničko natjecanje i predati rad',
       ],
       visit: 'Posjetite web stranicu',
       back: 'Svi radovi',
@@ -329,11 +308,12 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
     image: '/images/work/genetika.jpg',
     en: {
       title: 'Genetics e-book',
+      availability: 'New edition · Coming soon',
       metaTitle: 'Genetics Online Textbook | Renata Horvat',
       description:
         'Case study: online genetics textbook for biology students at the Faculty of Science, University of Zagreb, with 20 chapters, summaries, review sections and quizzes.',
       eyebrow: 'Case study · E-textbook · Faculty of Science',
-      lead: 'An online genetics textbook for undergraduate biology students at the Faculty of Science, University of Zagreb, also intended for students of related fields such as medicine, agronomy and veterinary science.',
+      lead: 'I designed and built the new online edition of Mirjana Pavlica’s genetics textbook from the ground up. An animated DNA double helix welcomes students to the site. I drew most of the illustrations that accompany the 20 chapters.',
       imageAlt: 'Home page of the online genetics textbook',
       facts: [
         { label: 'Project', value: 'Online textbook' },
@@ -341,13 +321,11 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
         { label: 'Author', value: 'Mirjana Pavlica, Faculty of Science, University of Zagreb' },
         { label: 'Language', value: 'Croatian' },
       ],
-      coversHeading: 'What the website covers',
+      coversHeading: 'What can students do?',
       covers: [
-        'A preface and 20 chapters, from the history of genetics and Mendel’s laws to recombinant DNA technology',
-        'Every chapter ends with a summary, a review section and a quiz',
-        'Topics from chromosomes, DNA replication and gene expression to population and evolutionary genetics',
-        'A glossary',
-        'A list of references',
+        'Search across all 20 chapters',
+        'Look up genetics terms in the glossary',
+        'Review chapter summaries and test their knowledge with quizzes',
       ],
       testimonial: {
         quote: [
@@ -361,11 +339,12 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
     },
     hr: {
       title: 'Mrežni udžbenik iz genetike',
+      availability: 'Novo izdanje · Uskoro dostupno',
       metaTitle: 'Mrežni udžbenik iz genetike | Renata Horvat',
       description:
         'Studija slučaja: mrežni udžbenik iz genetike za studente biologije na Prirodoslovno-matematičkom fakultetu Sveučilišta u Zagrebu, s 20 poglavlja, sažecima, ponavljanjem i kvizovima.',
       eyebrow: 'Studija slučaja · E-udžbenik · PMF',
-      lead: 'Mrežni udžbenik iz genetike za studente preddiplomskih studija biologije na Prirodoslovno-matematičkom fakultetu Sveučilišta u Zagrebu, namijenjen i studentima srodnih struka poput medicinske, agronomske i veterinarske.',
+      lead: 'Za udžbenik Mirjane Pavlice iz temelja sam osmislila i izradila novo mrežno izdanje. Na naslovnici studente dočekuje animirana dvostruka uzvojnica DNA. U 20 poglavlja tekst prate ilustracije, od kojih sam većinu nacrtala sama.',
       imageAlt: 'Početna stranica mrežnog udžbenika iz genetike',
       facts: [
         { label: 'Projekt', value: 'Mrežni udžbenik' },
@@ -373,13 +352,11 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
         { label: 'Autorica', value: 'Mirjana Pavlica, Prirodoslovno-matematički fakultet Sveučilišta u Zagrebu' },
         { label: 'Jezik', value: 'Hrvatski' },
       ],
-      coversHeading: 'Što web stranica sadrži',
+      coversHeading: 'Što studenti mogu učiniti?',
       covers: [
-        'Predgovor i 20 poglavlja, od povijesti genetike i Mendelovih zakona do tehnologije rekombinantne DNA',
-        'Svako poglavlje završava sažetkom, ponavljanjem i kvizom',
-        'Teme od kromosoma, replikacije DNA i ekspresije gena do populacijske i evolucijske genetike',
-        'Rječnik',
-        'Popis literature',
+        'Pretražiti gradivo u 20 poglavlja',
+        'Pronaći objašnjenja genetičkih pojmova u rječniku',
+        'Ponoviti gradivo uz sažetke i provjeriti znanje u kvizovima',
       ],
       testimonial: {
         quote: [
@@ -430,7 +407,7 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
       description:
         'Studija slučaja: web stranica Herbarium Croaticum i Herbarija Ive i Marije Horvat na Prirodoslovno-matematičkom fakultetu Sveučilišta u Zagrebu, s virtualnim herbarijem i tražilicom.',
       eyebrow: 'Studija slučaja · Zbirka · PMF',
-      lead: 'Web stranica Herbarium Croaticum i Herbarija Ive i Marije Horvat, dviju najstarijih i najvećih zbirki mahovina, papratnjača i vaskularnih biljaka u Hrvatskoj, na Prirodoslovno-matematičkom fakultetu Sveučilišta u Zagrebu.',
+      lead: 'Na web-stranici sam predstavila dvije herbarijske zbirke zagrebačkog PMF-a, Herbarium Croaticum i Herbarij Ive i Marije Horvat. Posebnu sam rubriku posvetila istraživačima koji žele pristupiti građi i citirati zbirke.',
       imageAlt: 'Početna stranica web stranice Herbarium Croaticum',
       facts: [
         { label: 'Projekt', value: 'Web stranica herbarijskih zbirki' },
@@ -441,14 +418,11 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
         { label: 'Ustanova', value: 'Prirodoslovno-matematički fakultet Sveučilišta u Zagrebu' },
         { label: 'Jezik', value: 'Hrvatski' },
       ],
-      coversHeading: 'Što web stranica sadrži',
+      coversHeading: 'Što posjetitelji mogu učiniti?',
       covers: [
-        'O herbariju: povijest, djelatnici, suradnici i volonteri, studenti, iz medija',
-        'Djelatnosti: redovite aktivnosti, radionice i suradnja, projekti, publikacije',
-        'Pristup materijalu, s virtualnim herbarijem i tražilicom',
-        'Kako citirati zbirke',
-        'Zanimljivosti',
-        'Kontakt',
+        'Pretražiti primjerke u virtualnom herbariju',
+        'Pronaći upute za korištenje i citiranje građe',
+        'Upoznati istraživačke projekte i radionice herbarija',
       ],
       visit: 'Posjetite web stranicu',
       back: 'Svi radovi',
@@ -489,22 +463,18 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
       description:
         'Studija slučaja: web stranica Saveza europskih fikoloških društava (FEPS), s novostima, članstvom, publikacijama i simpozijima.',
       eyebrow: 'Studija slučaja · Savez društava · Europa',
-      lead: 'Web stranica Saveza europskih fikoloških društava (FEPS), koji ujedinjuje 11 fikoloških društava u Europi.',
+      lead: 'Za FEPS, savez koji okuplja 11 europskih društava posvećenih proučavanju algi, izradila sam web-stranicu na engleskom jeziku. Na njoj sam povezala novosti iz pojedinih društava s najavama međunarodnih simpozija.',
       imageAlt: 'Početna stranica web stranice FEPS-a',
       facts: [
         { label: 'Projekt', value: 'Web stranica saveza' },
         { label: 'Organizacija', value: 'Federation of European Phycological Societies (FEPS), koja ujedinjuje 11 fikoloških društava u Europi' },
         { label: 'Jezik', value: 'Engleski' },
       ],
-      coversHeading: 'Što web stranica sadrži',
+      coversHeading: 'Što posjetitelji mogu učiniti?',
       covers: [
-        'Novosti i obavijesti fikoloških društava i događanja diljem Europe',
-        'O FEPS-u i kako se uključiti',
-        'Članstvo',
-        'Publikacije',
-        'Simpozije',
-        'Blog i galeriju',
-        'Kontakt i politiku privatnosti',
+        'Pratiti vijesti iz društava članica',
+        'Pronaći publikacije i najave simpozija',
+        'Saznati kako se uključiti u rad Saveza',
       ],
       visit: 'Posjetite web stranicu',
       back: 'Svi radovi',
@@ -547,7 +517,7 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
       description:
         'Studija slučaja: web stranica Croatian National Diatom Collection, prve institucijske zbirke dijatomeja u Hrvatskoj, s mikroskopskim preparatima, mokrim uzorcima i tipskim materijalom.',
       eyebrow: 'Studija slučaja · Zbirka · PMF',
-      lead: 'Web stranica Croatian National Diatom Collection, prve institucijske zbirke dijatomeja u Hrvatskoj, s mikroskopskim preparatima, mokrim uzorcima i tipskim materijalom.',
+      lead: 'Za prvu institucijsku zbirku dijatomeja u Hrvatskoj izradila sam web-stranicu na engleskom jeziku. Istraživačima je dostupan pregled vrsta i tipskog materijala, a učenicima i studentima poseban odjeljak za učenje.',
       imageAlt: 'Početna stranica web stranice Croatian National Diatom Collection',
       facts: [
         { label: 'Projekt', value: 'Web stranica zbirke' },
@@ -557,14 +527,11 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
         },
         { label: 'Jezik', value: 'Engleski' },
       ],
-      coversHeading: 'Što web stranica sadrži',
+      coversHeading: 'Što posjetitelji mogu učiniti?',
       covers: [
-        'O zbirci, njezinoj povijesti i načinu pohrane materijala',
-        'Vrste: tipski materijal i popis svih vrsta',
-        'Projekte: Biota, TurtleBIOME, Collection i Diatoms of Krka River',
-        'Galeriju',
-        'Edukaciju za studente i učenike',
-        'Kontakt',
+        'Pregledati popis vrsta i podatke o tipskom materijalu',
+        'Doznati kako se čuvaju mikroskopski preparati i mokri uzorci',
+        'Istražiti projekte u kojima se koristi građa iz zbirke',
       ],
       visit: 'Posjetite web stranicu',
       back: 'Svi radovi',

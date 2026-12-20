@@ -69,14 +69,14 @@ export const projects: Project[] = [
     title: 'Genetics e-book',
     summary:
       'Comprehensive online genetics textbook for biology students at University of Zagreb, featuring interactive content and modern web design.',
-    href: 'https://www.genetika.biol.pmf.hr',
+    href: 'https://renatahorvat.com/work/genetika',
     tags: ['Education', 'Genetics', 'Biology', 'E-learning'],
     icon: 'book',
     iconBg: 'blue-purple',
     category: 'elearning',
     featured: true,
     image: '/images/work/genetika.jpg',
-    role: 'Web design, WordPress build and educational diagrams for a university textbook.',
+    role: 'Design, development and illustrations for a new online genetics textbook.',
     caseStudySlug: 'genetika',
   },
   {
