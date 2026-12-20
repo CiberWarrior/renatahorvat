@@ -4,7 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import CaseCard from "../components/CaseCard.astro";
 import ContactCta from "../components/ContactCta.astro";
-import { categoryColor, portfolio, type ProjectCategory } from "../lib/projects";
+import { categoryColor, portfolio, featuredProjects, type ProjectCategory } from "../lib/projects";
 import { projectRolesHr, projectSummariesHr, projectTitlesHr } from "../i18n/projects";
 import { getLocale, localizePath, pageHref, pluralForm, useTranslations } from "../i18n/utils";
 import type { UiKey } from "../i18n/ui";
@@ -24,19 +24,20 @@ const pageKeywords = t('work.keywords');
 const portfolioStructuredData = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Renata Horvat Portfolio",
+  "name": pageTitle,
+  "inLanguage": locale,
   "description": pageDescription,
   "url": pagePath('/work'),
   "mainEntity": {
     "@type": "ItemList",
-    "itemListElement": portfolio.slice(0, 10).map((project, index) => ({
+    "itemListElement": featuredProjects.map((project, index) => ({
       "@type": "ListItem",
       "position": index + 1,
       "item": {
         "@type": "CreativeWork",
         "name": locale === 'hr' ? projectTitlesHr[project.title] ?? project.title : project.title,
         "description": locale === 'hr' ? projectSummariesHr[project.title] ?? project.summary : project.summary,
-        "url": project.href || undefined
+        "url": project.caseStudySlug ? pagePath(`/work/${project.caseStudySlug}`) : project.href
       }
     }))
   }
@@ -53,19 +54,7 @@ const featuredMeta: Record<string, UiKey> = {
   'FEPS - Federation of European Phycological Societies': 'meta.society',
   'Croatian Biological Society (HBD-SBC)': 'meta.societyCroatia',
 };
-const featuredOrder = [
-  'Mirisni potpisi - Fragrant Signatures',
-  'Bacteriology e-book',
-  'Genetics e-book',
-  'ICD11 - XI. International Congress of Dipterology',
-  'IST 2027 - 19th International Symposium on Trichoptera',
-  'Herbarium Croaticum',
-];
-const featuredRank = (title: string) => {
-  const index = featuredOrder.indexOf(title);
-  return index < 0 ? featuredOrder.length : index;
-};
-const featured = portfolio.flatMap((p) =>
+const featured = featuredProjects.flatMap((p) =>
   p.featured && p.image
     ? [{
         ...p,
@@ -74,7 +63,7 @@ const featured = portfolio.flatMap((p) =>
         meta: featuredMeta[p.title] ? t(featuredMeta[p.title]) : '',
       }]
     : []
-).sort((a, b) => featuredRank(a.title) - featuredRank(b.title));
+);
 
 const groups: { category: ProjectCategory; name: string }[] = [
   { category: 'conference', name: t('work.group.conference') },
@@ -140,7 +129,7 @@ const host = (href: string) => {
   <section class="py-14 sm:py-16" aria-labelledby="featured-heading">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <h2 id="featured-heading" class="mb-10 font-serif text-3xl font-medium text-ink sm:text-4xl">{t('work.featured')}</h2>
-      <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {featured.map((project) => (
           <CaseCard
             title={locale === 'hr' ? projectTitlesHr[project.title] ?? project.title : project.title}

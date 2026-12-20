@@ -12,7 +12,6 @@ const icons = {
   programme: '<rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M8 3.2v3.2M16 3.2v3.2M4 9.5h16M8 13h2.2M12 13h2.2M8 16.2h2.2"/>',
   checkin: '<circle cx="9" cy="8" r="2.4"/><path d="M4.6 18.4c.55-2.5 2.3-3.9 4.4-3.9s3.85 1.4 4.4 3.9M15.2 11.2l1.7 1.7 3.2-3.4"/>',
   vote: '<path d="M4.5 19h15"/><path d="M7.5 19v-5.2M12 19V8.2M16.5 19v-8"/>',
-  languages: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.1 2.2 3.2 4.9 3.2 8s-1.1 5.8-3.2 8c-2.1-2.2-3.2-4.9-3.2-8s1.1-5.8 3.2-8z"/>',
 } as const;
 
 const features = [
@@ -22,7 +21,6 @@ const features = [
   { icon: icons.programme, text: t('meetflow.feature4') },
   { icon: icons.checkin, text: t('meetflow.feature5') },
   { icon: icons.vote, text: t('meetflow.feature6') },
-  { icon: icons.languages, text: t('meetflow.feature7') },
 ];
 
 // Sample data for the illustrated previews (not real participants)
@@ -49,7 +47,7 @@ const frame = 'mf-card min-w-0 overflow-hidden rounded-xl border border-paper/15
 const dots = 'h-1.5 w-1.5 rounded-full bg-ink-soft/35';
 ---
 
-<section id="meetflow" class="relative isolate scroll-mt-20 overflow-hidden bg-ink py-16 text-paper sm:py-24" aria-labelledby="meetflow-heading">
+<section id="meetflow" class="relative isolate scroll-mt-20 overflow-hidden bg-ink py-12 text-paper sm:py-18" aria-labelledby="meetflow-heading">
   <div class="mf-texture pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
   <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-16">
@@ -80,7 +78,7 @@ const dots = 'h-1.5 w-1.5 rounded-full bg-ink-soft/35';
 
       <a
         href={demoHref}
-        class="mf-cta group mt-9 inline-flex min-h-11 w-fit max-w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-paper py-3 pl-6 pr-5 font-medium text-ink transition-colors hover:bg-sci-soft"
+        class="mf-cta group mt-9 inline-flex min-h-11 w-fit max-w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-md bg-paper py-3 pl-6 pr-5 font-medium text-ink transition-colors hover:bg-sci-soft"
         onclick="if(typeof window.gtag !== 'undefined') window.gtag('event', 'cta_click', { cta_type: 'meetflow_demo', cta_location: 'meetflow' })"
       >
         {t('meetflow.cta')} <span class="inline-block transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true">→</span>
@@ -88,48 +86,48 @@ const dots = 'h-1.5 w-1.5 rounded-full bg-ink-soft/35';
     </div>
 
     <div class="relative min-w-0" data-mf-stage>
-      <div class="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.28fr_.78fr] lg:items-center lg:gap-x-3 lg:gap-y-4">
+      <div class="relative grid gap-3 min-[480px]:grid-cols-2">
 
         <!-- 1. Dashboard -->
-        <figure role="img" aria-label={t('meetflow.alt1')} class:list={[frame, 'sm:col-span-2 lg:col-span-1 lg:row-span-2 lg:self-center']} style="--d:.05s">
+        <figure role="img" aria-label={t('meetflow.alt1')} class:list={[frame, 'min-[480px]:col-span-2']} style="--d:.05s">
           <div aria-hidden="true">
             <div class="flex items-center gap-1.5 border-b border-rule bg-paper px-3 py-2">
               <span class={dots}></span><span class={dots}></span><span class={dots}></span>
             </div>
-            <div class="aspect-[16/10] space-y-3 p-4 sm:p-5">
+            <div class="space-y-3 p-4 sm:p-5">
               <p class="font-serif text-base font-medium sm:text-lg">{t('meetflow.dash.title')}</p>
-              <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
+              <div class="grid grid-cols-2 min-[440px]:grid-cols-4 gap-1.5 sm:gap-2">
                 {stats.map((stat) => (
                   <div class="rounded-md border border-rule bg-paper px-1.5 py-1.5 sm:px-2">
-                    <p class="truncate text-[9px] tracking-tight text-ink-soft sm:text-[11px] lg:text-[9.5px]">{stat.label}</p>
+                    <p class="text-xs text-ink-soft">{stat.label}</p>
                     <p class="font-serif text-lg font-medium leading-tight tabular-nums sm:text-xl">{stat.value}</p>
                   </div>
                 ))}
               </div>
               <div class="rounded-md border border-rule p-3">
-                <div class="flex h-20 items-end gap-1 sm:h-24">
-                  {bars.map((h, i) => <span class="mf-bar flex-1 rounded-t-sm bg-sci" style={`height:${h}%;--i:${i}`}></span>)}
+                <div class="flex h-16 items-end gap-1.5 sm:h-20">
+                  {bars.map((h, i) => <span class="mf-bar flex-1 rounded-t-sm bg-linear-to-t from-sci to-teal-400" style={`height:${h}%;--i:${i}`}></span>)}
                 </div>
-                <p class="mt-2 text-[10px] text-ink-soft sm:text-[11px]">{t('meetflow.dash.chart')}</p>
+                <p class="mt-2 text-[10px] text-ink-soft sm:text-xs">{t('meetflow.dash.chart')}</p>
               </div>
             </div>
           </div>
         </figure>
 
         <!-- 2. Abstract review -->
-        <figure role="img" aria-label={t('meetflow.alt2')} class:list={[frame, 'relative z-10 lg:-ml-6']} style="--d:.2s">
+        <figure role="img" aria-label={t('meetflow.alt2')} class:list={[frame, 'relative']} style="--d:.2s">
           <div aria-hidden="true">
             <div class="flex items-center gap-1.5 border-b border-rule bg-paper px-3 py-2">
               <span class={dots}></span><span class={dots}></span><span class={dots}></span>
             </div>
-            <div class="aspect-[16/10] space-y-3 p-4">
+            <div class="space-y-3 p-4">
               <p class="text-xs font-medium">{t('meetflow.abs.title')}</p>
               <div class="flex h-2 overflow-hidden rounded-full">
                 {statuses.map((s, i) => <span class="mf-fill" style={`width:${(s.value / statusTotal) * 100}%;background:${s.color};--i:${i * 4 + 6}`}></span>)}
               </div>
               <ul class="space-y-1.5">
                 {statuses.map((s) => (
-                  <li class="flex items-center gap-2 text-[11px]">
+                  <li class="flex items-center gap-2 text-xs">
                     <span class="h-2 w-2 shrink-0 rounded-full" style={`background:${s.color}`}></span>
                     <span class="flex-1 truncate">{s.label}</span>
                     <span class="font-medium tabular-nums">{s.value}</span>
@@ -141,17 +139,17 @@ const dots = 'h-1.5 w-1.5 rounded-full bg-ink-soft/35';
         </figure>
 
         <!-- 3. Check-in -->
-        <figure role="img" aria-label={t('meetflow.alt3')} class:list={[frame, 'relative z-10 lg:-ml-6']} style="--d:.35s">
+        <figure role="img" aria-label={t('meetflow.alt3')} class:list={[frame, 'relative']} style="--d:.35s">
           <div aria-hidden="true">
             <div class="flex items-center gap-1.5 border-b border-rule bg-paper px-3 py-2">
               <span class={dots}></span><span class={dots}></span><span class={dots}></span>
             </div>
-            <div class="aspect-[16/10] space-y-3 p-4">
+            <div class="space-y-3 p-4">
               <p class="text-xs font-medium">{t('meetflow.ci.title')}</p>
               <ul class="space-y-2.5">
                 {sessions.map((s, i) => (
                   <li>
-                    <div class="flex items-center justify-between text-[11px]">
+                    <div class="flex items-center justify-between text-xs">
                       <span class="truncate">{s.label}</span>
                       <span class="font-medium tabular-nums">{s.percent}%</span>
                     </div>

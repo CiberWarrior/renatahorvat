@@ -68,11 +68,17 @@ const starPath = 'M0 -11 Q2 -11 4 -4 L11 -3 Q14 -2 10 2 L6 6 L7 12 Q7 14 3 12 L0
 
       <div class="grid gap-6 md:grid-cols-2">
         {c.packages.map((pkg) => (
-          <article class="flex min-w-0 flex-col gap-5 rounded-2xl border border-rule bg-surface p-6 sm:p-8">
+          <article class:list={['flex min-w-0 flex-col gap-5 rounded-2xl border p-6 sm:p-8',
+            pkg.need === 'one-page' ? 'border-rule bg-surface' : 'border-sci/30 bg-sci-soft/60']}>
             <div>
+              <p class="mb-4 font-mono text-xs uppercase tracking-wider text-sci">
+                {pkg.need === 'one-page'
+                  ? (locale === 'hr' ? 'Jedna stranica' : 'Single page')
+                  : (locale === 'hr' ? 'Više stranica' : 'Multiple pages')}
+              </p>
               <h3 class="font-serif text-3xl font-medium leading-tight text-ink">{pkg.name}</h3>
               <p class="mt-2 text-[15px] leading-relaxed text-ink-soft">{pkg.for}</p>
-              <p class="mt-4 font-serif text-2xl leading-none text-ink sm:text-[1.75rem]">
+              <p class="mt-6 flex items-baseline gap-2 font-serif text-4xl leading-none text-sci-dark sm:text-5xl">
                 <span class="font-text text-sm text-ink-soft">{c.from}</span>{pkg.price}
               </p>
             </div>
@@ -215,6 +221,23 @@ const starPath = 'M0 -11 Q2 -11 4 -4 L11 -3 Q14 -2 10 2 L6 6 L7 12 Q7 14 3 12 L0
             <li class="rounded-full border border-rule bg-surface px-3.5 py-1.5 text-sm text-ink">{item}</li>
           ))}
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-rule py-12 sm:py-16" aria-labelledby="faq-heading">
+    <div class="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-[1fr_2fr]">
+      <h2 id="faq-heading" class="font-serif text-3xl font-medium sm:text-4xl">{c.faqHeading}</h2>
+      <div class="divide-y divide-rule border-y border-rule">
+        {c.faq.map(([question, answer]) => (
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 font-medium hover:text-sci [&::-webkit-details-marker]:hidden">
+              {question}
+              <span aria-hidden="true" class="text-2xl leading-none text-sci transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="max-w-prose pb-6 leading-relaxed text-ink-soft">{answer}</p>
+          </details>
+        ))}
       </div>
     </div>
   </section>

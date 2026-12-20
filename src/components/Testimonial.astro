@@ -1,0 +1,12 @@
+---
+import type { CaseStudy } from '../i18n/caseStudies';
+interface Props { testimonial: NonNullable<CaseStudy['testimonial']>; excerpt?: boolean }
+const { testimonial, excerpt } = Astro.props;
+---
+<figure class="relative rounded-2xl bg-sci-soft p-6 sm:p-8 sm:pl-20">
+  <span aria-hidden="true" class="absolute top-6 left-6 hidden font-serif text-7xl text-sci sm:block">“</span>
+  <blockquote class="space-y-3 font-serif text-xl leading-snug text-pretty text-ink sm:text-2xl">
+    {testimonial.quote.slice(0, excerpt ? 1 : undefined).map(line => <p>{line}</p>)}
+  </blockquote>
+  <figcaption class="mt-4 text-sm font-medium text-sci-dark">{testimonial.by}</figcaption>
+</figure>

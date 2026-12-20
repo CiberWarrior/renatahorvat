@@ -7,6 +7,22 @@ const t = useTranslations(locale);
 
 <footer class="border-t border-rule bg-paper font-text text-ink">
   <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-rule pb-5">
+      <a href={pageHref('/', locale)} class="inline-flex items-center gap-3 font-serif text-2xl font-medium">
+        <svg viewBox="0 0 54 42" width="54" height="42" aria-hidden="true" fill="none" stroke="#146d63" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 10v12q0 11 11 11h10q10 0 10-10v-4" stroke-width="8"/>
+          <path d="M5 10v12q0 11 11 11h10q10 0 10-10v-4" stroke="#ade1d6" stroke-width="5.5"/>
+          <rect x="17" y="27" width="7" height="12" rx="2" fill="#d3e4ea"/>
+          <path d="m36 2 3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z" fill="#b494f1"/>
+          <circle cx="50" cy="27" r="2" fill="#45cddd"/>
+        </svg>
+        Renata Horvat
+      </a>
+      <a href="#main-content" class="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-sci">
+        {locale === 'hr' ? 'Na vrh stranice' : 'Back to top'}
+        <span aria-hidden="true" class="grid size-9 place-items-center rounded-full border border-sci/40 transition-colors group-hover:bg-sci group-hover:text-white">↑</span>
+      </a>
+    </div>
     <div class="flex flex-col gap-3 text-sm text-ink-soft md:flex-row md:items-center md:justify-between">
       <p>© {new Date().getFullYear()} Renata Horvat · {t('footer.location')}</p>
       <div class="flex flex-wrap items-center gap-4">

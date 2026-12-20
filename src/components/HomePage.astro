@@ -1,4 +1,7 @@
 ---
+import ServiceArt from './ServiceArt.astro';
+import Testimonial from './Testimonial.astro';
+import { caseStudies } from '../i18n/caseStudies';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
@@ -13,6 +16,7 @@ import { getLocale, pageHref, useTranslations } from '../i18n/utils';
 
 const locale = getLocale(Astro.url);
 const t = useTranslations(locale);
+const genetics = caseStudies.genetika[locale];
 const prices = pricesContent[locale];
 
 const previews = [
@@ -29,6 +33,7 @@ const previewProjects = previews.flatMap(({ title, meta }) => {
 });
 
 const services = (['web', 'graphic', 'ads'] as const).map((key) => ({
+  key,
   title: t(`home.services.${key}.title`),
   text: t(`home.services.${key}.text`),
   items: [
@@ -56,7 +61,7 @@ const pageKeywords = t('home.keywords');
   <Hero />
 
   <!-- Selected work -->
-  <section id="work" class="scroll-mt-20 border-b border-rule py-16 sm:py-20" aria-labelledby="work-heading">
+  <section id="work" class="scroll-mt-20 border-b border-rule py-12 sm:py-18" aria-labelledby="work-heading">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <h2 id="work-heading" class="font-serif text-4xl font-medium text-ink sm:text-[2.6rem]">{t('home.work.heading')}</h2>
@@ -64,7 +69,7 @@ const pageKeywords = t('home.keywords');
           {t('home.work.all')} <span class="inline-block transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true">→</span>
         </a>
       </div>
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="grid gap-4 md:grid-cols-3 lg:gap-6">
         {previewProjects.map((project) => (
           <CaseCard
             title={project.displayTitle}
@@ -84,20 +89,20 @@ const pageKeywords = t('home.keywords');
   <MeetFlow />
 
   <!-- Services -->
-  <section class="border-b border-rule bg-surface py-16 sm:py-20" aria-labelledby="services-heading">
+  <section class="border-b border-rule scroll-mt-20 bg-surface py-12 sm:py-18" id="services" aria-labelledby="services-heading">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
         <h2 id="services-heading" class="font-serif text-4xl font-medium text-ink sm:text-[2.6rem]">{t('home.services.heading')}</h2>
         <a href={pageHref('/prices', locale)} class="group font-medium text-sci hover:text-sci-dark">{t('home.services.pricing')} <span class="inline-block transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true">→</span></a>
       </div>
-      <p class="-mt-4 mb-3 max-w-2xl text-[15px] leading-relaxed text-ink-soft">{t('home.services.intro')}</p>
-      <p class="mb-8 max-w-2xl text-[15px] leading-relaxed text-ink-soft">{prices.intro}</p>
-      <div class="grid border-t border-ink md:grid-cols-2">
-        {services.map((service, i) => (
-          <div class={`grid min-w-0 content-start gap-3 border-b border-rule py-7 ${services.length % 2 === 1 && i === services.length - 1 ? 'md:col-span-2' : i % 2 === 1 ? 'md:border-l md:pl-8' : 'md:pr-8'}`}>
-            <h3 class="font-serif text-2xl font-medium text-ink">{service.title}</h3>
+      <p class="-mt-4 mb-8 max-w-2xl text-[15px] leading-relaxed text-ink-soft">{t('home.services.intro')}</p>
+      <div class="grid divide-y divide-rule border-t border-rule lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+        {services.map((service) => (
+          <div class="grid min-w-0 content-start gap-3 py-6 md:grid-cols-[14rem_1fr] md:gap-x-8 lg:grid-cols-1 lg:px-7 lg:first:pl-0 lg:last:pr-0">
+            <div class="self-center md:row-span-3 lg:row-span-1"><ServiceArt kind={service.key} /></div>
+            <h3 class="font-serif text-[1.65rem] font-medium leading-tight text-balance text-ink lg:min-h-[2.5em] lg:max-w-[18ch]">{service.title}</h3>
             <p class="text-[15px] leading-relaxed text-ink-soft">{service.text}</p>
-            <ul class={`list-disc space-y-1 pl-5 text-[15px] text-ink marker:text-sci ${services.length % 2 === 1 && i === services.length - 1 ? 'md:grid md:grid-cols-3 md:gap-x-8' : ''}`}>
+            <ul class="list-disc space-y-1.5 pl-5 text-[15px] text-ink marker:text-sci">
               {service.items.map((item) => <li>{item}</li>)}
             </ul>
           </div>
@@ -107,11 +112,11 @@ const pageKeywords = t('home.keywords');
   </section>
 
   <!-- About -->
-  <section id="about" class="scroll-mt-20 border-b border-rule py-16 sm:py-20" aria-labelledby="about-heading">
-    <div class="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 md:grid-cols-[180px_1fr] md:gap-16">
+  <section id="about" class="scroll-mt-20 border-b border-rule py-12 sm:py-18" aria-labelledby="about-heading">
+    <div class="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 md:grid-cols-[210px_1fr] md:gap-16">
       <!-- Portrait -->
       <div class="flex items-center gap-5 md:flex-col md:items-start md:gap-6">
-        <div class="relative h-32 w-32 shrink-0 md:h-36 md:w-36">
+        <div class="relative h-32 w-32 shrink-0 md:h-52 md:w-52">
           <span class="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-full bg-sci-soft" aria-hidden="true"></span>
           <img
             src="/images/renatahorvat.jpg"
@@ -139,31 +144,38 @@ const pageKeywords = t('home.keywords');
         <dl class="grid grid-cols-3 gap-4 border-t border-rule pt-6">
           <div class="flex flex-col-reverse justify-end">
             <dt class="text-sm text-ink-soft">{t('home.about.years')}</dt>
-            <dd class="font-serif text-3xl font-medium tabular-nums text-sci">
+            <dd class="font-serif text-4xl font-medium tabular-nums sm:text-5xl text-sci">
               <span class="sr-only">20+</span>
               <span aria-hidden="true" data-count="20" data-suffix="+">20+</span>
             </dd>
           </div>
           <div class="flex flex-col-reverse justify-end">
             <dt class="text-sm text-ink-soft">{t('home.about.projects')}</dt>
-            <dd class="font-serif text-3xl font-medium tabular-nums text-sci">
+            <dd class="font-serif text-4xl font-medium tabular-nums sm:text-5xl text-sci">
               <span class="sr-only">50+</span>
               <span aria-hidden="true" data-count="50" data-suffix="+">50+</span>
             </dd>
           </div>
           <div class="flex flex-col-reverse justify-end">
             <dt class="text-sm text-ink-soft">{t('home.about.institutions')}</dt>
-            <dd class="font-serif text-3xl font-medium tabular-nums text-sci">
+            <dd class="font-serif text-4xl font-medium tabular-nums sm:text-5xl text-sci">
               <span class="sr-only">15+</span>
               <span aria-hidden="true" data-count="15" data-suffix="+">15+</span>
             </dd>
           </div>
         </dl>
       </div>
+      {genetics.testimonial && (
+        <div class="md:col-span-2">
+          <Testimonial testimonial={genetics.testimonial} excerpt />
+          <a class="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-sci hover:underline"
+             href={pageHref('/work/genetika', locale)}>{genetics.title} →</a>
+        </div>
+      )}
     </div>
   </section>
 
-  <section class="border-b border-rule py-16 sm:py-20" aria-labelledby="quote-steps-heading">
+  <section class="border-b border-rule py-12 sm:py-18" aria-labelledby="quote-steps-heading">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <h2 id="quote-steps-heading" class="mb-10 font-serif text-4xl font-medium text-ink sm:text-[2.6rem]">{prices.stepsHeading}</h2>
       <ol class="grid gap-8 md:grid-cols-3 md:gap-10">

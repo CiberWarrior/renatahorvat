@@ -268,3 +268,19 @@ export const projects: Project[] = [
 
 /** Projects shown on the site */
 export const portfolio = projects.filter((p) => !p.archived && p.href.trim() !== '');
+
+const featuredOrder = [
+  'Mirisni potpisi - Fragrant Signatures',
+  'Bacteriology e-book',
+  'Genetics e-book',
+  'ICD11 - XI. International Congress of Dipterology',
+  'IST 2027 - 19th International Symposium on Trichoptera',
+  'Herbarium Croaticum',
+];
+const featuredRank = (title: string) => {
+  const index = featuredOrder.indexOf(title);
+  return index < 0 ? featuredOrder.length : index;
+};
+export const featuredProjects = portfolio
+  .filter(p => p.featured && p.image)
+  .sort((a, b) => featuredRank(a.title) - featuredRank(b.title));

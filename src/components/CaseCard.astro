@@ -21,27 +21,30 @@ try {
   rel={caseHref ? undefined : 'noopener noreferrer'}
   aria-label={caseHref ? title : t('card.visit', { title })}
   data-reveal
-  class="group flex min-w-0 flex-col rounded-xl border border-rule bg-surface p-2 transition-[border-color,box-shadow,transform] duration-300 hover:border-sci/50 hover:shadow-[0_14px_30px_-18px_rgb(21_33_30/.45)] motion-safe:hover:-translate-y-0.5"
-  onclick={`if(typeof window.gtag !== 'undefined') window.gtag('event', 'project_view', { project_title: ${JSON.stringify(title)}, project_url: ${JSON.stringify(href)} })`}
+  class="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-rule bg-surface transition-[border-color,box-shadow,transform] duration-300 hover:border-sci/50 hover:shadow-[0_14px_30px_-18px_rgb(21_33_30/.45)] motion-safe:hover:-translate-y-1"
+  onclick={`if(typeof window.gtag !== 'undefined') window.gtag('event', 'project_view', { project_title: ${JSON.stringify(title)}, project_url: ${JSON.stringify(caseHref ?? href)} })`}
 >
-  <div class="overflow-hidden rounded-lg bg-paper ring-1 ring-rule ring-inset">
-    <img
-      src={image}
-      alt=""
-      width="1600"
-      height="771"
-      loading="lazy"
-      decoding="async"
-      class="aspect-[16/9] w-full object-cover object-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
-    />
+  <div class="overflow-hidden border-b border-rule bg-paper">
+    <picture>
+      <source type="image/webp" srcset={image.replace('/work/', '/work/cards/').replace(/\.jpg$/, '.webp')} />
+      <img
+        src={image}
+        alt=""
+        width="1600"
+        height="771"
+        loading="lazy"
+        decoding="async"
+        class="aspect-[16/9] w-full object-cover object-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+      />
+    </picture>
   </div>
 
-  <div class="flex flex-1 flex-col px-2.5 pt-4 pb-1">
-    <p class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[.06em] text-ink-soft">
+  <div class="flex flex-1 flex-col px-5 pt-5 pb-4">
+    <p class="flex items-center gap-2 font-mono text-xs uppercase tracking-[.06em] text-ink-soft">
       <span class="h-2 w-2 shrink-0 rounded-full" style={`background:${categoryColor[category]}`} aria-hidden="true"></span>
       {meta}
     </p>
-    <h3 class="mt-2 font-serif text-[1.3rem] font-medium leading-snug text-balance text-ink">{displayTitle}</h3>
+    <h3 class="mt-2 font-serif text-[1.4rem] transition-colors group-hover:text-sci font-medium leading-snug text-balance text-ink">{displayTitle}</h3>
     <p class="mt-1.5 mb-4 text-[15px] leading-relaxed text-ink-soft">{role || summary}</p>
 
     <div class="mt-auto flex items-center justify-between gap-3 border-t border-rule pt-3">

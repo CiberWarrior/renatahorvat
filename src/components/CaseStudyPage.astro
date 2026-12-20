@@ -1,4 +1,6 @@
 ---
+import Testimonial from './Testimonial.astro';
+import { featuredProjects } from '../lib/projects';
 import Layout from '../layouts/Layout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
@@ -14,14 +16,19 @@ const study = caseStudies[slug];
 const c = study[locale];
 const pagePath = (path: string) => new URL(localizePath(path, locale), Astro.site).href;
 
+const slugs = featuredProjects.flatMap(p => p.caseStudySlug ? [p.caseStudySlug] : []);
+const index = slugs.indexOf(slug);
+const neighbours = [-1, 1].map(offset => slugs[(index + offset + slugs.length) % slugs.length]);
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
   name: c.title,
   description: c.description,
+  image: study.image ? new URL(study.image, Astro.site).href : undefined,
   url: pagePath(`/work/${slug}`),
   sameAs: c.availability ? undefined : study.href,
-  inLanguage: 'en',
+  inLanguage: locale,
   creator: { '@id': 'https://renatahorvat.com/#person' },
 };
 ---
@@ -30,6 +37,7 @@ const structuredData = {
   title={c.metaTitle}
   description={c.description}
   ogImage={study.image}
+  ogImageAlt={c.imageAlt}
   structuredData={structuredData}
   breadcrumbs={[
     { name: t('nav.home'), url: locale === 'hr' ? pagePath('/') : 'https://renatahorvat.com' },
@@ -40,11 +48,11 @@ const structuredData = {
   <Header />
 
   <article>
-    <section class="border-b border-rule py-14 sm:py-16">
+    <section class="pt-12 sm:pt-16">
       <div class="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
         <p class="font-mono text-xs uppercase tracking-[.08em] text-ink-soft">{c.eyebrow}</p>
         <h1 class="max-w-3xl font-serif text-4xl font-medium leading-tight text-balance text-ink sm:text-5xl">{c.title}</h1>
-        <p class="max-w-2xl text-lg leading-relaxed text-ink-soft">{c.lead}</p>
+        <p class="max-w-3xl text-lg leading-relaxed text-ink-soft">{c.lead}</p>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
           {c.availability ? (
             <span class="font-mono text-sm text-sci">{c.availability}</span>
@@ -63,17 +71,23 @@ const structuredData = {
       </div>
     </section>
 
-    <section class="py-14 sm:py-16">
+    {study.image && (
+      <figure class="mx-auto mt-8 max-w-6xl px-4 sm:mt-12 sm:px-6">
+        <div class="grid items-center justify-items-center gap-6 rounded-2xl border border-rule bg-sci-soft p-3 sm:grid-cols-[minmax(0,1fr)_20%] sm:p-6 lg:gap-10 lg:p-10">
+          <img src={study.image} alt={c.imageAlt ?? ''} width={slug === "genetika" ? 1280 : 1600} height={slug === "genetika" ? 720 : 771} fetchpriority="high"
+            class="block h-auto w-full rounded-lg shadow-lg" />
+          <div class="w-52 max-w-full rounded-[1.6rem] bg-ink p-1.5 shadow-xl sm:w-full">
+            <img src={study.image.replace('/work/', '/work/mobile/').replace(/\.jpg$/, '.webp')}
+              alt={locale === 'hr' ? `Mobilni prikaz projekta ${c.title}` : `Mobile view of ${c.title}`}
+              width="480" height={slug === 'hbd-sbc' ? 820 : 1039} decoding="async"
+              class="block h-auto w-full rounded-[1.25rem]" />
+          </div>
+        </div>
+      </figure>
+    )}
+    <section class="py-12 sm:py-16">
       <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
         <div class="space-y-12">
-          {study.image && (
-            <figure class="space-y-2">
-              <div class="overflow-hidden rounded-xl border border-rule bg-surface p-2">
-                <img src={study.image} alt={c.imageAlt ?? ''} width="1600" height="771" decoding="async" class="aspect-[16/9] w-full rounded-lg object-cover object-top" />
-              </div>
-            </figure>
-          )}
-
           <div class="space-y-4">
             <h2 class="font-serif text-3xl font-medium text-ink">{c.coversHeading}</h2>
             <ul class="list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-ink marker:text-sci">
@@ -82,10 +96,7 @@ const structuredData = {
           </div>
 
           {c.testimonial && (
-            <blockquote class="max-w-2xl border-l-2 border-sci pl-5">
-              {c.testimonial.quote.map((paragraph) => <p class="font-serif text-xl leading-snug text-ink [&:not(:first-child)]:mt-3">{paragraph}</p>)}
-              <footer class="mt-3 text-sm text-ink-soft">{c.testimonial.by}</footer>
-            </blockquote>
+            <Testimonial testimonial={c.testimonial} />
           )}
         </div>
 
@@ -99,6 +110,21 @@ const structuredData = {
         </dl>
       </div>
     </section>
+    {index >= 0 && slugs.length > 1 && (
+      <nav aria-label={t('nav.work')} class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid gap-4 border-t border-rule py-8 sm:grid-cols-2 sm:gap-10">
+          {neighbours.map((id, i) => (
+            <a href={pageHref(`/work/${id}`, locale)} rel={i ? 'next' : 'prev'}
+               class:list={['group grid content-start gap-2 py-2', i && 'text-right']}>
+              <span class="text-sm font-medium text-sci group-hover:underline">
+                {i ? t('work.next') : t('work.previous')}
+              </span>
+              <span class="font-serif text-xl text-balance group-hover:text-sci">{caseStudies[id][locale].title}</span>
+            </a>
+          ))}
+        </div>
+      </nav>
+    )}
   </article>
 
   <ContactCta location="case_study_bottom" heading={t('work.cta.heading')} text={t('work.cta.text')} />
