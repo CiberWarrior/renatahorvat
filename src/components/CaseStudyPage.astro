@@ -20,7 +20,7 @@ const structuredData = {
   name: c.title,
   description: c.description,
   url: pagePath(`/work/${slug}`),
-  sameAs: study.href,
+  sameAs: c.availability ? undefined : study.href,
   inLanguage: 'en',
   creator: { '@id': 'https://renatahorvat.com/#person' },
 };
@@ -46,14 +46,18 @@ const structuredData = {
         <h1 class="max-w-3xl font-serif text-4xl font-medium leading-tight text-balance text-ink sm:text-5xl">{c.title}</h1>
         <p class="max-w-2xl text-lg leading-relaxed text-ink-soft">{c.lead}</p>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a
-            href={study.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex min-h-11 items-center gap-2 rounded-md bg-sci px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-sci-dark"
-          >
-            {c.visit} <span aria-hidden="true">↗</span>
-          </a>
+          {c.availability ? (
+            <span class="font-mono text-sm text-sci">{c.availability}</span>
+          ) : (
+            <a
+              href={study.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center gap-2 rounded-md bg-sci px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-sci-dark"
+            >
+              {c.visit} <span aria-hidden="true">↗</span>
+            </a>
+          )}
           <a href={pageHref('/work', locale)} class="inline-flex min-h-11 items-center text-sm font-medium text-sci hover:text-sci-dark">← {c.back}</a>
         </div>
       </div>

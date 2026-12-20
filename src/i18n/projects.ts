@@ -9,7 +9,7 @@ export const projectRolesHr: Record<string, string> = {
     'Vrste, preparati i istraživački materijali na jednoj stranici.',
   'Bacteriology e-book': 'Online udžbenik i praktikum za sveučilišni kolegij iz bakteriologije.',
   'Genetics e-book':
-    'Web dizajn, izrada u WordPressu i edukativni dijagrami za sveučilišni udžbenik.',
+    'Dizajn, izrada i ilustracije za novo mrežno izdanje udžbenika iz genetike.',
   'ICD11 - XI. International Congress of Dipterology':
     'Web stranica kongresa s programom, registracijom, sažecima i predavačima.',
   'Croatian Biological Society (HBD-SBC)':
