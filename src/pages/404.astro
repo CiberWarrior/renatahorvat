@@ -1,26 +1,130 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
----
+import { ui } from '../i18n/ui';
+const labels = (strings: typeof ui.en) => Object.fromEntries(
+  Object.entries(strings).filter(([key]) => key.startsWith('cookie.') || key === 'skip.main' || key === 'footer.cookies')
+);
+const translations = {en: labels(ui.en), hr: labels(ui.hr)};
 
-<Layout title="Page not found | Renata Horvat" description="This page doesn't exist." noindex>
-  <Header />
-  <section class="py-24 sm:py-32">
-    <div class="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
-      <p class="font-mono text-xs uppercase tracking-[.08em] text-ink-soft">Error 404</p>
-      <h1 class="max-w-2xl font-serif text-4xl font-medium leading-tight text-balance text-ink sm:text-5xl">
-        This page doesn't exist
-      </h1>
-      <p class="max-w-xl text-lg leading-relaxed text-ink-soft">
-        The link may be outdated or the address may have been mistyped. Try one of the pages below.
-      </p>
-      <div class="flex flex-col gap-3 pt-2 sm:flex-row">
-        <a href="/" class="inline-flex items-center justify-center rounded-md bg-sci px-6 py-3 font-medium text-white transition-colors hover:bg-sci-dark">Back to home</a>
-        <a href="/work" class="inline-flex items-center justify-center rounded-md border border-rule bg-surface px-6 py-3 font-medium text-ink transition-colors hover:border-sci">View my work</a>
-        <a href="/contact" class="inline-flex items-center justify-center rounded-md border border-rule bg-surface px-6 py-3 font-medium text-ink transition-colors hover:border-sci">Contact</a>
-      </div>
+---
+<Layout title="404 · Page not found · Stranica nije pronađena | Renata Horvat" description="Page not found. Stranica nije pronađena." noindex>
+  <header class="mx-auto flex max-w-6xl items-center justify-between border-b border-rule px-5 py-5">
+    <a id="lost-home" class="font-serif text-2xl" href="/">Renata Horvat</a>
+    <button id="lost-language" class="min-h-11 text-sm text-ink-soft underline underline-offset-4" hidden></button>
+  </header>
+  <section class="mx-auto flex min-h-[78vh] max-w-3xl flex-col items-center justify-center px-5 py-12 text-center sm:py-16">
+    <svg class="mb-5 w-full max-w-[500px]" viewBox="0 0 500 215" aria-hidden="true" fill="none" stroke="#126d61" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+        <linearGradient id="tube" x2="0" y2="1">
+          <stop stop-color="#c1ebe3"/><stop offset="1" stop-color="#8dcec5"/>
+        </linearGradient>
+        <linearGradient id="spark" x2=".7" y2="1">
+          <stop stop-color="#ba00ef"/><stop offset=".5" stop-color="#6742ff"/><stop offset="1" stop-color="#29d3df"/>
+        </linearGradient>
+        <path id="four" d="M75 48 36 115Q32 125 43 125H137 M112 48V174"/>
+        <path id="zero" d="M248 45Q205 45 205 89V133Q205 177 248 177Q291 177 291 133V89Q291 45 248 45Z"/>
+        <path id="star" d="M0-12 4-4 13-3 6 3 8 12 0 8-8 12-6 3-13-3-4-4Z" fill="url(#spark)" stroke="none"/>
+        <g id="pipe4">
+          <use href="#four" stroke-width="24"/><use href="#four" stroke="url(#tube)" stroke-width="21"/>
+          <use href="#four" transform="translate(-3 -2)" stroke="#fff" opacity=".3" stroke-width="3"/>
+          <g fill="#cfe4df"><rect x="98" y="169" width="28" height="9" rx="3"/><rect x="98" y="43" width="28" height="9" rx="3"/><rect x="61" y="41" width="28" height="9" rx="3" transform="rotate(30 75 46)"/><rect x="134" y="111" width="9" height="28" rx="3"/></g>
+        </g>
+      </defs>
+      <path fill="#e1ece6" stroke="none" d="M24 153Q1 103 46 79Q69 7 134 44Q171 8 216 27Q270-4 318 39Q363 8 394 39Q480 14 483 106Q511 170 443 183H68Q32 182 24 153"/>
+      <ellipse cx="250" cy="199" rx="201" ry="6" fill="#e0eae4" stroke="none"/>
+      <use href="#pipe4"/><use href="#pipe4" x="321"/>
+      <use href="#zero" stroke-width="24"/><use href="#zero" stroke="url(#tube)" stroke-width="21"/>
+      <use href="#zero" transform="translate(-3 -2)" stroke="#fff" opacity=".3" stroke-width="3"/>
+      <path stroke-linecap="butt" d="M205 125H181M155 125H139" stroke-width="24"/>
+      <path stroke-linecap="butt" d="M205 125H181M155 125H139" stroke="#acdcd3" stroke-width="21"/>
+      <rect x="176" y="111" width="9" height="28" rx="3" fill="#cee4df"/>
+      <rect x="151" y="111" width="9" height="28" rx="3" fill="#cee4df"/>
+      <path d="M168 102Q155 76 170 65T181 40" stroke-dasharray="2 6" opacity=".65"/>
+      <g transform="translate(181 27)"><use href="#star" class="lost"/></g>
+      <g transform="translate(248 111)">
+        <circle r="33" fill="#79d6d2"/><circle r="28" fill="#f7faf6"/>
+        <path d="M-21 0H-25M21 0H25M0-21V-25M-15-15L-18-18M15-15L18-18M-6 17H6"/>
+        <path class="needle" d="M-3 4 14-17" stroke-width="2.5"/><circle r="4" fill="#ae86ed"/>
+      </g>
+      <path d="M291 154H310V177H333M310 65H344V43" opacity=".55"/>
+      <circle cx="333" cy="177" r="3" fill="#40c6d6"/><circle cx="344" cy="43" r="3" fill="#40c6d6"/>
+      <circle cx="315" cy="87" r="5" fill="#9750ef" stroke="none"/>
+      <use href="#star" transform="translate(466 31) scale(.63)"/>
+    </svg>
+    <div id="lost-page">
+      {[
+        {lang:'hr', heading:'Ova je stranica zalutala.', text:'Stranicu koju tražite ne mogu pronaći. Kamo želite dalje?', home:'Na početnu', work:'Pogledajte radove', path:'/hr'},
+        {lang:'en', heading:'A little off course.', text:'I can’t find that page. Where would you like to go next?', home:'Back home', work:'Explore my work', path:''}
+      ].map(({lang,heading,text,home,work,path}) => (
+        <div lang={lang} data-language={lang} class="mb-6">
+          <h1 class="font-serif text-4xl font-medium text-balance sm:text-5xl"><span class="sr-only">404 · </span>{heading}</h1>
+          <p class="mx-auto mt-4 max-w-md text-balance text-ink-soft">{text}</p>
+          <div class="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
+            <a class="rounded-md bg-sci px-5 py-3 font-medium text-white hover:bg-sci-dark" href={path || '/'}>{home} →</a>
+            <a class="py-3 font-medium text-sci hover:underline" href={path+'/work'}>{work} →</a>
+          </div>
+        </div>
+      ))}
     </div>
   </section>
-  <Footer />
+  <script define:vars={{translations}}>
+    (() => {
+      const button = document.getElementById('lost-language');
+      const panels = document.querySelectorAll('[data-language]');
+      // The static 404 document also serves missing /hr/... URLs.
+      function syncSharedLabels(lang) {
+        const strings = translations[lang];
+        const set = (selector, key, attr) => {
+          const el = document.querySelector(selector);
+          if (!el) return;
+          if (attr) el.setAttribute(attr, strings[key]);
+          else el.textContent = strings[key];
+        };
+        set('a[href="#main-content"]','skip.main');
+        set('#cookie-consent-banner','cookie.dialog','aria-label');
+        set('#cookie-settings-trigger','cookie.open','aria-label');
+        set('#cookie-settings-trigger','footer.cookies','title');
+        for (const el of document.querySelectorAll('[data-cookie-copy]')) {
+          el.textContent = strings[el.dataset.cookieCopy];
+        }
+        const policy = document.querySelector('#cookie-consent-banner a');
+        if (policy) policy.href = lang === 'hr' ? '/hr/privacy-policy' : '/privacy-policy';
+        for (const action of ['accept','reject','customise','save']) {
+          const key = 'cookie.' + action;
+          const settings = action === 'customise' || action === 'save';
+          const id = settings ? '#cookie-settings-btn' : '#cookie-' + action + '-btn';
+          if (settings) {
+            set(id,key,'data-text-' + action);
+            set(id,key+'.label','data-label-' + action);
+            if (document.getElementById('cookie-details')?.classList.contains('hidden') !== (action === 'customise')) continue;
+          }
+          set(id,key);
+          set(id,key+'.label','aria-label');
+        }
+      }
+      function display(hr) {
+        const lang = hr ? 'hr' : 'en';
+        document.documentElement.lang = lang;
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', () => syncSharedLabels(document.documentElement.lang), { once:true });
+        } else syncSharedLabels(lang);
+        document.getElementById('lost-home').href = hr ? '/hr' : '/';
+        panels.forEach(panel => panel.hidden = panel.dataset.language !== lang);
+        button.textContent = hr ? 'English' : 'Hrvatski';
+        button.lang = hr ? 'en' : 'hr';
+        button.hidden = false;
+        button.onclick = () => display(!hr);
+      }
+      display(/^\/hr(?:\/|$)/.test(location.pathname) || (location.pathname.startsWith('/404') && navigator.language.startsWith('hr')));
+    })();
+  </script>
+
 </Layout>
+<style>
+  @media (prefers-reduced-motion:no-preference) {
+    .lost {animation:float-star 3.8s ease-in-out infinite}
+    .needle {transform-origin:0 0;animation:seek 4s ease-in-out infinite}
+  }
+  @keyframes float-star {50%{transform:translate(-5px,8px) rotate(24deg)}}
+  @keyframes seek {30%,62%{transform:rotate(-82deg)} 72%{transform:rotate(6deg)}}
+</style>

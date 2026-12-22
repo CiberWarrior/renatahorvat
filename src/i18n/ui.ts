@@ -5,6 +5,7 @@ import type { Locale } from './config';
 const en = {
   'skip.main': 'Skip to main content',
 
+  'nav.services': 'Services',
   'nav.home': 'Home',
   'nav.work': 'Work',
   'nav.pricing': 'Pricing',
@@ -18,13 +19,12 @@ const en = {
   'hero.eyebrow': 'Web design · Zagreb',
   'hero.titleStart': 'I design websites that ',
   'hero.titleEmphasis': 'tell your story',
-  'hero.text':
-    'I work with researchers, educators and small businesses. Together we turn your ideas into a website that’s easy to explore.',
-  'hero.talk': 'Talk about a project',
+  'hero.text': 'I build websites for small businesses and organisations. I also work with researchers and lecturers to create digital textbooks and conference platforms.',
+  'hero.talk': 'Tell me about your project',
 
   'cta.heading': 'Have a project in mind?',
   'cta.text':
-    "You don't need to have everything worked out. Send me a link to your existing website, any materials you have, or a few lines about your idea. I'll suggest a suitable approach and prepare a quote with a clear scope and price.",
+    'Send me a few lines about your idea or a link to your current site. If you’re still working out what you need, try the four-question quiz.',
   'cta.button': 'Send an enquiry',
 
   'card.visit': '{title}: visit the website (opens in a new tab)',
@@ -51,19 +51,19 @@ const en = {
     'web designer Zagreb, web design Croatia, conference website, society website, university website, small business website, graphic designer Zagreb, Renata Horvat, portfolio',
   'work.heading': 'Selected work',
   'work.intro':
-    'Websites and online platforms for universities, conferences, scientific societies, small businesses and independent professionals.',
+    'Explore a genetics textbook I illustrated, a searchable herbarium and conference websites that guide researchers through submitting an abstract.',
   'work.featured': 'Featured',
   'work.previous': '← Previous project',
   'work.next': 'Next project →',
-  'work.all': 'Projects by area',
+  'work.all': 'Browse by sector',
   'work.group.conference': 'Conferences & scientific events',
   'work.group.society': 'Societies & collections',
-  'work.group.elearning': 'E-textbooks',
+  'work.group.elearning': 'Digital textbooks',
   'work.group.business': 'Businesses & independent professionals',
   'work.group.other': 'Research projects & institutions',
   'work.cta.heading': 'Have a similar project in mind?',
   'work.cta.text':
-    'Send me a few lines about your project or idea. We can work out the next steps together.',
+    'Tell me what caught your eye and what you’d like to do differently.',
 
   'home.title': 'Website Design in Zagreb | Renata Horvat',
   'home.description':
@@ -77,53 +77,31 @@ const en = {
   'meta.handbook': 'Handbook · Education · HR / EN',
   'meta.collection': 'Collection · Faculty of Science',
 
-  'home.services.heading': 'What do I do?',
-  'home.services.pricing': 'Pricing',
-  'home.services.intro':
-    'I can also illustrate a complex process, design your printed materials or help you reach people online.',
-  'home.services.web.title': 'Web design & build',
-  'home.services.web.text':
-    'Clear, distinctive websites for scientists, educators, institutions and small businesses.',
-  'home.services.web.item1': 'Business, conference and society websites',
-  'home.services.web.item2': 'E-textbooks and learning resources',
-  'home.services.web.item3': 'Searchable collections and research tools',
-  'home.services.web.item4': 'Optimising an existing site and automating a process',
-  'home.services.graphic.title': 'Graphic design & illustration',
-  'home.services.graphic.text':
-    'Visuals that make your ideas clear and give your project its own character.',
-  'home.services.graphic.item1': 'Promotional materials and ad design',
-  'home.services.graphic.item2': 'Illustrations and infographics',
-  'home.services.graphic.item3': 'Scientific figures and educational diagrams',
-  'home.services.graphic.item4': 'Logo design',
-  'home.services.ads.title': 'Digital advertising & social media',
-  'home.services.ads.text':
-    'Ad design, campaign management and day-to-day social media account management.',
-  'home.services.ads.item1': 'Facebook Ads campaigns',
-  'home.services.ads.item2': 'Google Ads campaigns',
-  'home.services.ads.item3': 'Social media account management',
-
   'home.about.portraitAlt': 'Portrait of Renata Horvat',
   'home.about.caption': 'Zagreb',
-  'home.about.heading': 'Hello, I’m Renata.',
-  'home.about.p1':
-    'Sometimes I start with a sketch, sometimes with a whole textbook. For over 20 years I’ve worked with universities, scientific societies and small businesses. I draw, design and build websites, always asking the same question. What will help someone understand this idea?',
+  'home.about.heading': 'I love seeing an idea come to life.',
+  'home.services.all': 'View services',
+  'home.about.p1': 'Sometimes I get a whole manuscript. Other times, we start with a question. Could we make something like this work? I love that first conversation, when we start sketching and the idea takes shape.',
+  'home.about.p2': 'I’ve spent over 20 years working with universities, scientific societies and small businesses. Whether I’m drawing an illustration or designing a website, I try to see it through the eyes of someone discovering the subject for the first time.',
+  'home.about.p3': 'Lately I’ve been exploring how AI can help with everyday tasks, like drafting replies to questions you get asked time and again.',
+  'home.about.ai': 'AI and business automation',
   'home.about.years': 'Years',
   'home.about.projects': 'Projects',
   'home.about.institutions': 'Institutions',
 
   'meetflow.badge': 'Coming soon',
   'meetflow.title': 'MeetFlow',
-  'meetflow.subtitle': 'One workspace for conference organisers',
+  'meetflow.subtitle': 'One place to manage your conference',
   'meetflow.description':
-    'Track registrations, review abstracts and build your programme in Croatian or English.',
+    'I’m building MeetFlow so you can track registrations and fees, assign abstracts to reviewers and put together the programme. On the day, you’ll be able to check people in with a QR code and issue attendance certificates afterwards.',
   'meetflow.feature1': 'Registration and fees',
-  'meetflow.feature2': 'Abstract review',
-  'meetflow.feature3': 'Book of abstracts',
-  'meetflow.feature4': 'Programme',
+  'meetflow.feature2': 'Abstract submission and review',
+  'meetflow.feature3': 'Book of abstracts in PDF and Word',
+  'meetflow.feature4': 'Conference programme',
   'meetflow.feature5': 'Session attendance',
   'meetflow.feature6': 'Poster voting',
   'meetflow.feature7': 'In Croatian and English',
-  'meetflow.cta': 'Request a demo',
+  'meetflow.cta': 'Arrange a demo',
   'meetflow.alt1': 'MeetFlow – conference dashboard',
   'meetflow.alt2': 'MeetFlow – abstract review',
   'meetflow.alt3': 'MeetFlow – participant check-in',
@@ -141,6 +119,7 @@ const en = {
   'meetflow.ci.s1': 'Opening',
   'meetflow.ci.s2': 'Session A',
   'meetflow.ci.s3': 'Poster session',
+  'meetflow.message': 'I’d love to see how MeetFlow works. Could we arrange a demo?',
 
   'cookie.dialog': 'Cookie preferences',
   'cookie.title': 'Cookie Consent',
@@ -171,6 +150,7 @@ export type UiKey = keyof typeof en;
 const hr: Record<UiKey, string> = {
   'skip.main': 'Preskočite na glavni sadržaj',
 
+  'nav.services': 'Usluge',
   'nav.home': 'Početna',
   'nav.work': 'Radovi',
   'nav.pricing': 'Cjenik',
@@ -181,19 +161,18 @@ const hr: Record<UiKey, string> = {
   'nav.mobile': 'Mobilni izbornik',
   'nav.language': 'Jezik',
 
-  'hero.eyebrow': 'Izrada web stranica · Zagreb',
+  'hero.eyebrow': 'Izrada web-stranica · Zagreb',
   'hero.titleStart': 'Dizajniram web koji ',
   'hero.titleEmphasis': 'priča vašu priču',
-  'hero.text':
-    'Za znanstvenike, nastavnike, ustanove i male tvrtke izrađujem web stranice na kojima posjetitelji lako pronalaze ono što ih zanima.',
+  'hero.text': 'Izrađujem web-stranice za poduzetnike, obrtnike i organizacije. Sa znanstvenicima i nastavnicima stvaram digitalne udžbenike i platforme za konferencije.',
   'hero.talk': 'Razgovarajmo o projektu',
 
   'cta.heading': 'Imate projekt na umu?',
   'cta.text':
-    'Ne morate imati sve razrađeno. Pošaljite mi poveznicu na postojeću stranicu, materijale ili nekoliko rečenica o ideji. Predložit ću vam što ima smisla napraviti i pripremiti ponudu s jasnim opsegom i cijenom.',
+    'Pošaljite mi nekoliko rečenica o svojoj ideji ili poveznicu na postojeću stranicu. Ako još tražite pravi smjer, počnite s četiri kratka pitanja.',
   'cta.button': 'Pošaljite upit',
 
-  'card.visit': '{title}: posjetite web stranicu (otvara se u novoj kartici)',
+  'card.visit': '{title}: posjetite web-stranicu (otvara se u novoj kartici)',
   'card.case': 'O projektu',
 
   'footer.location': 'Zagreb',
@@ -210,14 +189,14 @@ const hr: Record<UiKey, string> = {
   'unit.projects.few': 'projekta',
   'unit.projects.many': 'projekata',
 
-  'work.title': 'Radovi – izrada web stranica | Renata Horvat',
+  'work.title': 'Radovi – web-stranice, ilustracije i e-udžbenici | Renata Horvat',
   'work.description':
-    'Odabrani projekti Renate Horvat: web stranice i platforme za konferencije, znanstvena društva, sveučilišta i male tvrtke.',
+    'Odabrani projekti Renate Horvat: web-stranice i platforme za konferencije, znanstvena društva, sveučilišta i male tvrtke.',
   'work.keywords':
-    'web dizajner Zagreb, web dizajn Hrvatska, web stranica za konferenciju, web stranica za društvo, web stranica za sveučilište, web stranica za malu tvrtku, grafički dizajner Zagreb, Renata Horvat, portfolio',
+    'web dizajner Zagreb, web dizajn Hrvatska, web-stranica za konferenciju, web-stranica za društvo, web-stranica za sveučilište, web-stranica za malu tvrtku, grafički dizajner Zagreb, Renata Horvat, portfolio',
   'work.heading': 'Odabrani radovi',
   'work.intro':
-    'Web stranice i online platforme za sveučilišta, konferencije, znanstvena društva, male tvrtke i\u00A0obrte.',
+    'Od prve skice do objave. Pogledajte kako sam oblikovala digitalne udžbenike, predstavila istraživačke zbirke i olakšala prijave na konferencije.',
   'work.featured': 'Izdvojeno',
   'work.previous': '← Prethodni projekt',
   'work.next': 'Sljedeći projekt →',
@@ -231,11 +210,11 @@ const hr: Record<UiKey, string> = {
   'work.cta.text':
     'Pošaljite mi nekoliko redaka o svom projektu ili ideji. Zajedno možemo dogovoriti sljedeće korake.',
 
-  'home.title': 'Izrada web stranica Zagreb | Renata Horvat',
+  'home.title': 'Izrada web-stranica u Zagrebu | Renata Horvat',
   'home.description':
-    'Izrada web stranica u Zagrebu: jasne web stranice za znanstvenike, edukatore, ustanove i male tvrtke. Više od 20 godina iskustva.',
+    'Renata Horvat, dizajnerica iz Zagreba s više od 20 godina iskustva. Izrada web-stranica, digitalnih udžbenika i sustava za rezervacije i konferencije.',
   'home.keywords':
-    'web dizajner Zagreb, web dizajn Hrvatska, web stranica za konferenciju, web stranica za društvo, web stranica za sveučilište, web stranica za malu tvrtku, grafički dizajner Zagreb, Renata Horvat',
+    'web dizajner Zagreb, web dizajn Hrvatska, web-stranica za konferenciju, web-stranica za društvo, web-stranica za sveučilište, web-stranica za malu tvrtku, grafički dizajner Zagreb, Renata Horvat',
 
   'home.work.heading': 'Odabrani radovi',
   'home.work.all': 'Pogledajte sve radove',
@@ -243,56 +222,34 @@ const hr: Record<UiKey, string> = {
   'meta.handbook': 'Priručnik · Edukacija · HR / EN',
   'meta.collection': 'Zbirka · PMF',
 
-  'home.services.heading': 'Što radim?',
-  'home.services.pricing': 'Cjenik',
-  'home.services.intro':
-    'Uz izradu web stranice mogu ilustrirati složen proces, oblikovati tiskane materijale ili osmisliti kampanju za vašu publiku.',
-  'home.services.web.title': 'Dizajn i izrada web stranica',
-  'home.services.web.text':
-    'Jasne, prepoznatljive web stranice za znanstvenike, edukatore, ustanove i male tvrtke.',
-  'home.services.web.item1': 'Web stranice tvrtki, konferencija i društava',
-  'home.services.web.item2': 'E-udžbenici i obrazovni sadržaji',
-  'home.services.web.item3': 'Pretražive zbirke i istraživački alati',
-  'home.services.web.item4': 'Optimizacija postojeće stranice i automatizacija procesa',
-  'home.services.graphic.title': 'Grafički dizajn i ilustracija',
-  'home.services.graphic.text':
-    'Vizuali koji jasno prenose vaše ideje i daju projektu vlastiti karakter.',
-  'home.services.graphic.item1': 'Promotivni materijali i dizajn oglasa',
-  'home.services.graphic.item2': 'Ilustracije i infografike',
-  'home.services.graphic.item3': 'Znanstveni prikazi i edukativni dijagrami',
-  'home.services.graphic.item4': 'Izrada logotipa',
-  'home.services.ads.title': 'Digitalno oglašavanje i društvene mreže',
-  'home.services.ads.text':
-    'Dizajn oglasa, vođenje kampanja i svakodnevno upravljanje profilima na društvenim mrežama.',
-  'home.services.ads.item1': 'Oglasne kampanje na Facebooku',
-  'home.services.ads.item2': 'Oglasne kampanje na Googleu',
-  'home.services.ads.item3': 'Upravljanje profilima na društvenim mrežama',
-
   'home.about.portraitAlt': 'Portret Renate Horvat',
   'home.about.caption': 'Zagreb',
-  'home.about.heading': 'Bok, ja sam Renata.',
-  'home.about.p1':
-    'Ponekad krenem od skice, a ponekad od cijelog udžbenika. Više od 20 godina surađujem sa sveučilištima, znanstvenim društvima i malim tvrtkama. Dok crtam ilustraciju ili slažem stranicu, uvijek se pitam kako bih tu temu približila nekome tko se s njom susreće prvi put.',
+  'home.about.heading': 'Najviše volim kad ideja zaživi.',
+  'home.services.all': 'Sve usluge',
+  'home.about.p1': 'Ponekad mi netko donese cijeli rukopis, a ponekad razgovor počne pitanjem može li se nešto uopće napraviti. Taj mi je dio posebno drag. Sjednemo, skiciramo i malo po malo otkrijemo kako bi to moglo izgledati.',
+  'home.about.p2': 'Više od 20 godina surađujem sa sveučilištima, znanstvenim društvima, malim tvrtkama i poduzetnicima. Dok crtam ilustraciju ili slažem web-stranicu, pitam se kako bih temu približila nekome tko se s njom susreće prvi put.',
+  'home.about.p3': 'U posljednje vrijeme istražujem i kako nam umjetna inteligencija može olakšati svakodnevni posao, primjerice kad iznova odgovaramo na slične upite.',
+  'home.about.ai': 'AI i automatizacija poslovanja',
   'home.about.years': 'godina',
   'home.about.projects': 'projekata',
   'home.about.institutions': 'institucija',
 
   'meetflow.badge': 'Uskoro',
   'meetflow.title': 'MeetFlow',
-  'meetflow.subtitle': 'Jedno mjesto za organizaciju konferencije',
+  'meetflow.subtitle': 'Platforma za cjelovito upravljanje konferencijama',
   'meetflow.description':
-    'Pratite prijave, pregledajte sažetke i sastavite program na hrvatskom ili engleskom jeziku.',
+    'U MeetFlowu ćete moći pratiti prijave i kotizacije, dodijeliti sažetke recenzentima i od prihvaćenih radova sastaviti program. Na konferenciji ćete dolaske bilježiti QR kodom, a nakon nje sudionicima izdati potvrde.',
   'meetflow.feature1': 'Prijave i kotizacije',
-  'meetflow.feature2': 'Recenzije sažetaka',
-  'meetflow.feature3': 'Knjiga sažetaka',
-  'meetflow.feature4': 'Program skupa',
+  'meetflow.feature2': 'Predaja i recenzija sažetaka',
+  'meetflow.feature3': 'Knjiga sažetaka u PDF-u i Wordu',
+  'meetflow.feature4': 'Program konferencije',
   'meetflow.feature5': 'Praćenje dolazaka',
   'meetflow.feature6': 'Glasanje za postere',
-  'meetflow.feature7': 'Na hrvatskom i engleskom',
-  'meetflow.cta': 'Zatražite demo',
+  'meetflow.feature7': 'Na hrvatskom i engleskom jeziku',
+  'meetflow.cta': 'Dogovorite prezentaciju',
   'meetflow.alt1': 'MeetFlow – nadzorna ploča konferencije',
   'meetflow.alt2': 'MeetFlow – pregled i recenzija sažetaka',
-  'meetflow.alt3': 'MeetFlow – check-in sudionika',
+  'meetflow.alt3': 'MeetFlow – evidencija dolazaka sudionika',
   'meetflow.dash.title': 'Vaša konferencija 2027',
   'meetflow.dash.reg': 'Prijave',
   'meetflow.dash.paid': 'Plaćeno',
@@ -307,11 +264,12 @@ const hr: Record<UiKey, string> = {
   'meetflow.ci.s1': 'Otvaranje',
   'meetflow.ci.s2': 'Sesija A',
   'meetflow.ci.s3': 'Poster sesija',
+  'meetflow.message': 'Želim pogledati kako radi MeetFlow. Molim vas da mi predložite termin za prezentaciju.',
 
   'cookie.dialog': 'Postavke kolačića',
   'cookie.title': 'Pristanak na kolačiće',
   'cookie.text1':
-    'Vaše postavke kolačića spremam u vašem pregledniku. Neobavezni analitički kolačići pomažu mi razumjeti posjećenost web stranice.',
+    'Vaše postavke kolačića spremam u vašem pregledniku. Neobavezni analitički kolačići pomažu mi razumjeti posjećenost web-stranice.',
   'cookie.text2': 'Klikom na „Prihvatite sve” pristajete na korištenje analitičkih kolačića.',
   'cookie.text3': 'Postavke kolačića možete prilagoditi. Više informacija pronađite u',
   'cookie.policyLink': 'Politici privatnosti',
@@ -319,7 +277,7 @@ const hr: Record<UiKey, string> = {
   'cookie.essential.text': 'Sprema vaše postavke kolačića. Ne uključuje analitiku.',
   'cookie.analytics.title': 'Analitički kolačići',
   'cookie.analytics.text':
-    'Pomažu mi razumjeti kako posjetitelji koriste moju web stranicu (Google Analytics).',
+    'Pomažu mi razumjeti kako posjetitelji koriste moju web-stranicu (Google Analytics).',
   'cookie.customise': 'Prilagodite',
   'cookie.customise.label': 'Prilagodite postavke kolačića',
   'cookie.save': 'Spremi postavke',

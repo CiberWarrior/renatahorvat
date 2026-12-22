@@ -3,7 +3,7 @@ import { getLocale, pageHref, useTranslations } from '../i18n/utils';
 
 const locale = getLocale(Astro.url);
 const t = useTranslations(locale);
-const demoHref = `${pageHref('/contact', locale)}?message=${encodeURIComponent('Demo MeetFlow')}#message`;
+const demoHref = `${pageHref('/contact', locale)}?message=${encodeURIComponent(t('meetflow.message'))}#message`;
 
 const icons = {
   fees: '<rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M9 3.5h6v3H9zM8.5 11h7M8.5 14.5h4.5"/>',
@@ -43,32 +43,33 @@ const sessions = [
   { label: t('meetflow.ci.s3'), percent: 64 },
 ];
 
-const frame = 'mf-card min-w-0 overflow-hidden rounded-xl border border-paper/15 bg-surface text-ink shadow-[0_32px_60px_-28px_rgb(0_0_0/.8)]';
+const frame = 'mf-card min-w-0 overflow-hidden rounded-xl border border-rule bg-surface text-ink shadow-[0_10px_28px_-16px_rgb(21_68_58/.24)]';
 const dots = 'h-1.5 w-1.5 rounded-full bg-ink-soft/35';
 ---
 
-<section id="meetflow" class="relative isolate scroll-mt-20 overflow-hidden bg-ink py-12 text-paper sm:py-18" aria-labelledby="meetflow-heading">
-  <div class="mf-texture pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+<section id="meetflow" class="scroll-mt-20 border-b border-rule bg-paper py-12 text-ink sm:py-18" aria-labelledby="meetflow-heading">
 
   <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-16">
     <div data-reveal>
       <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
         <h2 id="meetflow-heading" class="font-serif text-5xl font-medium leading-none sm:text-6xl">{t('meetflow.title')}</h2>
-        <p class="inline-flex items-center gap-2 rounded-full border border-paper/30 bg-paper/10 px-3 py-1.5 text-xs font-medium uppercase tracking-[.08em] text-paper">
+        <p class="inline-flex items-center gap-2 rounded-full border border-sci/20 bg-sci-soft px-3 py-1.5 text-xs font-medium uppercase tracking-[.08em] text-sci">
           <span class="relative flex h-2 w-2" aria-hidden="true">
-            <span class="absolute inline-flex h-full w-full rounded-full bg-[#00cedf] opacity-70 motion-safe:animate-ping"></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-[#00cedf]"></span>
+            <span class="absolute inline-flex h-full w-full rounded-full bg-sci opacity-70 motion-safe:animate-ping"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-sci"></span>
           </span>
           {t('meetflow.badge')}
         </p>
       </div>
       <p class="mt-5 max-w-xl font-serif text-2xl leading-snug text-balance">{t('meetflow.subtitle')}</p>
-      <p class="mt-4 max-w-xl text-[15px] leading-relaxed text-pretty text-paper/75">{t('meetflow.description')}</p>
+      <p class="mt-4 max-w-xl text-[15px] leading-relaxed text-pretty text-ink-soft">{t('meetflow.description')}</p>
+
+      <p class="mt-2 text-sm text-ink-soft">{t('meetflow.feature7')}</p>
 
       <ul class="mt-8 grid max-w-xl gap-x-6 gap-y-3.5 sm:grid-cols-2">
         {features.map((feature) => (
-          <li class="flex items-center gap-3 text-[15px] leading-snug text-paper/90">
-            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-paper/10 text-[#00cedf]" aria-hidden="true">
+          <li class="flex items-center gap-3 text-[15px] leading-snug text-ink">
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sci-soft text-sci" aria-hidden="true">
               <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" set:html={feature.icon} />
             </span>
             <span>{feature.text}</span>
@@ -78,7 +79,7 @@ const dots = 'h-1.5 w-1.5 rounded-full bg-ink-soft/35';
 
       <a
         href={demoHref}
-        class="mf-cta group mt-9 inline-flex min-h-11 w-fit max-w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-md bg-paper py-3 pl-6 pr-5 font-medium text-ink transition-colors hover:bg-sci-soft"
+        class="group mt-9 inline-flex min-h-11 w-fit max-w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-md bg-sci py-3 pl-6 pr-5 font-medium text-white transition-colors hover:bg-sci-dark"
         onclick="if(typeof window.gtag !== 'undefined') window.gtag('event', 'cta_click', { cta_type: 'meetflow_demo', cta_location: 'meetflow' })"
       >
         {t('meetflow.cta')} <span class="inline-block transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true">→</span>
@@ -86,6 +87,7 @@ const dots = 'h-1.5 w-1.5 rounded-full bg-ink-soft/35';
     </div>
 
     <div class="relative min-w-0" data-mf-stage>
+      <p class="mb-3 text-sm text-ink-soft">{locale === 'hr' ? 'Prikaz platforme s oglednim podacima' : 'MeetFlow preview with sample data'}</p>
       <div class="relative grid gap-3 min-[480px]:grid-cols-2">
 
         <!-- 1. Dashboard -->
@@ -168,16 +170,16 @@ const dots = 'h-1.5 w-1.5 rounded-full bg-ink-soft/35';
 </section>
 
 <style>
-  /* Same family as the closing contact band: dot grid plus glows in the logo colours, strongest behind the previews */
-  .mf-texture {
-    background:
-      radial-gradient(34rem 22rem at 78% 50%, #4338ff38, transparent 70%),
-      radial-gradient(24rem 16rem at 96% 90%, #00cedf26, transparent 70%),
-      radial-gradient(22rem 14rem at 70% 8%, #bd00fa1f, transparent 70%),
-      radial-gradient(circle, #f6f4ee1a 1px, transparent 1.4px) 0 0 / 22px 22px;
-    mask-image: linear-gradient(270deg, #000 20%, transparent 100%);
+  #meetflow {
+    background-image:
+      radial-gradient(ellipse 42% 72% at 76% 50%, rgb(112 202 186 / 19%), transparent),
+      radial-gradient(ellipse 30% 52% at 92% 78%, rgb(166 137 228 / 10%), transparent);
   }
-  .mf-cta { box-shadow: 0 12px 30px -16px #00cedf; }
+  @media (max-width: 63.99rem) {
+    #meetflow {
+      background-image: radial-gradient(ellipse 78% 44% at 52% 75%, rgb(112 202 186 / 18%), transparent);
+    }
+  }
 
   /* One entrance when the previews scroll into view: cards rise, then bars and fills grow. Everything stays visible without JS or with reduced motion. */
   :global(.js-motion) .mf-card { opacity: 0; }

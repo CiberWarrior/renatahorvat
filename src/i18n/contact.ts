@@ -35,7 +35,7 @@ export interface ContactContent {
   emailPlaceholder: string;
   typeLabel: string;
   optional: string;
-  /** value is sent to the server and stays in English; label is what visitors see */
+  /** The selected label is included in the enquiry. */
   types: { label: string }[];
   messageLabel: string;
   messagePlaceholder: string;
@@ -74,11 +74,30 @@ export interface ContactContent {
       id: string;
       question: string;
       /** `need` matches the ?need= link from the pricing page (QuizNeed in prices.ts), which preselects that answer. */
-      answers: { label: string; projectType?: string; need?: string }[];
+      answers: { label: string; projectType?: string; need?: string; presetOnly?: boolean; goals?: readonly string[] }[];
     }[];
   };
   script: ContactScriptMessages;
 }
+
+const enNeeds = [
+  {need:'web', label:'A new or existing website', projectType:'Website', goals:['Build a one-page site','Build a site with several pages','Review my current site','Redesign or improve my site']},
+  {need:'shop', label:'Online shop', projectType:'Online shop', goals:['Start selling online','Make checkout easier','Connect payments and delivery']},
+  {need:'automation', label:'Bookings, chatbots and automation', projectType:'Automation', goals:['Take bookings and send reminders','Answer common questions with a chatbot','Connect orders and delivery','Handle enquiries or registrations']},
+  {need:'conference', label:'Conference management', projectType:'Conference or event', goals:['Build a conference website','Manage registrations and fees','Track abstracts and reviews','Run the whole conference with MeetFlow']},
+  {need:'learning', label:'Digital textbook', projectType:'Digital textbook', goals:['Publish a textbook online','Create interactive exercises','Illustrate teaching materials']},
+  {need:'design', label:'Graphic design and illustration', projectType:'Design', goals:['Create a visual identity','Design promotional materials','Create illustrations or infographics']},
+  {need:'ads', label:'Advertising and social media', projectType:'Advertising', goals:['Launch an ad campaign','Manage social media accounts','Attract more enquiries']},
+  {need:'unsure', label:'Something else or I’m not sure', projectType:'Not sure yet'},
+];
+const enPresets = [
+  {need:'one-page',label:'One-page website',projectType:'Website'},
+  {need:'small-site',label:'Multi-page website',projectType:'Website'},
+  {need:'existing',label:'Website review or redesign',projectType:'Website',goals:['Find out what needs improving','Make navigation easier','Speed up my site','Refresh the design and content']},
+  {need:'booking',label:'Appointment booking',projectType:'Bookings',goals:['Show available times','Let clients book and reschedule','Coordinate staff calendars','Send confirmations and reminders']},
+  {need:'chatbot',label:'Chatbot for common questions',projectType:'Chatbot',goals:['Answer questions after hours','Help people choose a service','Guide clients to online booking','Pass complex enquiries to my team']},
+  {need:'custom',label:'Bespoke project',projectType:'Other'},
+].map(answer => ({ ...answer, presetOnly: true }));
 
 const en: ContactContent = {
   title: 'Contact – Website Design Zagreb | Renata Horvat',
@@ -89,29 +108,20 @@ const en: ContactContent = {
   schemaName: 'Contact Renata Horvat',
   schemaJobTitle: 'Web & Graphic Designer',
   eyebrow: 'Contact',
-  heading: 'Tell me about your project',
+  heading: 'What’s on your mind?',
   intro:
-    'You do not need a detailed brief. Whether you have a project in mind or an early idea, send me a message and we can talk it through.',
+    'A few lines are enough. Tell me what you have in mind, what you need or where you’re stuck. We’ll work out the next step together.',
   formLabel: 'Contact form',
   successTitle: 'Message sent',
-  successText: "Thank you for sharing your project. I’ll review the details and email you with a suggested next step.",
+  successText: "Thanks for getting in touch. I’ll read through your message and get back to you by email.",
   errorTitle: "The message wasn't sent",
   nameLabel: 'Your name',
   namePlaceholder: 'Full name',
   emailLabel: 'Email',
   emailPlaceholder: 'your.email@example.com',
-  typeLabel: 'What kind of project is it?',
+  typeLabel: 'What are you interested in?',
   optional: '(optional)',
-  types: [
-    { label: 'One page' },
-    { label: 'Small website' },
-    { label: 'Made to measure' },
-    { label: 'My current website' },
-    { label: 'Automating a process' },
-    { label: 'Conference or event' },
-    { label: 'Design, e-learning, ads' },
-    { label: 'Not sure yet' },
-  ],
+  types: enNeeds,
   messageLabel: 'Message',
   messagePlaceholder: "Tell me what you're thinking about, even if it's just an idea.",
   consentBefore: 'I have read the ',
@@ -126,17 +136,17 @@ const en: ContactContent = {
   firstHeading: 'First conversation',
   quizAsideHeading: 'Not sure what to write?',
   quizAsideText: 'Try the quiz. Four short questions will help you outline your project.',
-  firstText: 'With no commitment.',
+  firstText: 'No obligation.',
   quiz: {
     title: 'Project quiz | Renata Horvat',
-    description: 'Four short questions will help you decide what matters most. Review your answers at the end and send me your enquiry.',
-    heading: 'Have an idea?\nLet\'s give it a direction.',
-    intro: 'Four short questions will help you decide what matters most. Review your answers at the end and send me your enquiry.',
+    description: 'Answer four quick questions, then check your answers before sending them to me.',
+    heading: 'Got an idea?\nLet’s shape it together.',
+    intro: 'Answer four quick questions, then check your answers before sending them to me.',
     submit: 'Send answers',
     step: 'Question {current} of {total}',
     back: 'Back',
-    detailsHeading: 'Just your contact details now.',
-    detailsIntro: 'I will get back to you.',
+    detailsHeading: 'How can I reach you?',
+    detailsIntro: 'Check your answers, then add your name and email address.',
     detailsProgress: 'Last step',
     summaryTitle: 'Your answers',
     phoneLabel: 'Phone number',
@@ -144,43 +154,36 @@ const en: ContactContent = {
     websiteLabel: 'Current website',
     websitePlaceholder: 'https://',
     noteLabel: 'Anything else?',
-    notePlaceholder: 'Optional. A sentence or two is enough.',
+    notePlaceholder: 'Please leave out any personal details about your clients.',
     summaryHeading: 'Quiz',
     questions: [
       {
         id: 'need',
         question: 'What do you need?',
-        answers: [
-          { label: 'A website', projectType: 'Website', need: 'one-page' },
-          { label: 'A website with several pages', projectType: 'Website', need: 'small-site' },
-          { label: 'Made to measure: I have an idea', projectType: 'Website', need: 'custom' },
-          { label: 'My current website needs improving or speeding up', projectType: 'Website', need: 'existing' },
-          { label: 'Applications or enquiries that sort themselves out', projectType: 'Automation', need: 'automation' },
-          { label: 'A conference or event website', projectType: 'Conference or event' },
-          { label: 'Something else: design, logo, e-learning, ads', projectType: 'Other' },
-          { label: 'I do not know yet, help me choose', projectType: 'Not sure yet' },
-        ],
+        answers: [...enNeeds, ...enPresets],
       },
       {
         id: 'audience',
         question: 'Who is the project for?',
         answers: [
-          { label: 'Research project' },
-          { label: 'Faculty or university' },
-          { label: 'Society or association' },
-          { label: 'Institution' },
-          { label: 'Company or sole trader' },
-          { label: 'Personal project' },
+          { label: 'A salon or studio' },
+          { label: 'A clinic or dental practice' },
+          { label: 'A business or sole trader' },
+          { label: 'Conference organisers' },
+          { label: 'A research team' },
+          { label: 'A university or college' },
+          { label: 'A society or association' },
+          { label: 'Myself or someone else' },
         ],
       },
       {
         id: 'goal',
         question: 'What do you want to achieve?',
         answers: [
-          { label: 'Present work' },
-          { label: 'Receive enquiries' },
-          { label: 'Announce an event' },
-          { label: 'Publish learning resources' },
+          { label: 'Showcase my work or services' },
+          { label: 'Get more enquiries' },
+          { label: 'Take orders or bookings' },
+          { label: 'Simplify a recurring task' },
           { label: 'Something else' },
         ],
       },
@@ -191,7 +194,7 @@ const en: ContactContent = {
           { label: 'As soon as possible' },
           { label: 'In the next month' },
           { label: 'In a few months' },
-          { label: 'I am still exploring options' },
+          { label: 'I’m just exploring my options' },
         ],
       },
     ],
@@ -203,7 +206,7 @@ const en: ContactContent = {
     emailInvalid: 'Please enter a valid email address (e.g., example@domain.com).',
     messageRequired: 'Please enter a message.',
     messageShort: 'Your message must be at least 10 characters long.',
-    messageLong: 'Your message cannot exceed 1000 characters.',
+    messageLong: 'Please shorten your message to fit the character limit shown.',
     gdprRequired: 'Please confirm that you have read the Privacy Policy before submitting this form.',
     sendFailed: 'Your message could not be sent. Please try again.',
     tryAgain: 'Please try again or email me at screatives.info@gmail.com.',
@@ -211,17 +214,38 @@ const en: ContactContent = {
   },
 };
 
-// Croatian draft. Feminine/masculine forms are avoided where possible; the consent line uses "pročitao/pročitala".
+
+// Broad choices for direct visits. Package and example links retain the specific request.
+const hrNeeds = [
+  { need: 'web', label: 'Nova ili postojeća web-stranica', projectType: 'Website', goals: ['Izraditi jednostranični web', 'Izraditi web s više podstranica', 'Analizirati postojeću stranicu', 'Redizajnirati ili doraditi stranicu'] },
+  { need: 'shop', label: 'Web-trgovina', projectType: 'Online shop', goals: ['Pokrenuti prodaju', 'Olakšati kupnju', 'Povezati plaćanje i dostavu'] },
+  { need: 'automation', label: 'Rezervacije, chatbot i automatizacija', projectType: 'Automation', goals: ['Uvesti rezervacije i podsjetnike', 'Postaviti chatbot za česta pitanja', 'Povezati narudžbe i dostavu', 'Automatizirati prijave ili obradu upita'] },
+  { need: 'conference', label: 'Organizacija konferencija', projectType: 'Conference or event', goals: ['Izraditi web-stranicu konferencije', 'Organizirati prijave i kotizacije', 'Pratiti sažetke i recenzije', 'Voditi cijelu konferenciju na platformi MeetFlow'] },
+  { need: 'learning', label: 'E-udžbenik', projectType: 'E-learning', goals: ['Objaviti udžbenik na internetu', 'Izraditi interaktivne vježbe', 'Ilustrirati nastavno gradivo'] },
+  { need: 'design', label: 'Grafički dizajn i ilustracije', projectType: 'Design', goals: ['Osmisliti vizualni identitet', 'Pripremiti promotivne materijale', 'Izraditi ilustracije ili infografike'] },
+  { need: 'ads', label: 'Oglasi i društvene mreže', projectType: 'Advertising', goals: ['Pokrenuti oglasnu kampanju', 'Urediti i voditi profile', 'Privući više upita'] },
+  { need: 'unsure', label: 'Nešto drugo ili trebam savjet', projectType: 'Not sure yet' },
+];
+
+const hrPresets = [
+  { need: 'one-page', label: 'Jednostranični web', projectType: 'Website' },
+  { need: 'small-site', label: 'Web s više podstranica', projectType: 'Website' },
+  { need: 'existing', label: 'Analiza ili dorada weba', projectType: 'Website', goals: ['Provjeriti što treba poboljšati', 'Olakšati snalaženje na stranici', 'Ubrzati učitavanje', 'Osvježiti dizajn i sadržaj'] },
+  { need: 'booking', label: 'Rezervacije termina', projectType: 'Bookings', goals: ['Prikazati slobodne termine', 'Omogućiti rezervaciju i promjenu termina', 'Uskladiti rasporede zaposlenika', 'Slati potvrde i podsjetnike'] },
+  { need: 'chatbot', label: 'Chatbot za česta pitanja', projectType: 'Chatbot', goals: ['Odgovarati izvan radnog vremena', 'Pomoći pri odabiru usluge', 'Usmjeriti klijente na rezervaciju', 'Proslijediti složene upite timu'] },
+  { need: 'custom', label: 'Projekt po mjeri', projectType: 'Other' },
+].map(answer => ({ ...answer, presetOnly: true }));
+
 const hr: ContactContent = {
-  title: 'Kontakt – izrada web stranica | Renata Horvat',
+  title: 'Kontakt – izrada web-stranica | Renata Horvat',
   description:
-    'Izrada web stranica u Zagrebu: javite se s idejom ili pitanjem o web stranici, dizajnu, ilustraciji, oglašavanju ili društvenim mrežama.',
+    'Javite mi se za izradu web-stranice, dizajn, oglašavanje, rezervacije termina ili automatizaciju poslovanja.',
   keywords:
-    'kontakt Renata Horvat, web dizajnerica Zagreb, web dizajn Hrvatska, web stranica za konferenciju, web stranica za društvo, web stranica za sveučilište, web stranica za malu tvrtku, grafički dizajner Zagreb, Renata Horvat',
+    'kontakt Renata Horvat, web dizajnerica Zagreb, web dizajn Hrvatska, web-stranica za konferenciju, web-stranica za društvo, web-stranica za sveučilište, web-stranica za malu tvrtku, grafički dizajner Zagreb, Renata Horvat',
   schemaName: 'Kontaktirajte Renatu Horvat',
   schemaJobTitle: 'Web i grafička dizajnerica',
   eyebrow: 'Kontakt',
-  heading: 'Recite mi o svom projektu',
+  heading: 'Što imate na umu?',
   intro:
     'Ne treba vam detaljan opis projekta. Napišite mi što zamišljate, što vam treba ili oko čega se još dvoumite. Zajedno ćemo pronaći rješenje.',
   formLabel: 'Kontaktni obrazac',
@@ -232,20 +256,11 @@ const hr: ContactContent = {
   namePlaceholder: 'Ime i prezime',
   emailLabel: 'E-pošta',
   emailPlaceholder: 'vasa.eposta@primjer.com',
-  typeLabel: 'O kakvom je projektu riječ?',
+  typeLabel: 'Što vas zanima?',
   optional: '(neobavezno)',
-  types: [
-    { label: 'Jedna stranica' },
-    { label: 'Mala web stranica' },
-    { label: 'Po mjeri' },
-    { label: 'Postojeća stranica' },
-    { label: 'Automatizacija procesa' },
-    { label: 'Konferencija ili skup' },
-    { label: 'Dizajn, e-učenje, oglasi' },
-    { label: 'Još ne znam' },
-  ],
+  types: hrNeeds,
   messageLabel: 'Poruka',
-  messagePlaceholder: 'Napišite mi što imate na umu, čak i ako je to tek ideja.',
+  messagePlaceholder: 'Ukratko opišite projekt. Izostavite osobne podatke svojih klijenata.',
   consentBefore: 'Slažem se s obradom podataka prema ',
   consentLink: 'Politici privatnosti',
   consentAfter:
@@ -267,52 +282,45 @@ const hr: ContactContent = {
     submit: 'Pošaljite odgovore',
     step: 'Pitanje {current} od {total}',
     back: 'Natrag',
-    detailsHeading: 'Još samo vaši kontakt podaci.',
-    detailsIntro: 'Javit ću vam se.',
+    detailsHeading: 'Kako vam se mogu javiti?',
+    detailsIntro: 'Provjerite odgovore i dodajte svoje ime i adresu e-pošte.',
     detailsProgress: 'Zadnji korak',
     summaryTitle: 'Vaši odgovori',
     phoneLabel: 'Broj mobitela',
     phonePlaceholder: '091 234 5678',
-    websiteLabel: 'Trenutna web stranica',
+    websiteLabel: 'Postojeća web-stranica',
     websitePlaceholder: 'https://',
     noteLabel: 'Želite li dodati još nešto?',
-    notePlaceholder: 'Neobavezno. Dovoljna je rečenica ili dvije.',
+    notePlaceholder: 'Opišite zadatak bez osobnih podataka svojih klijenata.',
     summaryHeading: 'Kviz',
     questions: [
       {
         id: 'need',
         question: 'Što vam treba?',
-        answers: [
-          { label: 'Web stranica', projectType: 'Website', need: 'one-page' },
-          { label: 'Web stranica s više podstranica', projectType: 'Website', need: 'small-site' },
-          { label: 'Po mjeri: imam ideju', projectType: 'Website', need: 'custom' },
-          { label: 'Postojeću stranicu treba urediti ili ubrzati', projectType: 'Website', need: 'existing' },
-          { label: 'Da se prijave ili upiti sami spremaju', projectType: 'Automation', need: 'automation' },
-          { label: 'Stranica za konferenciju ili skup', projectType: 'Conference or event' },
-          { label: 'Nešto drugo: dizajn, logotip, e-učenje, oglasi', projectType: 'Other' },
-          { label: 'Još ne znam, pomozite mi odabrati', projectType: 'Not sure yet' },
-        ],
+        answers: [...hrNeeds, ...hrPresets],
       },
       {
         id: 'audience',
-        question: 'Za koga je projekt?',
+        question: 'Kome je projekt namijenjen?',
         answers: [
-          { label: 'Istraživački projekt' },
-          { label: 'Fakultet ili sveučilište' },
-          { label: 'Društvo ili udrugu' },
-          { label: 'Ustanovu' },
-          { label: 'Tvrtku ili obrt' },
-          { label: 'Osobni projekt' },
+          { label: 'Salonu ili studiju' },
+          { label: 'Ordinaciji ili poliklinici' },
+          { label: 'Tvrtki ili obrtu' },
+          { label: 'Organizatorima konferencije' },
+          { label: 'Istraživačkom timu' },
+          { label: 'Fakultetu ili drugoj ustanovi' },
+          { label: 'Društvu ili udruzi' },
+          { label: 'Meni ili nekome drugom' },
         ],
       },
       {
         id: 'goal',
-        question: 'Što želite postići?',
+        question: 'Što biste prvo željeli postići?',
         answers: [
-          { label: 'Predstaviti rad' },
+          { label: 'Predstaviti svoj rad ili ponudu' },
           { label: 'Primati upite' },
-          { label: 'Najaviti događanje' },
-          { label: 'Objaviti obrazovne sadržaje' },
+          { label: 'Omogućiti narudžbe ili rezervacije' },
+          { label: 'Pojednostavniti svakodnevni posao' },
           { label: 'Nešto drugo' },
         ],
       },
@@ -335,7 +343,7 @@ const hr: ContactContent = {
     emailInvalid: 'Unesite ispravnu adresu e-pošte (npr. primjer@domena.com).',
     messageRequired: 'Unesite poruku.',
     messageShort: 'Poruka mora imati najmanje 10 znakova.',
-    messageLong: 'Poruka ne smije biti dulja od 1000 znakova.',
+    messageLong: 'Skratite poruku prema brojaču znakova.',
     gdprRequired: 'Prije slanja potvrdite da ste pročitali Politiku privatnosti.',
     sendFailed: 'Poruku nije bilo moguće poslati. Pokušajte ponovno.',
     tryAgain: 'Pokušajte ponovno ili mi pišite na screatives.info@gmail.com.',
