@@ -1,4 +1,5 @@
 ---
+import BikeDemo from './BikeDemo.astro';
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -44,7 +45,7 @@ const portfolioStructuredData = {
 };
 
 const featuredMeta: Record<string, UiKey> = {
-  'Genetics e-book': 'meta.etextbook',
+  'Interactive genetics textbook': 'meta.etextbook',
   'Bacteriology e-book': 'meta.etextbook',
   'Mirisni potpisi - Fragrant Signatures': 'meta.handbook',
   'Croatian National Diatom Collection': 'meta.collection',
@@ -184,6 +185,8 @@ const host = (href: string) => {
       </div>
     </div>
   </section>
+
+  <BikeDemo />
 
   <ContactCta
     location="work_bottom"

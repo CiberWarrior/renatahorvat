@@ -4,10 +4,10 @@ export const services = {
     intro: 'Dobar dizajn počinje razumijevanjem ljudi. Zato prije prve skice želim upoznati vaš posao, vaše korisnike i ono što im želite olakšati.',
     heading: 'Što možemo', emphasis: 'napraviti zajedno?',
     items: [
-      ['Web-stranice i web-trgovine', 'Izrađujem nove stranice, dorađujem postojeće i osmišljavam manje web-trgovine u kojima je lako pronaći i naručiti proizvod.', 'Pogledajte Mirisne potpise'],
-      ['Grafički dizajn i ilustracije', 'Oblikujem logotipe, promotivne materijale i znanstvene ilustracije. Najviše me veseli kad jedan crtež objasni cijeli proces.', 'Pogledajte moje radove'],
+      ['Web-stranice i web-trgovine', 'Dizajniram i dorađujem web-stranice, izrađujem manje web-trgovine i razvijam aplikacije po mjeri. Za istraživače i ustanove izrađujem digitalne zbirke s pretraživim bazama podataka.', 'Pogledajte Mirisne potpise'],
+      ['Grafički dizajn i ilustracije', 'Dizajniram logotipe i promotivne materijale. Znanstvene podatke prikazujem infografikama, a najviše me veseli kad jednim crtežom objasnim cijeli proces.', 'Pogledajte moje radove'],
       ['Digitalni udžbenici', 'Vaš rukopis pretvaram u digitalni udžbenik s pretraživim poglavljima, ilustracijama i kvizovima za ponavljanje.', 'Otvorite projekt Genetika'],
-      ['Organizacija konferencija', 'Izrađujem web-stranice konferencija i razvijam MeetFlow, platformu za prijave sudionika, predaju sažetaka, recenzije i izdavanje potvrda.', 'Pogledajte projekt IST 2027'],
+      ['Web-stranice i alati za konferencije', 'Izrađujem web-stranice konferencija i razvijam MeetFlow, platformu za prijave sudionika, predaju sažetaka, recenzije i izdavanje potvrda.', 'Pogledajte projekt IST 2027'],
       ['AI i automatizacija poslovanja', 'Klijenti mogu sami rezervirati termin, a chatbot im odgovara na česta pitanja i kad se ne možete javiti.', 'Pogledajte kako to radi'],
       ['Oglašavanje i društvene mreže', 'Za male tvrtke i obrtnike osmišljavam objave, vodim profile i oglašavam usluge na Facebooku i Googleu.', 'Pošaljite upit za kampanju']
     ],
@@ -16,10 +16,10 @@ export const services = {
       title: 'Analiza postojeće web-stranice',
       text: 'Pregledat ću sadržaj, navigaciju i prikaz na mobitelu. Dobit ćete popis dorada po važnosti.',
       link: 'Zatražite analizu',
-      message: 'Zanima me analiza postojeće web-stranice. Možete li mi reći kako izgleda pregled i koliko stoji?'
+      message: 'Zanima me analiza postojeće web stranice.'
     },
-    ai: 'Što biste rado prepustili tehnologiji?',
-    automationIntro: 'Koji vam se zadatak stalno ponavlja? Pogledajte kako ga možemo pojednostavniti.',
+    ai: 'Na što vam odlazi previše vremena?',
+    automationIntro: 'Evo pet primjera kako vam web-stranica može olakšati svakodnevni posao.',
     examples: [
       {
         need: 'booking',
@@ -57,7 +57,7 @@ export const services = {
         flow: ['Upit za radionicu', 'AI izdvaja podatke', 'Vi potvrđujete prijavu', 'Potvrda i podsjetnik']
       }
     ],
-    privacyTitle: 'Sigurnost vaših podataka na prvom je mjestu.',
+    privacyTitle: 'Kako štitim vaše podatke',
     privacyText: 'Dogovaramo koji su podaci potrebni, tko im ima pristup i što ostaje izvan alata umjetne inteligencije. Za prvi razgovor dovoljan je opis posla bez osobnih podataka klijenata.',
     process: 'Od ideje do rješenja',
     steps: [
@@ -76,10 +76,10 @@ export const services = {
     heading: 'What can we', emphasis: 'create together?',
     intro: 'Before I start sketching, I’d like to hear about your work, who it’s for and what you’d like to make easier for them.',
     items: [
-      ['Websites and online shops', 'I build new sites, improve existing ones and design small online shops where customers can find what they need and place an order.', 'Explore Fragrant Signatures'],
-      ['Graphic design and illustration', 'I design logos, print materials and scientific illustrations. My favourite challenge is explaining a whole process in a single drawing.', 'Browse my work'],
+      ['Websites and online shops', 'I build and improve websites, set up small online shops and develop custom web apps. I also help researchers and universities publish digital collections with searchable databases.', 'Explore Fragrant Signatures'],
+      ['Graphic design and illustration', 'I design logos and print materials, draw scientific illustrations and turn research data into infographics. My favourite challenge is explaining a whole process in a single drawing.', 'Browse my work'],
       ['Digital textbooks', 'I turn manuscripts into searchable online textbooks with illustrations, glossaries and short quizzes to help students revise.', 'See the genetics textbook'],
-      ['Conference management', 'I build conference websites and I’m developing MeetFlow to help organisers manage registration, abstract submission, peer review and attendance certificates.', 'Explore IST 2027'],
+      ['Conference websites and management tools', 'I build conference websites and I’m developing MeetFlow to help organisers manage registration, abstract submission, peer review and attendance certificates.', 'Explore IST 2027'],
       ['AI and automation', 'Your clients can book appointments online and get answers to common questions from a chatbot, even when you’re busy.', 'See examples'],
       ['Advertising and social media', 'I plan posts, manage social media accounts and run Facebook and Google Ads campaigns for small businesses and sole traders.', 'Ask about a campaign']
     ],
@@ -88,9 +88,9 @@ export const services = {
       title: 'Website review',
       text: 'I’ll review your content and navigation and see how your site works on a phone. You’ll get a list of changes in order of priority.',
       link: 'Request a website review',
-      message: 'I’d like a website review. What’s involved and how much does it cost?'
+      message: 'I’d like a review of my current website.'
     },
-    ai: 'What would you like to take off your plate?',
+    ai: 'Which tasks take up too much of your day?',
     automationIntro: 'Think of a task you do over and over. Here are five ways your website could help.',
     examples: [
       {
@@ -124,7 +124,7 @@ export const services = {
         link: 'Simplify workshop bookings'
       }
     ],
-    privacyTitle: 'Your data comes first.',
+    privacyTitle: 'Keeping your data safe',
     privacyText: 'Before connecting any tools, we agree on what information we need, who can access it and what stays out of AI tools. For our first conversation, just describe the task and leave out your clients’ personal details.',
     process: 'How we’ll work together',
     steps: [

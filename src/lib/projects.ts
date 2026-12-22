@@ -66,7 +66,7 @@ export const projects: Project[] = [
     role: 'A digital textbook and lab manual for biology students.',
   },
   {
-    title: 'Genetics e-book',
+    title: 'Interactive genetics textbook',
     summary:
       'An illustrated genetics textbook for biology students at the University of Zagreb, with 20 chapters, a glossary and quizzes.',
     href: 'https://renatahorvat.com/work/genetika',
@@ -272,7 +272,7 @@ export const portfolio = projects.filter((p) => !p.archived && p.href.trim() !==
 const featuredOrder = [
   'Mirisni potpisi - Fragrant Signatures',
   'Bacteriology e-book',
-  'Genetics e-book',
+  'Interactive genetics textbook',
   'ICD11 - 11th International Congress of Dipterology',
   'IST 2027 - 19th International Symposium on Trichoptera',
   'Herbarium Croaticum',

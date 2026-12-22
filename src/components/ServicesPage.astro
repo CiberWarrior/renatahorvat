@@ -38,6 +38,8 @@ const links = [
           <h2 class="font-serif text-[1.65rem] font-medium leading-tight text-balance">{title}</h2>
           <p class="mt-3 mb-5 leading-relaxed text-ink-soft">{body}</p>
           <div class="mt-auto grid justify-items-start gap-2 border-t border-rule pt-4 font-medium text-sci">
+            {links[i][0] === 'ads' && <a class="hover:underline" href={pageHref('/work', locale) + '#bike-demo'}>{locale === 'hr' ? 'Pogledajte primjer oglasa' : 'See a sample ad'} →</a>}
+            {links[i][0] === 'web' && <a class="hover:underline" href={pageHref('/work/herbarium', locale)}>{locale === 'hr' ? 'Istražite digitalnu zbirku' : 'Explore a digital collection'} →</a>}
             {links[i][0] === 'conference' && <a class="hover:underline" href={pageHref('/', locale) + '#meetflow'}>{c.platform} →</a>}
             <a class="hover:underline" href={links[i][1]}>{link} <span aria-hidden="true">{links[i][0] === 'ai' ? '↓' : '→'}</span></a>
           </div>
