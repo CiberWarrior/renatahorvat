@@ -49,7 +49,7 @@ export const projects: Project[] = [
     featured: true,
     image: '/images/work/fragrant-signatures.jpg',
     caseStudySlug: 'mirisni-potpisi',
-    role: 'The handbook, courses and ordering, in Croatian and English.',
+    role: 'A bilingual site for a perfume handbook, with course dates and online ordering.',
   },
   {
     title: 'Bacteriology e-book',
@@ -63,12 +63,12 @@ export const projects: Project[] = [
     featured: true,
     image: '/images/work/bakteriologija.jpg',
     caseStudySlug: 'bakteriologija',
-    role: 'Online textbook and practical manual for a university bacteriology course.',
+    role: 'A digital textbook and lab manual for biology students.',
   },
   {
     title: 'Genetics e-book',
     summary:
-      'Comprehensive online genetics textbook for biology students at University of Zagreb, featuring interactive content and modern web design.',
+      'An illustrated genetics textbook for biology students at the University of Zagreb, with 20 chapters, a glossary and quizzes.',
     href: 'https://renatahorvat.com/work/genetika',
     tags: ['Education', 'Genetics', 'Biology', 'E-learning'],
     icon: 'book',
@@ -76,7 +76,7 @@ export const projects: Project[] = [
     category: 'elearning',
     featured: true,
     image: '/images/work/genetika.jpg',
-    role: 'Design, development and illustrations for a new online genetics textbook.',
+    role: 'I designed and built the new edition and drew most of the illustrations.',
     caseStudySlug: 'genetika',
   },
   {
@@ -101,12 +101,12 @@ export const projects: Project[] = [
     featured: true,
     image: '/images/work/trichoptera.jpg',
     caseStudySlug: 'ist2027',
-    role: 'Programme, registration, abstracts and the venue, on one page for participants.',
+    role: 'A guide to registration, abstract submission and the symposium programme.',
   },
   {
-    title: 'ICD11 - XI. International Congress of Dipterology',
+    title: 'ICD11 - 11th International Congress of Dipterology',
     summary:
-      'Official website for the XI. International Congress of Dipterology, held in Zagreb, Croatia. Features scientific programme, registration, abstract submission, keynote speakers, and venue information.',
+      'Website for the 11th International Congress of Dipterology in Zagreb, with registration, abstract submission and the scientific programme.',
     href: 'https://icd11.biol.pmf.hr',
     tags: ['Dipterology', 'Entomology', 'Congress', 'Zagreb', 'International'],
     icon: 'users',
@@ -115,7 +115,7 @@ export const projects: Project[] = [
     featured: true,
     image: '/images/work/icd11.jpg',
     caseStudySlug: 'icd11',
-    role: 'Congress site for the programme, registration, abstracts and speakers.',
+    role: 'A congress website that walks authors through abstract submission.',
   },
   {
     title: '15th Croatian Biological Congress',
@@ -149,7 +149,7 @@ export const projects: Project[] = [
     featured: true,
     image: '/images/work/herbarium.jpg',
     caseStudySlug: 'herbarium',
-    role: 'A searchable website presenting the collections and work of a university herbarium.',
+    role: 'A searchable home for two university collections.',
   },
   {
     title: 'Croatian Botanical Society',
@@ -173,7 +173,7 @@ export const projects: Project[] = [
     featured: true,
     image: '/images/work/feps.jpg',
     caseStudySlug: 'feps',
-    role: 'Society website for news, membership and symposia across Europe.',
+    role: 'News and events from 11 European societies studying algae.',
   },
   {
     title: 'IAA 2024 - International Association of Astacology Symposium',
@@ -207,7 +207,7 @@ export const projects: Project[] = [
     featured: true,
     image: '/images/work/diatoms.jpg',
     caseStudySlug: 'diatoms',
-    role: 'Species, slides and research materials on one page.',
+    role: 'A guide to species, specimens and research projects.',
   },
   {
     title: 'Croatian Biological Society (HBD-SBC)',
@@ -221,7 +221,7 @@ export const projects: Project[] = [
     category: 'society',
     featured: true,
     image: '/images/work/hbd-sbc.jpg',
-    role: 'Society website, with congress pages and registration for student competitions.',
+    role: 'One site for members, congress delegates and school competitions.',
   },
   {
     title: 'Healthy Grape Vine - Virus Elimination',
@@ -273,7 +273,7 @@ const featuredOrder = [
   'Mirisni potpisi - Fragrant Signatures',
   'Bacteriology e-book',
   'Genetics e-book',
-  'ICD11 - XI. International Congress of Dipterology',
+  'ICD11 - 11th International Congress of Dipterology',
   'IST 2027 - 19th International Symposium on Trichoptera',
   'Herbarium Croaticum',
 ];

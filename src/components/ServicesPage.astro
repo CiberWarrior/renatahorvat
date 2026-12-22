@@ -1,0 +1,157 @@
+---
+import StudioFilm from './StudioFilm.astro';
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import ServiceArt from './ServiceArt.astro';
+import { services } from '../i18n/services';
+import { getLocale, pageHref, useTranslations } from '../i18n/utils';
+
+const locale = getLocale(Astro.url);
+const t = useTranslations(locale);
+const c = services[locale];
+const contact = (text: string) => pageHref('/contact', locale) + '?message=' + encodeURIComponent(text) + '#message';
+const links = [
+  ['web', pageHref('/work/mirisni-potpisi', locale)],
+  ['graphic', pageHref('/work', locale)],
+  ['book', pageHref('/work/genetika', locale)],
+  ['conference', pageHref('/work/ist2027', locale)],
+  ['ai', '#ai'],
+  ['ads', contact(c.ads)]
+] as const;
+---
+<Layout title={c.title} description={c.intro}>
+  <Header />
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="grid items-center gap-8 md:grid-cols-[1.25fr_1fr] lg:gap-16">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-ink-soft">{t('nav.services')}</p>
+        <h1 class="mt-4 font-serif text-4xl font-medium leading-tight text-balance sm:text-5xl">{c.heading} <em class="text-sci">{c.emphasis}</em></h1>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">{c.intro}</p>
+      </div>
+      <StudioFilm />
+    </div>
+    <div class:list={['grid md:grid-cols-2 lg:grid-cols-3', 'mt-14 gap-6 lg:mt-20 lg:gap-8']}>
+      {c.items.map(([title, body, link], i) => (
+        <article class:list={['flex flex-col rounded-xl border border-rule bg-surface px-6', 'py-7']}>
+          <ServiceArt kind={links[i][0]} />
+          <h2 class="font-serif text-[1.65rem] font-medium leading-tight text-balance">{title}</h2>
+          <p class="mt-3 mb-5 leading-relaxed text-ink-soft">{body}</p>
+          <div class="mt-auto grid justify-items-start gap-2 border-t border-rule pt-4 font-medium text-sci">
+            {links[i][0] === 'conference' && <a class="hover:underline" href={pageHref('/', locale) + '#meetflow'}>{c.platform} →</a>}
+            <a class="hover:underline" href={links[i][1]}>{link} <span aria-hidden="true">{links[i][0] === 'ai' ? '↓' : '→'}</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <section id="review" class="mt-10 flex scroll-mt-24 flex-col gap-5 border-y border-rule py-8 md:flex-row md:items-center md:justify-between md:gap-10">
+      <div class="max-w-2xl">
+        <h2 class="font-serif text-[1.65rem] font-medium leading-tight">{c.review.title}</h2>
+        <p class="mt-3 leading-relaxed text-ink-soft">{c.review.text}</p>
+      </div>
+      <a href={contact(c.review.message)} class="inline-flex min-h-11 w-fit shrink-0 items-center rounded-md border border-sci px-5 py-2 font-medium text-sci hover:bg-sci-soft">{c.review.link} →</a>
+    </section>
+    <div class="mt-8 text-center">
+      <a href={pageHref('/prices', locale)} class="inline-flex min-h-11 items-center gap-2 font-medium text-sci hover:underline">{c.prices} →</a>
+    </div>
+  </div>
+  <section id="ai" class="scroll-mt-20 border-y border-rule bg-surface">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <p class="font-mono text-xs uppercase tracking-widest text-sci">{t('home.about.ai')}</p>
+      <h2 class="my-5 max-w-3xl font-serif text-3xl font-medium leading-tight text-balance sm:text-4xl">{c.ai}</h2>
+      {'automationIntro' in c && <p class="max-w-2xl leading-relaxed text-ink-soft">{c.automationIntro}</p>}
+      <div class="mt-8 border-t border-rule">
+        {c.examples.map((example, index) => (
+          <details name="automation" open={index === 0} class="border-b border-rule">
+            <summary class="flex cursor-pointer items-center gap-4 py-5 text-ink hover:text-sci">
+              <span aria-hidden="true" class="font-mono text-xs text-sci">0{index + 1}</span>
+              <span class="font-serif text-xl font-medium sm:text-2xl">{example.title}</span>
+              <svg class="ml-auto shrink-0 text-sci" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10H18"/><path class="vertical" d="M10 2V18"/></svg>
+            </summary>
+            <div class="grid items-center gap-6 pb-7 sm:pl-8 md:grid-cols-[1.4fr_1fr] md:gap-12">
+              <div>
+                <p class="max-w-lg leading-relaxed text-ink-soft">{example.text}</p>
+                {'need' in example && <a class="mt-3 inline-flex min-h-11 items-center font-medium text-sci hover:underline" href={pageHref('/quiz', locale) + '?need=' + example.need}>{example.link} →</a>}
+              </div>
+              <ol class="flow rounded-xl border border-rule bg-paper px-5 py-5">
+                {example.flow.map((label,i) => (
+                  <li class="flex items-center gap-4 font-medium">
+                    <span aria-hidden="true" class="relative grid h-8 w-8 shrink-0 place-items-center rounded-full border border-sci bg-[#bde6df] font-mono text-sm">{i+1}</span>
+                    {label}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </details>
+        ))}
+      </div>
+      <aside class="mt-8 flex max-w-3xl items-start gap-4" aria-labelledby="data-care">
+        <svg class="mt-1 shrink-0 text-sci" aria-hidden="true" width="36" height="40" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M18 2Q12 7 3 8V18Q3 30 18 38Q33 30 33 18V8Q24 7 18 2Z" fill="#c6e8df"/>
+          <path d="M14 18V15a4 4 0 0 1 8 0V18"/>
+          <rect x="11" y="18" width="14" height="10" rx="2" fill="#ded5fa"/>
+          <path d="M18 22V24" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h3 id="data-care" class="font-serif text-xl font-medium text-ink">{c.privacyTitle}</h3>
+          <p class="mt-2 leading-relaxed text-ink-soft">{c.privacyText}</p>
+        </div>
+      </aside>
+      <a class="mt-6 inline-block font-medium text-sci hover:underline" href={contact(c.message)}>{c.cta} →</a>
+    </div>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <h2 class="font-serif text-4xl font-medium">{c.process}</h2>
+    <ol class="pipeline mt-9">
+      {c.steps.map(([title,body],i)=><li>
+        <span class="relative grid h-11 w-11 place-items-center rounded-full border border-sci bg-paper font-mono text-sm text-sci">0{i+1}</span>
+        <div><h3 class="font-serif text-xl font-medium leading-tight">{title}</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-ink-soft">{body}</p></div>
+      </li>)}
+    </ol>
+    <div class="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-rule pt-10">
+      <h2 class="max-w-md font-serif text-3xl font-medium text-balance">{c.question}</h2>
+      <div class="flex flex-wrap items-center gap-6">
+        <a href={pageHref('/quiz',locale)} class="rounded-md bg-sci px-5 py-3 font-medium text-white hover:bg-sci-dark">{c.estimate} →</a>
+        <a href={pageHref('/prices',locale)} class="font-medium text-sci hover:underline">{c.prices} →</a>
+      </div>
+    </div>
+  </section>
+  <Footer />
+</Layout>
+
+<style>
+  summary::-webkit-details-marker {display:none}
+  details[open] .vertical {display:none}
+  details[open] summary {color:var(--color-sci)}
+  .flow li:nth-child(3) span {background:#e4dcfb}
+  .flow li,.pipeline li {position:relative}
+  .flow li:not(:last-child),.pipeline li:not(:last-child){padding-bottom:1.6rem}
+  .pipeline li{display:flex;gap:1rem}
+  .flow li:not(:last-child)::before,.pipeline li:not(:last-child)::before{
+    content:'';position:absolute;top:1rem;left:12px;width:8px;height:100%;
+    border:1px solid #28796e;border-radius:4px;background:linear-gradient(90deg,#9fd6cc,#daf6ee,#8acbc0);
+  }
+  .flow li:not(:last-child){padding-bottom:.8rem}
+  .pipeline li:not(:last-child)::before{left:18px;top:22px}
+  @media(min-width:64rem){
+    .pipeline{display:grid;grid-template-columns:repeat(5,1fr)}
+    .pipeline li{flex-direction:column;padding-right:1rem}
+    .pipeline li:not(:last-child){padding-bottom:0}
+    .pipeline li:not(:last-child)::before{
+      width:100%;height:8px;top:18px;left:22px;
+      background:linear-gradient(#9fd6cc,#daf6ee,#8acbc0);
+    }
+    @media(prefers-reduced-motion:no-preference){
+      .pipeline li:not(:last-child)::after{
+        content:'';position:absolute;top:16px;left:44px;width:12px;height:12px;
+        background:linear-gradient(#923fef,#148ebb);clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);
+        animation:travel 9s infinite both;
+      }
+      .pipeline li:nth-child(2)::after{animation-delay:2s}
+      .pipeline li:nth-child(3)::after{animation-delay:4s}
+      .pipeline li:nth-child(4)::after{animation-delay:6s}
+      @keyframes travel{0%,23%,100%{opacity:0}4%,18%{opacity:1}22%,100%{left:calc(100% - 12px)}}
+    }
+  }
+</style>

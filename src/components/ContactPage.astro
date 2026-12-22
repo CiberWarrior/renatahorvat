@@ -90,7 +90,7 @@ const whatsappUrl = getWhatsappUrl(locale);
           <p class="mt-1 text-sm text-red-800" id="error-text">{c.script.tryAgain}</p>
         </div>
 
-        <form id="contact-form" class="space-y-6 rounded-2xl border border-rule bg-surface p-6 shadow-[0_24px_48px_-36px_rgb(21_33_30/.55)] sm:p-8" novalidate data-messages={JSON.stringify(c.script)} data-type-label={c.typeLabel}>
+        <form id="contact-form" class="space-y-6 rounded-2xl border border-rule bg-surface p-6 shadow-[0_24px_48px_-36px_rgb(21_33_30/.55)] sm:p-8" novalidate data-messages={JSON.stringify(c.script)} data-type-label={c.typeLabel} data-locale={locale}>
           <div class="grid gap-6 sm:grid-cols-2">
             <div>
               <label for="name" class="mb-1.5 block text-sm font-medium text-ink">{c.nameLabel} <span class="text-allele">*</span></label>
@@ -243,6 +243,7 @@ const whatsappUrl = getWhatsappUrl(locale);
         const projectTypeTags = document.querySelectorAll<HTMLButtonElement>('.project-tag');
         const projectTypeInput = document.getElementById('project-type') as HTMLInputElement | null;
 
+        const typePrefix = (type: string) => type ? `${(form.dataset.typeLabel || '').replace(/[?:]$/, '')}: ${type}\n\n` : '';
         projectTypeTags.forEach((tag) => {
           tag.addEventListener('click', () => {
             const isActive = tag.classList.contains('tag-active');
@@ -258,6 +259,10 @@ const whatsappUrl = getWhatsappUrl(locale);
               if (projectTypeInput) projectTypeInput.value = tag.dataset.value || '';
             } else {
               if (projectTypeInput) projectTypeInput.value = '';
+            }
+            if (messageInput) {
+              messageInput.maxLength = 1000 - typePrefix(projectTypeInput?.value || '').length;
+              messageInput.dispatchEvent(new Event('input'));
             }
           });
         });
@@ -291,7 +296,7 @@ const whatsappUrl = getWhatsappUrl(locale);
           if (value.trim().length < 10) {
             return m.messageShort as string;
           }
-          if (value.length > 1000) {
+          if (value.length > (messageInput?.maxLength || 1000)) {
             return m.messageLong as string;
           }
           return '';
@@ -385,7 +390,7 @@ const whatsappUrl = getWhatsappUrl(locale);
                 name,
                 email,
                 // The server only forwards the message, so the chosen project type goes in as its first line.
-                message: projectType ? `${(form.dataset.typeLabel || '').replace(/[?:]$/, '')}: ${projectType}\n\n${message}` : message,
+                message: typePrefix(projectType) + message,
                 gdprConsent,
                 projectType,
                 source: 'form',

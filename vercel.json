@@ -18,12 +18,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/services",
-      "destination": "/work",
-      "permanent": true
-    }
   ]
 }

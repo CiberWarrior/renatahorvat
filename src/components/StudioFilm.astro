@@ -1,0 +1,60 @@
+---
+import { getLocale } from '../i18n/utils';
+const hr = getLocale(Astro.url) === 'hr';
+const title = hr ? 'Od ideje do weba' : 'From idea to website';
+const url = '/video/od-ideje-do-weba.mp4';
+---
+<a href={url} id="studio-film" aria-haspopup="dialog" class="film" aria-label={hr ? 'Pogledajte video Od ideje do weba, 17 sekundi' : 'Watch From idea to website, 17 seconds'}>
+  <img src="/video/sketch.webp" width="900" height="1600" alt="" class="sketch"/>
+  <span class="print">
+    <img src="/video/machine.webp" width="900" height="1600" alt=""/>
+    <span class="strip">
+      <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M14 11L25 18 14 25Z" fill="white"/></svg>
+      <span class="font-serif font-medium">{title}</span>
+      <span class="font-mono text-xs">0:17</span>
+    </span>
+  </span>
+</a>
+<dialog id="film-player" aria-label={title} class="m-auto rounded-2xl bg-black">
+  <video controls playsinline preload="none" src={url} aria-label={title} aria-describedby="film-summary" width="1080" height="1920"></video>
+  <p class="sr-only" id="film-summary">{hr ? 'Uz glazbu i bez govora, skica s papira ulazi u stroj. Zvjezdice prolaze kroz cijevi i slažu web-stranicu.' : 'Music without speech. A sketch enters the machine. Stars travel through its pipes and build a website.'}</p>
+  <button type="button" class="absolute right-2 top-2 grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-white text-2xl text-sci" aria-label={hr ? 'Zatvori video' : 'Close video'}>×</button>
+</dialog>
+<style>
+  .film {position:relative;display:block;width:min(100%,26rem);aspect-ratio:1.43;margin:auto;color:var(--color-sci);isolation:isolate}
+  .sketch,.print{position:absolute;background:white;border-radius:4px;box-shadow:0 6px 18px #204a3921,0 1px 3px #253c301a;transition:transform .4s}
+  .sketch{width:53%;height:84%;object-fit:cover;object-position:50% 20%;top:6%;left:5%;transform:rotate(-9deg);border:7px solid white}
+  .print{width:76%;right:3%;bottom:4%;transform:rotate(4deg);padding:2%;z-index:1}
+  .print img{width:100%;aspect-ratio:1.75;object-fit:cover;object-position:center;height:auto}
+  .print:before{content:'';position:absolute;top:-3%;width:32%;height:9%;left:34%;background:#cbb6edab;transform:rotate(-8deg)}
+  .strip{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:4% 2% 2%;font-size:clamp(.95rem,1.6vw,1.2rem)}
+  .strip svg{width:14%;height:auto}
+  @media(prefers-reduced-motion:no-preference){
+    .film:hover .print,.film:focus-visible .print{transform:rotate(0) translateY(-4px)}
+    .film:hover .sketch{transform:rotate(-12deg) translateX(-6px)}
+  }
+  dialog::backdrop{background:#0b211ec9;backdrop-filter:blur(5px)}
+  video{width:min(90vw,49.5dvh);height:auto}
+</style>
+<script>
+  const trigger = document.querySelector<HTMLAnchorElement>('#studio-film');
+  const dialog = document.querySelector<HTMLDialogElement>('#film-player');
+  const video = dialog?.querySelector('video');
+  if (trigger && dialog && video && typeof dialog.showModal === 'function') {
+    trigger.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+      video.play().catch(() => { /* Native controls remain available. */ });
+    });
+    dialog.querySelector('button')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      video.pause();
+      video.currentTime = 0;
+      trigger.focus({ preventScroll: true });
+    });
+  }
+</script>

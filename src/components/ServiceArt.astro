@@ -1,5 +1,5 @@
 ---
-interface Props { kind: 'web' | 'graphic' | 'ads' }
+interface Props { kind: 'web' | 'graphic' | 'ads' | 'ai' | 'book' | 'conference' }
 const { kind } = Astro.props;
 const id = 'studio-' + kind;
 const pipe = 'url(#' + id + '-pipe)';
@@ -17,6 +17,9 @@ function gear(teeth: number) {
   return points.join(' ');
 }
 const tubes = {
+  ai: 'M58 62V84Q58 98 72 98H83Q93 98 93 86V62Q93 48 109 48H146',
+  book: 'M65 90H48Q35 90 35 77V66M160 75H170Q182 75 182 59V46',
+  conference: 'M67 86V96Q67 108 79 108H103Q115 108 115 96V46Q115 29 132 29H149Q161 29 161 41V64',
   web: 'M49 57v27q0 12 12 12h17q12 0 12-12V56q0-9 10-9h16',
   graphic: 'M42 84V63q0-12 12-12h4q10 0 10-10V33q0-10 10-10h35q9 0 9 10v12',
   ads: 'M49 64v27q0 10 10 10h28q10 0 10-10v-9'
@@ -113,6 +116,37 @@ const tubes = {
       <circle r="3.3" fill="#f5f7f4"/><circle r="1.1" fill="#146d63" stroke="none"/>
     </g>
   </g>}
+  {kind === 'book' && <g>
+    <path d="M47 48H169V105H47Z" fill={pipe}/>
+    <path d="M108 53Q87 37 52 42V98Q87 94 108 104Q133 94 164 98V42Q129 37 108 53Z" fill="#fffdf8"/>
+    <path d="M108 53V104M120 59H151M120 67H146M120 75H152M120 83H139"/>
+    <path d="M65 51C65 68 94 73 94 90M94 51C94 68 65 73 65 90" stroke-width="2.5" stroke="#8160c7"/>
+    <path d="M69 56H90M73 62H86M73 78H86M69 84H90"/>
+    <g class="float"><path d="M130 32L140 12 141 26H156L136 38 138 31Z" fill={iris}/></g>
+  </g>}
+  {kind === 'conference' && <g>
+    <rect x="48" y="34" width="93" height="65" rx="8" fill="#fffdf8"/>
+    <path d="M48 53V42Q48 34 56 34H133Q141 34 141 42V53Z" fill={iris}/>
+    <path d="M67 28V40M94 28V40M121 28V40" stroke-width="4"/>
+    {[0,1,2].map(n=><path d={`M60 ${64+n*12}h8m8 0h32`}/>)}
+    <g class="float">
+      <rect x="119" y="58" width="55" height="48" rx="6" fill={pipe}/>
+      <rect x="140" y="53" width="13" height="10" rx="2" fill="#fff"/>
+      <circle cx="146" cy="76" r="6" fill="#fff"/>
+      <path d="M134 94Q136 81 146 84Q157 81 159 94Z" fill="#fff"/>
+    </g>
+  </g>}
+  {kind === 'ai' && <g>
+    <rect x="34" y="33" width="49" height="33" rx="5" fill="#fffdf8"/>
+    <path d="M36 36L58 52 81 36M36 63L51 48M81 63L66 48"/>
+    <g transform="translate(109 75) scale(1.34)">
+      <g class="wheel"><polygon points={gear(15)} fill={iris}/><circle r="10" fill={pipe}/><path d="M0 -10V10M-10 0H10"/><circle r="4" fill="#fff"/></g>
+    </g>
+    <rect x="139" y="42" width="44" height="54" rx="5" fill="#fffdf8"/>
+    <path d="M148 70H174M148 78H168M148 86H171"/>
+    <path class="check" d="M152 55L158 61 170 49" stroke-width="3"/>
+    <use href={'#'+id+'-star'} x="110" y="31" class="float"/>
+  </g>}
   <g stroke="none"><circle cx="201" cy="37" r="4" fill="#41c9dc"/><circle cx="24" cy="91" r="3" fill="#9058ed"/></g>
   <path d="M173 107h10l6-6h10M17 53h7m-3.5-3.5v7" stroke-width=".9"/>
   <circle cx="199" cy="101" r="2" fill="#4ed1ca" stroke-width="1"/>
@@ -121,6 +155,10 @@ const tubes = {
 <style>
   .studio-art { width: min(100%, 15rem); margin: 0 auto 1rem; }
   @media (prefers-reduced-motion: no-preference) {
+    .playing .float { animation: float 4.5s ease-in-out; }
+    .playing .check { animation: tick 2s ease-out; }
+    @keyframes float { 35% { transform: translateY(-7px); } 75% { transform: translateY(2px); } }
+    @keyframes tick { from { stroke-dasharray: 30; stroke-dashoffset: 30; } to { stroke-dasharray: 30; stroke-dashoffset: 0; } }
     .parasol { transform-origin: 0 -19px; }
     .playing .parasol { animation: unfold 1.45s ease-in-out both; }
     .playing .wheel { animation: turn 4.5s linear; }

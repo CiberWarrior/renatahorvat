@@ -30,6 +30,7 @@ const t = useTranslations(locale);
         <a href={pageHref('/contact', locale)} class="group inline-flex whitespace-nowrap w-fit max-w-full min-h-11 items-center justify-center gap-2 sm:w-auto sm:max-w-none rounded-md bg-sci px-4 py-2 text-sm font-medium sm:px-6 sm:py-3 sm:text-base text-white transition-colors hover:bg-sci-dark" onclick="if(typeof window.gtag !== 'undefined') window.gtag('event', 'cta_click', { cta_type: 'get_in_touch', cta_location: 'hero' })">
           {t('hero.talk')} <span class="inline-block transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true">→</span>
         </a>
+        <a href={pageHref('/services', locale)} class="inline-flex min-h-11 items-center font-medium text-sci hover:underline">{t('home.services.all')} →</a>
       </div>
     </div>
 
