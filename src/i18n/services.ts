@@ -88,7 +88,7 @@ export const services = {
       title: 'Website review',
       text: 'I’ll review your content and navigation and see how your site works on a phone. You’ll get a list of changes in order of priority.',
       link: 'Request a website review',
-      message: 'I’d like a website review. What’s involved and how much does it cost?'
+      message: 'I’d like a review of my current website.'
     },
     ai: 'Which tasks take up too much of your day?',
     automationIntro: 'Think of a task you do over and over. Here are five ways your website could help.',
