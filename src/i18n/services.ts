@@ -16,7 +16,7 @@ export const services = {
       title: 'Analiza postojeće web-stranice',
       text: 'Pregledat ću sadržaj, navigaciju i prikaz na mobitelu. Dobit ćete popis dorada po važnosti.',
       link: 'Zatražite analizu',
-      message: 'Zanima me analiza postojeće web-stranice. Možete li mi reći kako izgleda pregled i koliko stoji?'
+      message: 'Zanima me analiza postojeće web stranice.'
     },
     ai: 'Na što vam odlazi previše vremena?',
     automationIntro: 'Evo pet primjera kako vam web-stranica može olakšati svakodnevni posao.',
