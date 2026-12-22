@@ -224,7 +224,7 @@ const hr: Record<UiKey, string> = {
 
   'home.about.portraitAlt': 'Portret Renate Horvat',
   'home.about.caption': 'Zagreb',
-  'home.about.heading': 'Najviše volim kad ideja zaživi.',
+  'home.about.heading': 'Najviše volim kad ideja oživi.',
   'home.services.all': 'Sve usluge',
   'home.about.p1': 'Ponekad mi netko donese cijeli rukopis, a ponekad razgovor počne pitanjem može li se nešto uopće napraviti. Taj mi je dio posebno drag. Sjednemo, skiciramo i malo po malo otkrijemo kako bi to moglo izgledati.',
   'home.about.p2': 'Više od 20 godina surađujem sa sveučilištima, znanstvenim društvima, malim tvrtkama i poduzetnicima. Dok crtam ilustraciju ili slažem web-stranicu, pitam se kako bih temu približila nekome tko se s njom susreće prvi put.',
