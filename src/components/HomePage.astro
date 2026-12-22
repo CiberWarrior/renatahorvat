@@ -85,9 +85,6 @@ const pageKeywords = t('home.keywords');
             decoding="async"
             class="relative h-full w-full rounded-full object-cover object-[50%_25%] ring-4 ring-paper"
           />
-          <svg class="portrait-star pointer-events-none absolute right-[4%] top-[3%] h-5 w-5 md:h-7 md:w-7" viewBox="-15 -14 30 30" aria-hidden="true" focusable="false">
-            <use href="#rh-star" />
-          </svg>
         </div>
         <div>
           <p class="font-serif text-xl font-medium text-ink">Renata Horvat</p>
@@ -145,16 +142,3 @@ const pageKeywords = t('home.keywords');
 
   <Footer />
 </Layout>
-
-<style>
-  @media (prefers-reduced-motion: no-preference) {
-    .portrait-star {
-      animation: twinkle 8.5s ease-in-out infinite;
-    }
-    @keyframes twinkle {
-      0%, 16%, 100% { transform: none; }
-      5% { transform: scale(.9) rotate(-5deg); opacity: .8; }
-      9% { transform: scale(1.13) rotate(7deg); opacity: 1; }
-    }
-  }
-</style>
