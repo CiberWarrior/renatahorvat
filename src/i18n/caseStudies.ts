@@ -308,7 +308,6 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
     image: '/images/work/genetika.jpg',
     en: {
       title: 'Genetics e-book',
-      availability: 'New edition · Coming soon',
       metaTitle: 'Genetics Online Textbook | Renata Horvat',
       description:
         'Case study: online genetics textbook for biology students at the Faculty of Science, University of Zagreb, with 20 chapters, summaries, review sections and quizzes.',
@@ -334,12 +333,11 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
         ],
         by: 'Mirjana Pavlica, author of the textbook (translated from Croatian)',
       },
-      visit: 'Visit the website',
+      visit: 'Open the textbook',
       back: 'All work',
     },
     hr: {
       title: 'Mrežni udžbenik iz genetike',
-      availability: 'Novo izdanje · Uskoro dostupno',
       metaTitle: 'Mrežni udžbenik iz genetike | Renata Horvat',
       description:
         'Studija slučaja: mrežni udžbenik iz genetike za studente biologije na Prirodoslovno-matematičkom fakultetu Sveučilišta u Zagrebu, s 20 poglavlja, sažecima, ponavljanjem i kvizovima.',
@@ -365,7 +363,7 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
         ],
         by: 'Mirjana Pavlica, autorica udžbenika',
       },
-      visit: 'Posjetite web stranicu',
+      visit: 'Otvorite udžbenik',
       back: 'Svi radovi',
     },
   },
