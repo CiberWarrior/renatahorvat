@@ -285,7 +285,7 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
     href: 'https://www.genetika.biol.pmf.hr',
     image: '/images/work/genetika.jpg',
     en: {
-      title: 'Genetics e-book',
+      title: 'Interactive genetics textbook',
       metaTitle: 'Genetics Online Textbook | Renata Horvat',
       description:
         'Case study: online genetics textbook for biology students at the Faculty of Science, University of Zagreb, with 20 chapters, summaries, review sections and quizzes.',

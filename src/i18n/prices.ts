@@ -58,7 +58,7 @@ const en: PricesContent = {
   choices: [
     { id: 'new', title: 'A new website', text: 'For a business, a research project or a personal portfolio.' },
     { id: 'existing', title: 'Improvements and automation', text: 'Site reviews, bookings, chatbots and integrations.' },
-    { id: 'other', title: 'Something else', text: 'Online shops, conferences, digital textbooks, design and advertising.' },
+    { id: 'other', title: 'Something else', text: 'Online shops, custom apps, digital collections, conference tools, textbooks, design and advertising.' },
   ],
   from: 'from ',
   quote: 'Request a quote',
@@ -74,7 +74,7 @@ const en: PricesContent = {
         'A focused page with your key information',
         'Contact form',
         'Your logo on the page',
-        'Your own domain connected to the site',
+        'Connection to your existing domain',
       ],
       need: 'one-page',
     },
@@ -110,7 +110,7 @@ const en: PricesContent = {
       need: 'existing',
     },
     {
-      name: 'Automating one process',
+      name: 'Automating a routine task',
       text: 'Tell me how you handle bookings, orders or enquiries today. Some tools may require a separate subscription.',
       need: 'automation',
     },
@@ -152,7 +152,7 @@ const hr: PricesContent = {
   choices: [
     { id: 'new', title: 'Nova web-stranica', text: 'Za projekt, društvo, obrt ili fizičku osobu, od 500 €.' },
     { id: 'existing', title: 'Dorada ili automatizacija', text: 'Analiza weba, rezervacije, chatbot ili povezivanje alata.' },
-    { id: 'other', title: 'Ponuda po mjeri', text: 'Web-trgovina, konferencija, e-udžbenik, dizajn ili oglasi.' },
+    { id: 'other', title: 'Ponuda po mjeri', text: 'Web-trgovine, aplikacije po mjeri, digitalne zbirke, alati za konferencije, udžbenici, dizajn i oglasi.' },
   ],
   from: 'od ',
   quote: 'Zatražite ponudu',
@@ -168,7 +168,7 @@ const hr: PricesContent = {
         'Jedna stranica s ključnim informacijama',
         'Kontaktni obrazac',
         'Postavljanje vašeg logotipa',
-        'Povezivanje vlastite domene',
+        'Povezivanje s vašom postojećom domenom',
       ],
       need: 'one-page',
     },
@@ -204,7 +204,7 @@ const hr: PricesContent = {
       need: 'existing',
     },
     {
-      name: 'Automatizacija jednog procesa',
+      name: 'Automatizacija jednog rutinskog zadatka',
       text: 'Za rezervacije, chatbot ili obradu upita opišite mi kako sada radite. Na ukupni trošak mogu utjecati i pretplate na odabrane alate.',
       need: 'automation',
     },

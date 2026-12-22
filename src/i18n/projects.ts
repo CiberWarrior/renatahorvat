@@ -8,7 +8,7 @@ export const projectRolesHr: Record<string, string> = {
   'Croatian National Diatom Collection':
     'Vrste, preparati i istraživački materijali na jednoj stranici.',
   'Bacteriology e-book': 'Mrežni udžbenik i praktikum za sveučilišni kolegij iz bakteriologije.',
-  'Genetics e-book':
+  'Interactive genetics textbook':
     'Dizajn, izrada i ilustracije za novo mrežno izdanje udžbenika iz genetike.',
   'ICD11 - 11th International Congress of Dipterology':
     'Web-stranica kongresa s programom, registracijom, sažecima i predavačima.',
@@ -30,7 +30,7 @@ export const projectSummariesHr: Record<string, string> = {
     'Web-stranica priručnika o izradi prirodnih parfema: predstavljanje knjige, sadržaj i recenzije, edukacije i događanja, na hrvatskom i engleskom jeziku, s online narudžbom.',
   'Bacteriology e-book':
     'Mrežni udžbenik i priručnik za vježbe iz bakteriologije na Prirodoslovno-matematičkom fakultetu Sveučilišta u Zagrebu, s vodičima korak po korak o aseptičkoj tehnici i identifikaciji bakterija.',
-  'Genetics e-book':
+  'Interactive genetics textbook':
     'Mrežni udžbenik iz genetike za studente biologije s ilustracijama, rječnikom pojmova i kvizovima.',
   'Botanical Garden Zagreb':
     'Službena web-stranica Botaničkog vrta Sveučilišta u Zagrebu: biljne zbirke, edukativni programi i informacije za posjetitelje.',
@@ -56,7 +56,7 @@ export const projectTitlesHr: Record<string, string> = {
   'EOES 2025 - European Olympiad of Experimental Science': 'EOES 2025 – Europska olimpijada eksperimentalnih znanosti',
   'Algology Fieldwork Manual': 'Terenska nastava iz algologije',
   'Bacteriology e-book': 'Bakteriološki praktikum',
-  'Genetics e-book': 'Mrežni udžbenik iz genetike',
+  'Interactive genetics textbook': 'Mrežni udžbenik iz genetike',
   'Botanical Garden Zagreb': 'Botanički vrt',
   'Healthy Grape Vine - Virus Elimination': 'Zdrava loza',
   'Croatian Botanical Society': 'Hrvatsko botaničko društvo',

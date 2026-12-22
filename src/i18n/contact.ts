@@ -82,9 +82,10 @@ export interface ContactContent {
 
 const enNeeds = [
   {need:'web', label:'A new or existing website', projectType:'Website', goals:['Build a one-page site','Build a site with several pages','Review my current site','Redesign or improve my site']},
+  {need:'apps', label:'Custom web apps and digital collections', projectType:'Web application', goals:['Build a custom web app','Publish a digital collection','Make a database searchable']},
   {need:'shop', label:'Online shop', projectType:'Online shop', goals:['Start selling online','Make checkout easier','Connect payments and delivery']},
   {need:'automation', label:'Bookings, chatbots and automation', projectType:'Automation', goals:['Take bookings and send reminders','Answer common questions with a chatbot','Connect orders and delivery','Handle enquiries or registrations']},
-  {need:'conference', label:'Conference management', projectType:'Conference or event', goals:['Build a conference website','Manage registrations and fees','Track abstracts and reviews','Run the whole conference with MeetFlow']},
+  {need:'conference', label:'Conference websites and management tools', projectType:'Conference or event', goals:['Build a conference website','Manage registrations and fees','Track abstracts and reviews','Arrange a MeetFlow demo']},
   {need:'learning', label:'Digital textbook', projectType:'Digital textbook', goals:['Publish a textbook online','Create interactive exercises','Illustrate teaching materials']},
   {need:'design', label:'Graphic design and illustration', projectType:'Design', goals:['Create a visual identity','Design promotional materials','Create illustrations or infographics']},
   {need:'ads', label:'Advertising and social media', projectType:'Advertising', goals:['Launch an ad campaign','Manage social media accounts','Attract more enquiries']},
@@ -133,10 +134,10 @@ const en: ContactContent = {
   directHeading: 'Prefer to contact me directly?',
   whatsapp: 'Message me on WhatsApp',
   email: 'Email',
-  firstHeading: 'First conversation',
+  firstHeading: 'Let’s have a chat.',
   quizAsideHeading: 'Not sure what to write?',
   quizAsideText: 'Try the quiz. Four short questions will help you outline your project.',
-  firstText: 'No obligation.',
+  firstText: 'No strings attached.',
   quiz: {
     title: 'Project quiz | Renata Horvat',
     description: 'Answer four quick questions, then check your answers before sending them to me.',
@@ -218,10 +219,11 @@ const en: ContactContent = {
 // Broad choices for direct visits. Package and example links retain the specific request.
 const hrNeeds = [
   { need: 'web', label: 'Nova ili postojeća web-stranica', projectType: 'Website', goals: ['Izraditi jednostranični web', 'Izraditi web s više podstranica', 'Analizirati postojeću stranicu', 'Redizajnirati ili doraditi stranicu'] },
+  { need: 'apps', label: 'Web-aplikacije po mjeri i digitalne zbirke', projectType: 'Web application', goals: ['Izraditi web-aplikaciju po mjeri', 'Objaviti digitalnu zbirku', 'Omogućiti pretraživanje baze podataka'] },
   { need: 'shop', label: 'Web-trgovina', projectType: 'Online shop', goals: ['Pokrenuti prodaju', 'Olakšati kupnju', 'Povezati plaćanje i dostavu'] },
   { need: 'automation', label: 'Rezervacije, chatbot i automatizacija', projectType: 'Automation', goals: ['Uvesti rezervacije i podsjetnike', 'Postaviti chatbot za česta pitanja', 'Povezati narudžbe i dostavu', 'Automatizirati prijave ili obradu upita'] },
-  { need: 'conference', label: 'Organizacija konferencija', projectType: 'Conference or event', goals: ['Izraditi web-stranicu konferencije', 'Organizirati prijave i kotizacije', 'Pratiti sažetke i recenzije', 'Voditi cijelu konferenciju na platformi MeetFlow'] },
-  { need: 'learning', label: 'E-udžbenik', projectType: 'E-learning', goals: ['Objaviti udžbenik na internetu', 'Izraditi interaktivne vježbe', 'Ilustrirati nastavno gradivo'] },
+  { need: 'conference', label: 'Web-stranice i alati za konferencije', projectType: 'Conference or event', goals: ['Izraditi web-stranicu konferencije', 'Organizirati prijave i kotizacije', 'Pratiti sažetke i recenzije', 'Dogovoriti prezentaciju platforme MeetFlow'] },
+  { need: 'learning', label: 'E-udžbenik', projectType: 'Digital textbook', goals: ['Objaviti udžbenik na internetu', 'Izraditi interaktivne vježbe', 'Ilustrirati nastavno gradivo'] },
   { need: 'design', label: 'Grafički dizajn i ilustracije', projectType: 'Design', goals: ['Osmisliti vizualni identitet', 'Pripremiti promotivne materijale', 'Izraditi ilustracije ili infografike'] },
   { need: 'ads', label: 'Oglasi i društvene mreže', projectType: 'Advertising', goals: ['Pokrenuti oglasnu kampanju', 'Urediti i voditi profile', 'Privući više upita'] },
   { need: 'unsure', label: 'Nešto drugo ili trebam savjet', projectType: 'Not sure yet' },
@@ -270,10 +272,10 @@ const hr: ContactContent = {
   directHeading: 'Radije biste me kontaktirali izravno?',
   whatsapp: 'Pošaljite mi poruku na WhatsAppu',
   email: 'E-pošta',
-  firstHeading: 'Prvi razgovor',
+  firstHeading: 'Čujemo se?',
   quizAsideHeading: 'Ne znate što napisati?',
   quizAsideText: 'Kviz će vam pomoći da u četiri kratka odgovora opišete svoju ideju.',
-  firstText: 'Bez obveze.',
+  firstText: 'Prvi je razgovor bez obveze.',
   quiz: {
     title: 'Kviz o projektu | Renata Horvat',
     description: 'Četiri kratka pitanja pomoći će vam da izdvojite što vam je važno. Na kraju možete pregledati odgovore i poslati mi upit.',

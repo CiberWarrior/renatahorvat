@@ -1,0 +1,93 @@
+---
+import { getLocale, pageHref } from '../i18n/utils';
+import { portfolio } from '../lib/projects';
+
+const locale = getLocale(Astro.url);
+const palko = portfolio.find(p => p.icon === 'bicycle');
+const c = locale === 'hr' ? {
+  heading: 'Od oglasa do termina u servisu',
+  intro: 'Za Bicikle Palko izradila sam web-stranicu. Ovdje možete isprobati moju ideju za sljedeći korak. Oglas i rezervacije samo su demonstracija.',
+  site: 'Pogledajte postojeću stranicu servisa',
+  ad: '01 · Proljetni oglas',
+  title: 'Vi ste spremni za prvu vožnju. A bicikl?',
+  body: 'Kotač zapinje? Brzine preskaču? Dogovorite pregled prije prve duže vožnje.',
+  action: 'Isprobajte odabir termina',
+  step: '02 · Automatska potvrda',
+  choose: 'Kada biste dovezli bicikl?',
+  slots: ['Utorak u 10', 'Četvrtak u 16'],
+  replies: ['Vidimo se u utorak u 10 sati!', 'Vidimo se u četvrtak u 16 sati!'],
+  hint: 'Odaberite termin i pogledajte kakvu bi poruku dobio klijent.',
+  result: 'Termin bi se upisao u kalendar servisa, a klijentu bi dan prije stigao podsjetnik.',
+  note: 'Ovo je proba. Termin se ne rezervira i poruka se ne šalje.',
+  link: 'Želim rezervacije na svojoj stranici'
+} : {
+  heading: 'From a spring ad to a bike service booking',
+  intro: 'I built the website for Bicikli Palko. Here’s an idea for what could come next. The ad and booking tool are demos you can try here.',
+  site: 'Visit the current bike shop website',
+  ad: '01 · Spring ad',
+  title: 'Ready for your first ride? Is your bike?',
+  body: 'Wheel rubbing? Gears slipping? Book a check-up before your first long ride of the season.',
+  action: 'Try choosing a time',
+  step: '02 · Automatic confirmation',
+  choose: 'When would you drop off your bike?',
+  slots: ['Tuesday at 10 am', 'Thursday at 4 pm'],
+  replies: ['See you on Tuesday at 10 am!', 'See you on Thursday at 4 pm!'],
+  hint: 'Pick a time to preview the message the customer would receive.',
+  result: 'The booking would go straight into the workshop calendar. The customer would get a reminder the day before.',
+  note: 'This is a demo. No booking is made and no message is sent.',
+  link: 'Add bookings to my website'
+};
+---
+<section id="bike-demo" class="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-16" aria-labelledby="bike-heading">
+  <h2 id="bike-heading" class="font-serif text-3xl font-medium text-ink sm:text-4xl">{c.heading}</h2>
+  <p class="mt-4 max-w-2xl leading-relaxed text-ink-soft">{c.intro}</p>
+  {palko && <a class="inline-block py-3 font-medium text-sci hover:underline" href={palko.href} target="_blank" rel="noopener noreferrer">{c.site} ↗</a>}
+  <div class="mt-4 grid overflow-hidden rounded-2xl border border-rule bg-surface md:grid-cols-2">
+    <article class="bg-sci-soft p-6 sm:p-8">
+      <p class="font-mono text-xs uppercase tracking-wider text-sci-dark">{c.ad}</p>
+      <svg class="my-4 w-44" viewBox="0 0 180 94" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g class="text-sci">
+          <circle cx="36" cy="61" r="28" fill="#ffffff85"/><circle cx="141" cy="61" r="28" fill="#ffffff85"/>
+          <path d="M36 61 67 22 85 61H36M67 22H122L85 61M141 61 117 10H136q13 0 5 10M67 22 62 11" stroke-width="4"/>
+          <path d="M53 10H71" stroke="#825bce" stroke-width="6"/>
+          <circle cx="85" cy="61" r="7" fill="#85d7cd"/><path d="m85 61 6 13h7"/>
+          <path d="M161 13q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10Z" fill="#9774eb" stroke="none"/>
+        </g>
+      </svg>
+      <h3 class="max-w-[24ch] text-balance font-serif text-3xl leading-tight">{c.title}</h3>
+      <p class="mt-3 max-w-sm leading-relaxed">{c.body}</p>
+      <a class="mt-5 inline-flex min-h-11 items-center rounded-md bg-sci px-4 py-2 font-medium text-white hover:bg-sci-dark" href="#bike-times">{c.action}</a>
+    </article>
+    <div id="bike-times" tabindex="-1" class="scroll-mt-24 p-6 sm:p-8">
+      <p class="font-mono text-xs uppercase tracking-wider text-ink-soft">{c.step}</p>
+      <fieldset class="mt-6">
+        <legend class="font-serif text-2xl">{c.choose}</legend>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {c.slots.map((slot,i) => (
+            <label class="relative flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-rule px-3 py-2 has-[:checked]:border-sci has-[:checked]:bg-sci-soft">
+              <input type="radio" name="bike-slot" class="accent-sci" data-reply={c.replies[i]} />{slot}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="my-4 rounded-lg bg-paper p-4" role="status" aria-atomic="true">
+        <p data-preview class="font-medium text-sci-dark">{c.hint}</p>
+        <p data-result hidden class="mt-2 text-sm">{c.result}</p>
+      </div>
+      <p class="text-sm text-ink-soft">{c.note}</p>
+      <a class="mt-3 inline-block py-2 font-medium text-sci hover:underline" href={pageHref('/quiz',locale) + '?need=booking'}>{c.link} →</a>
+    </div>
+  </div>
+</section>
+<script>
+  const panel = document.querySelector('#bike-times');
+  function previewBooking() {
+    const reply = panel?.querySelector<HTMLInputElement>('input:checked')?.dataset.reply;
+    const preview = panel?.querySelector('[data-preview]');
+    if (!reply || !preview) return;
+    preview.textContent = reply;
+    panel?.querySelector('[data-result]')?.removeAttribute('hidden');
+  }
+  panel?.addEventListener('change', previewBooking);
+  previewBooking();
+</script>

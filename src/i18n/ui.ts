@@ -18,7 +18,7 @@ const en = {
 
   'hero.eyebrow': 'Web design · Zagreb',
   'hero.titleStart': 'I design websites that ',
-  'hero.titleEmphasis': 'tell your story',
+  'hero.titleEmphasis': 'tell your story.',
   'hero.text': 'I build websites for small businesses and organisations. I also work with researchers and lecturers to create digital textbooks and conference platforms.',
   'hero.talk': 'Tell me about your project',
 
@@ -81,9 +81,9 @@ const en = {
   'home.about.caption': 'Zagreb',
   'home.about.heading': 'I love seeing an idea come to life.',
   'home.services.all': 'View services',
-  'home.about.p1': 'Sometimes I get a whole manuscript. Other times, we start with a question. Could we make something like this work? I love that first conversation, when we start sketching and the idea takes shape.',
+  'home.about.p1': 'Sometimes you send me a whole manuscript. Sometimes you just ask, “Could we make this work?” I love that first conversation, when we start sketching and your idea begins to take shape.',
   'home.about.p2': 'I’ve spent over 20 years working with universities, scientific societies and small businesses. Whether I’m drawing an illustration or designing a website, I try to see it through the eyes of someone discovering the subject for the first time.',
-  'home.about.p3': 'Lately I’ve been exploring how AI can help with everyday tasks, like drafting replies to questions you get asked time and again.',
+  'home.about.p3': 'When the same questions keep landing in your inbox, I can set up AI to draft replies for you to review before you send them.',
   'home.about.ai': 'AI and business automation',
   'home.about.years': 'Years',
   'home.about.projects': 'Projects',
@@ -163,7 +163,7 @@ const hr: Record<UiKey, string> = {
 
   'hero.eyebrow': 'Izrada web-stranica · Zagreb',
   'hero.titleStart': 'Dizajniram web koji ',
-  'hero.titleEmphasis': 'priča vašu priču',
+  'hero.titleEmphasis': 'priča vašu priču.',
   'hero.text': 'Izrađujem web-stranice za poduzetnike, obrtnike i organizacije. Sa znanstvenicima i nastavnicima stvaram digitalne udžbenike i platforme za konferencije.',
   'hero.talk': 'Razgovarajmo o projektu',
 
@@ -226,9 +226,9 @@ const hr: Record<UiKey, string> = {
   'home.about.caption': 'Zagreb',
   'home.about.heading': 'Najviše volim kad ideja oživi.',
   'home.services.all': 'Sve usluge',
-  'home.about.p1': 'Ponekad mi netko donese cijeli rukopis, a ponekad razgovor počne pitanjem može li se nešto uopće napraviti. Taj mi je dio posebno drag. Sjednemo, skiciramo i malo po malo otkrijemo kako bi to moglo izgledati.',
+  'home.about.p1': 'Ponekad mi donesete cijeli rukopis, a ponekad samo pitate: „Može li se ovo nekako izvesti?” Taj mi je dio posebno drag. Sjednemo, skiciramo i malo po malo otkrijemo kako bi to moglo izgledati.',
   'home.about.p2': 'Više od 20 godina surađujem sa sveučilištima, znanstvenim društvima, malim tvrtkama i poduzetnicima. Dok crtam ilustraciju ili slažem web-stranicu, pitam se kako bih temu približila nekome tko se s njom susreće prvi put.',
-  'home.about.p3': 'U posljednje vrijeme istražujem i kako nam umjetna inteligencija može olakšati svakodnevni posao, primjerice kad iznova odgovaramo na slične upite.',
+  'home.about.p3': 'Ako vam stalno stižu slični upiti, mogu vam pomoći da uz umjetnu inteligenciju pripremite odgovore koje ćete sami pregledati i poslati.',
   'home.about.ai': 'AI i automatizacija poslovanja',
   'home.about.years': 'godina',
   'home.about.projects': 'projekata',
