@@ -1,9 +1,14 @@
 ---
 import HeroMagic from './HeroMagic.astro';
+import { pricesContent } from '../i18n/prices';
 import { getLocale, pageHref, useTranslations } from '../i18n/utils';
 
 const locale = getLocale(Astro.url);
 const t = useTranslations(locale);
+const onePagePackage = pricesContent[locale].packages.find((item) => item.need === 'one-page');
+const priceLabel = onePagePackage && (locale === 'hr'
+  ? `Jednostranični web od ${onePagePackage.price}`
+  : `One-page websites from ${onePagePackage.price}`);
 ---
 
 <section class="border-b border-rule py-8 sm:py-12 xl:py-20">
@@ -32,6 +37,11 @@ const t = useTranslations(locale);
         </a>
         <a href={pageHref('/services', locale)} class="inline-flex min-h-11 items-center font-medium text-sci hover:underline">{t('home.services.all')} →</a>
       </div>
+      {priceLabel && (
+        <a href={pageHref('/prices', locale)} class="inline-flex min-h-11 items-center gap-2 text-sm text-sci underline underline-offset-4">
+          {priceLabel} <span aria-hidden="true">→</span>
+        </a>
+      )}
     </div>
 
   </div>

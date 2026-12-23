@@ -111,7 +111,7 @@ const en: ContactContent = {
   eyebrow: 'Contact',
   heading: 'What’s on your mind?',
   intro:
-    'A few lines are enough. Tell me what you have in mind, what you need or where you’re stuck. We’ll work out the next step together.',
+    'A few lines are enough. Tell me what you have in mind, what you need or where you’re stuck. I’ll read your message and reply by email with a suggested next step.',
   formLabel: 'Contact form',
   successTitle: 'Message sent',
   successText: "Thanks for getting in touch. I’ll read through your message and get back to you by email.",
@@ -249,7 +249,7 @@ const hr: ContactContent = {
   eyebrow: 'Kontakt',
   heading: 'Što imate na umu?',
   intro:
-    'Ne treba vam detaljan opis projekta. Napišite mi što zamišljate, što vam treba ili oko čega se još dvoumite. Zajedno ćemo pronaći rješenje.',
+    'Ne treba vam detaljan opis projekta. Napišite mi što zamišljate, što vam treba ili oko čega se još dvoumite. Pročitat ću vaš upit i javiti vam se e-poštom s prijedlogom sljedećeg koraka.',
   formLabel: 'Kontaktni obrazac',
   successTitle: 'Poruka je poslana',
   successText: 'Hvala na povjerenju! Pregledat ću vaš upit i javiti vam se e-poštom s prijedlogom sljedećeg koraka.',

@@ -19,7 +19,7 @@ const en = {
   'hero.eyebrow': 'Web design · Zagreb',
   'hero.titleStart': 'I design websites that ',
   'hero.titleEmphasis': 'tell your story.',
-  'hero.text': 'I build websites for small businesses and organisations. I also work with researchers and lecturers to create digital textbooks and conference platforms.',
+  'hero.text': 'I build new websites and improve existing ones so your customers can easily find what you offer and get in touch. For education and research projects, I create digital textbooks and conference tools.',
   'hero.talk': 'Tell me about your project',
 
   'cta.heading': 'Have a project in mind?',
@@ -166,7 +166,7 @@ const hr: Record<UiKey, string> = {
   'hero.eyebrow': 'Izrada web-stranica · Zagreb',
   'hero.titleStart': 'Dizajniram web koji ',
   'hero.titleEmphasis': 'priča vašu priču.',
-  'hero.text': 'Izrađujem web-stranice za poduzetnike, obrtnike i organizacije. Sa znanstvenicima i nastavnicima stvaram digitalne udžbenike i platforme za konferencije.',
+  'hero.text': 'Izrađujem nove web-stranice i dorađujem postojeće kako bi vaši klijenti lakše pronašli što nudite i kako vam se javiti. Za obrazovne i znanstvene projekte izrađujem digitalne udžbenike i alate za konferencije.',
   'hero.talk': 'Razgovarajmo o projektu',
 
   'cta.heading': 'Imate projekt na umu?',
