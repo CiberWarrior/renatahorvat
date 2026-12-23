@@ -8,9 +8,9 @@ import Footer from '../components/Footer.astro';
 import CaseCard from '../components/CaseCard.astro';
 import ContactCta from '../components/ContactCta.astro';
 import MeetFlow from '../components/MeetFlow.astro';
-import { projects } from '../lib/projects';
+import { portfolio, projects } from '../lib/projects';
 import { projectRolesHr, projectTitlesHr } from '../i18n/projects';
-import { getLocale, pageHref, useTranslations } from '../i18n/utils';
+import { getLocale, pageHref, pluralForm, useTranslations } from '../i18n/utils';
 
 const locale = getLocale(Astro.url);
 const t = useTranslations(locale);
@@ -111,10 +111,10 @@ const pageKeywords = t('home.keywords');
             </dd>
           </div>
           <div class="flex flex-col-reverse justify-end">
-            <dt class="text-sm text-ink-soft">{t('home.about.projects')}</dt>
+            <dt class="text-sm text-ink-soft">{t(`home.about.projects.${pluralForm(locale, portfolio.length)}`)}</dt>
             <dd class="font-serif text-4xl font-medium tabular-nums sm:text-5xl text-sci">
-              <span class="sr-only">50+</span>
-              <span aria-hidden="true" data-count="50" data-suffix="+">50+</span>
+              <span class="sr-only">{portfolio.length}</span>
+              <span aria-hidden="true" data-count={portfolio.length}>{portfolio.length}</span>
             </dd>
           </div>
           <div class="flex flex-col-reverse justify-end">

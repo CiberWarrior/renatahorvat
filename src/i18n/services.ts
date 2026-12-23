@@ -67,7 +67,7 @@ export const services = {
       ['Oživimo ideju', 'Izrađujem prvu verziju. Isprobavamo je na vašim primjerima i dorađujemo detalje.'],
       ['Krenimo u primjenu', 'Nakon vašeg odobrenja predajem vam projekt i pokazujem kako se njime služiti.']
     ],
-    cta: 'Istražimo mogućnosti', prices: 'Pogledajte pakete i cijene', estimate: 'Zatražite ponudu', question: 'Što biste voljeli ostvariti?',
+    cta: 'Istražimo mogućnosti', prices: 'Pogledajte pakete i cijene', question: 'Što biste voljeli ostvariti?',
     message: 'Zanima me automatizacija poslovanja. Možemo li dogovoriti kratak razgovor?',
     ads: 'Zanima me oglasna kampanja. Koje su vam informacije potrebne za ponudu?'
   },
@@ -134,7 +134,7 @@ export const services = {
       ['Trying it out', 'I’ll build a first version. We’ll test it together using examples from your work.'],
       ['Handing over', 'Once you’re happy with the result, I’ll hand everything over and show you how to use it.']
     ],
-    cta: 'Talk to me about automation', prices: 'See packages and prices', estimate: 'Request a quote', question: 'What would you like to make easier?',
+    cta: 'Talk to me about automation', prices: 'See packages and prices', question: 'What would you like to make easier?',
     message: 'I’d like to automate part of my work. Could we arrange a quick chat?',
     ads: 'I’m interested in running an ad campaign. What do you need to know to put together a quote?'
   }

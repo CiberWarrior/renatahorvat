@@ -1,6 +1,6 @@
 import type { Locale } from './config';
 
-/** Quiz answer id for each offer; the quiz opens with that answer already chosen (see QuizPage.astro). */
+/** Offer identifiers shared with the quiz presets. */
 export type QuizNeed = 'one-page' | 'small-site' | 'custom' | 'existing' | 'automation';
 
 export interface PricesContent {
@@ -16,6 +16,7 @@ export interface PricesContent {
   choices: { id: string; title: string; text: string }[];
   from: string;
   quote: string;
+  messages: Record<QuizNeed, string>;
   includesLabel: string;
   newHeading: string;
   newIntro: string;
@@ -62,6 +63,13 @@ const en: PricesContent = {
   ],
   from: 'from ',
   quote: 'Request a quote',
+  messages: {
+    'one-page': 'I’d like a quote for a one-page website.',
+    'small-site': 'I’d like a quote for a multi-page website.',
+    existing: 'I’d like a review of my current website.',
+    automation: 'I’d like to automate a routine task in my business.',
+    custom: 'I’d like a custom quote for my project.',
+  },
   includesLabel: 'Included',
   newHeading: 'A new website',
   newIntro: 'Choose the package closest to your project. We can adjust it when we talk.',
@@ -156,6 +164,13 @@ const hr: PricesContent = {
   ],
   from: 'od ',
   quote: 'Zatražite ponudu',
+  messages: {
+    'one-page': 'Molim ponudu za izradu jednostranične web-stranice.',
+    'small-site': 'Molim ponudu za izradu web-stranice s više podstranica.',
+    existing: 'Zanima me analiza postojeće web stranice.',
+    automation: 'Zanima me automatizacija jednog poslovnog procesa.',
+    custom: 'Molim ponudu po mjeri za svoj projekt.',
+  },
   includesLabel: 'Uključuje',
   newHeading: 'Nova web-stranica',
   newIntro: 'Odaberite paket koji je najbliži vašem projektu. Prilagodit ćemo ga u razgovoru.',

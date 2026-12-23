@@ -73,7 +73,7 @@ export interface ContactContent {
     questions: {
       id: string;
       question: string;
-      /** `need` matches the ?need= link from the pricing page (QuizNeed in prices.ts), which preselects that answer. */
+      /** `need` matches a direct ?need= quiz link, which preselects that answer. */
       answers: { label: string; projectType?: string; need?: string; presetOnly?: boolean; goals?: readonly string[] }[];
     }[];
   };
