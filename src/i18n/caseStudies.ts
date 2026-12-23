@@ -28,10 +28,10 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
       description:
         'Case study: website for the 11th International Congress of Dipterology in Zagreb, 11–16 July 2027, with registration, abstract submission, venue and sponsorship information.',
       eyebrow: 'About the project · Congress · Zagreb 2027',
-      lead: 'I designed the congress website around one task that matters to every author submitting an abstract. From downloading the template to receiving a confirmation email, each step has its own short set of instructions.',
+      lead: 'For ICD11, I connected the submission form to a shared tracker. Authors get an email confirming receipt, and organisers can follow each abstract from submission through peer review.',
       imageAlt: 'Home page of the ICD11 congress website',
       facts: [
-        { label: 'Project', value: 'Congress website' },
+        { label: 'Project', value: 'Congress website and abstract management' },
         { label: 'Event', value: '11th International Congress of Dipterology (ICD11)' },
         { label: 'When and where', value: '11–16 July 2027, Zagreb, Croatia' },
         {
@@ -40,11 +40,11 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
             'ICD11 Organising Committee and the Croatian Association of Freshwater Ecologists (CAFE), under the auspices of the Dipterists Society',
         },
       ],
-      coversHeading: 'What can delegates do?',
+      coversHeading: 'How the system helps organisers',
       covers: [
-        'Check registration and submission deadlines',
-        'Download the template and submit an abstract',
-        'Explore the programme and excursions',
+        'Each abstract gets a unique ID. Clicking it in the spreadsheet opens the submitted document.',
+        'The system flags missing details, abstracts over the character limit and possible duplicates for organisers to check.',
+        'When an organiser uploads a revision, the system checks it again. The ID, document link and review notes stay with the abstract.',
       ],
       visit: 'Visit the website',
       back: 'All work',
@@ -55,10 +55,10 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
       description:
         'Web-stranica 11. međunarodnog kongresa dipterologije u Zagrebu, 11.–16. srpnja 2027., s registracijom, prijavom sažetaka, lokacijom i sponzorskim paketima.',
       eyebrow: 'O projektu · Kongres · Zagreb 2027.',
-      lead: 'Za kongres u Zagrebu osmislila sam prijavu sažetaka. Kratke upute vode autore od preuzimanja predloška do potvrde e-poštom.',
+      lead: 'Za ICD11 povezala sam obrazac za predaju sažetaka sa zajedničkom tablicom. Autor e-poštom dobiva potvrdu o primitku, a organizatori na jednom mjestu prate svaki rad od prijave do odluke o prihvaćanju.',
       imageAlt: 'Naslovnica kongresa ICD11',
       facts: [
-        { label: 'Projekt', value: 'Web-stranica kongresa' },
+        { label: 'Projekt', value: 'Web-stranica i sustav za obradu sažetaka' },
         { label: 'Događaj', value: '11. međunarodni kongres dipterologije (ICD11)' },
         { label: 'Kada i gdje', value: '11.–16. srpnja 2027., Zagreb, Hrvatska' },
         {
@@ -67,11 +67,11 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
             'Organizacijski odbor ICD11 i Croatian Association of Freshwater Ecologists (CAFE), pod pokroviteljstvom Dipterists Society',
         },
       ],
-      coversHeading: 'Što sudionici mogu učiniti?',
+      coversHeading: 'Što sam automatizirala za organizatore?',
       covers: [
-        'Provjeriti rokove za prijavu i slanje sažetaka',
-        'Preuzeti predložak i predati sažetak putem obrasca',
-        'Pregledati program kongresa i ponudu izleta',
+        'Svaki sažetak dobiva svoj broj. Klikom na broj u tablici organizator otvara izvorni dokument.',
+        'Sustav upozorava na podatke koji nedostaju, prekoračenje broja znakova i moguće dvostruke prijave.',
+        'Kad organizator učita ispravljeni sažetak, sustav ga ponovno provjerava. Broj rada, poveznica i bilješke ostaju sačuvani.',
       ],
       visit: 'Posjetite web-stranicu',
       back: 'Svi radovi',
