@@ -28,7 +28,7 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
       description:
         'Case study: website for the 11th International Congress of Dipterology in Zagreb, 11–16 July 2027, with registration, abstract submission, venue and sponsorship information.',
       eyebrow: 'About the project · Congress · Zagreb 2027',
-      lead: 'For ICD11, I connected the submission form to a shared tracker. Authors get an email confirming receipt, and organisers can follow each abstract from submission through peer review.',
+      lead: 'For ICD11, I brought abstract submission and review into one workflow. Authors receive an email confirmation, while organisers can open each abstract and see its status and review notes in the same tracker.',
       imageAlt: 'Home page of the ICD11 congress website',
       facts: [
         { label: 'Project', value: 'Congress website and abstract management' },
@@ -55,7 +55,7 @@ export const caseStudies: Record<string, { href: string; image?: string; en: Cas
       description:
         'Web-stranica 11. međunarodnog kongresa dipterologije u Zagrebu, 11.–16. srpnja 2027., s registracijom, prijavom sažetaka, lokacijom i sponzorskim paketima.',
       eyebrow: 'O projektu · Kongres · Zagreb 2027.',
-      lead: 'Za ICD11 povezala sam obrazac za predaju sažetaka sa zajedničkom tablicom. Autor e-poštom dobiva potvrdu o primitku, a organizatori na jednom mjestu prate svaki rad od prijave do odluke o prihvaćanju.',
+      lead: 'Za ICD11 povezala sam predaju i recenziju sažetaka u jedan proces. Autori e-poštom dobivaju potvrdu o primitku, a organizatori u istoj tablici mogu otvoriti svaki sažetak i vidjeti njegov status i bilješke s recenzije.',
       imageAlt: 'Naslovnica kongresa ICD11',
       facts: [
         { label: 'Projekt', value: 'Web-stranica i sustav za obradu sažetaka' },
