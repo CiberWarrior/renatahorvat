@@ -103,7 +103,7 @@ const host = (href: string) => {
   <!-- Intro -->
   <section class="border-b border-rule py-14 sm:py-16">
     <div class="mx-auto max-w-6xl space-y-5 px-4 sm:px-6">
-      <p class="font-mono text-xs uppercase tracking-[.08em] text-ink-soft">{t('nav.work')} · {projectsLabel(portfolio.length)}</p>
+      <p class="font-mono text-xs uppercase tracking-[.08em] text-ink-soft">{t('nav.work')} · {portfolio.length} {t(`home.about.projects.${pluralForm(locale, portfolio.length)}`)}</p>
       <h1 class="max-w-3xl font-serif text-4xl font-medium leading-tight text-balance text-ink sm:text-5xl">
         {t('work.heading')}
       </h1>
@@ -127,7 +127,7 @@ const host = (href: string) => {
   </section>
 
   <!-- Featured -->
-  <section class="py-14 sm:py-16" aria-labelledby="featured-heading">
+  <section data-fast-reveal class="py-14 sm:py-16" aria-labelledby="featured-heading">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <h2 id="featured-heading" class="mb-10 font-serif text-3xl font-medium text-ink sm:text-4xl">{t('work.featured')}</h2>
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -148,7 +148,7 @@ const host = (href: string) => {
   </section>
 
   <!-- All projects -->
-  <section class="border-t border-rule bg-sci-soft/40 py-14 sm:py-16" aria-labelledby="all-heading">
+  <section data-fast-reveal class="border-t border-rule bg-sci-soft/40 py-14 sm:py-16" aria-labelledby="all-heading">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <h2 id="all-heading" class="mb-8 font-serif text-3xl font-medium text-ink sm:text-4xl">{t('work.all')}</h2>
       <div class="grid gap-4">

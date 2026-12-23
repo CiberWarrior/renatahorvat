@@ -86,7 +86,9 @@ const en = {
   'home.about.p3': 'When the same questions keep landing in your inbox, I can set up AI to draft replies for you to review before you send them.',
   'home.about.ai': 'AI and business automation',
   'home.about.years': 'Years',
-  'home.about.projects': 'Projects',
+  'home.about.projects.one': 'selected project',
+  'home.about.projects.few': 'selected projects',
+  'home.about.projects.many': 'selected projects',
   'home.about.institutions': 'Institutions',
 
   'meetflow.badge': 'Coming soon',
@@ -118,7 +120,7 @@ const en = {
   'meetflow.ci.title': 'Attendance by session',
   'meetflow.ci.s1': 'Opening',
   'meetflow.ci.s2': 'Session A',
-  'meetflow.ci.s3': 'Poster session',
+  'meetflow.ci.s3': 'Poster presentations',
   'meetflow.message': 'I’d love to see how MeetFlow works. Could we arrange a demo?',
 
   'cookie.dialog': 'Cookie preferences',
@@ -231,7 +233,9 @@ const hr: Record<UiKey, string> = {
   'home.about.p3': 'Ako vam stalno stižu slični upiti, mogu vam pomoći da uz umjetnu inteligenciju pripremite odgovore koje ćete sami pregledati i poslati.',
   'home.about.ai': 'AI i automatizacija poslovanja',
   'home.about.years': 'godina',
-  'home.about.projects': 'projekata',
+  'home.about.projects.one': 'odabrani projekt',
+  'home.about.projects.few': 'odabrana projekta',
+  'home.about.projects.many': 'odabranih projekata',
   'home.about.institutions': 'institucija',
 
   'meetflow.badge': 'Uskoro',
@@ -244,7 +248,7 @@ const hr: Record<UiKey, string> = {
   'meetflow.feature3': 'Knjiga sažetaka u PDF-u i Wordu',
   'meetflow.feature4': 'Program konferencije',
   'meetflow.feature5': 'Praćenje dolazaka',
-  'meetflow.feature6': 'Glasanje za postere',
+  'meetflow.feature6': 'Glasovanje za postere',
   'meetflow.feature7': 'Na hrvatskom i engleskom jeziku',
   'meetflow.cta': 'Dogovorite prezentaciju',
   'meetflow.alt1': 'MeetFlow – nadzorna ploča konferencije',
@@ -263,7 +267,7 @@ const hr: Record<UiKey, string> = {
   'meetflow.ci.title': 'Prisutnost po sesijama',
   'meetflow.ci.s1': 'Otvaranje',
   'meetflow.ci.s2': 'Sesija A',
-  'meetflow.ci.s3': 'Poster sesija',
+  'meetflow.ci.s3': 'Posterska izlaganja',
   'meetflow.message': 'Želim pogledati kako radi MeetFlow. Molim vas da mi predložite termin za prezentaciju.',
 
   'cookie.dialog': 'Postavke kolačića',

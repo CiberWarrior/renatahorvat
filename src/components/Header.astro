@@ -11,7 +11,6 @@ const navItems = [
   { path: "/services", label: "Services", text: t('nav.services') },
   { path: "/work", label: "Work", text: t('nav.work') },
   { path: "/prices", label: "Pricing", text: t('nav.pricing') },
-  { path: "/contact", label: "Contact", text: t('nav.contact') },
 ].map((item) => ({ ...item, href: pageHref(item.path, locale) }));
 
 const currentPath = stripLocale(Astro.url.pathname);
@@ -45,7 +44,7 @@ const hasOtherLanguage = getAlternates(Astro.url).length > 1;
           );
         })}
         <li>
-          <a href={pageHref('/quiz', locale)} class="whitespace-nowrap rounded-md bg-sci px-3 py-2 text-[13px] lg:px-4 font-medium uppercase tracking-[.08em] text-white transition-colors hover:bg-sci-dark">{t('nav.start')}</a>
+          <a href={pageHref('/contact', locale)} aria-current={currentPath === '/contact' ? 'page' : undefined} onclick="if(typeof window.gtag !== 'undefined') window.gtag('event', 'navigation_click', { nav_item: 'Contact', nav_location: 'desktop_header' })" class="whitespace-nowrap rounded-md bg-sci px-3 py-2 text-[13px] lg:px-4 font-medium uppercase tracking-[.08em] text-white transition-colors hover:bg-sci-dark">{t('cta.button')}</a>
         </li>
         {hasOtherLanguage && <li><LanguageSwitcher /></li>}
       </ul>
@@ -84,7 +83,7 @@ const hasOtherLanguage = getAlternates(Astro.url).length > 1;
             </li>
           );
         })}
-        <li><a href={pageHref('/quiz', locale)} class="mobile-nav-link block py-3 text-sm font-medium uppercase tracking-[.08em] text-sci">{t('nav.start')} →</a></li>
+        <li><a href={pageHref('/contact', locale)} aria-current={currentPath === '/contact' ? 'page' : undefined} onclick="if(typeof window.gtag !== 'undefined') window.gtag('event', 'navigation_click', { nav_item: 'Contact', nav_location: 'mobile_header' })" class="mobile-nav-link block py-3 text-sm font-medium uppercase tracking-[.08em] text-sci">{t('cta.button')} →</a></li>
         {hasOtherLanguage && <li><LanguageSwitcher fullName class="my-3" /></li>}
       </ul>
     </div>

@@ -117,7 +117,12 @@ textarea.border-red-500 {
   transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.reveal-pending.revealed {
+[data-fast-reveal] .reveal-pending {
+  transition-duration: 240ms;
+}
+
+.reveal-pending.revealed,
+.reveal-pending:focus-within {
   opacity: 1;
   transform: none;
 }

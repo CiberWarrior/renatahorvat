@@ -470,13 +470,14 @@ const fontCssUrl = '/fonts/portfolio.css';
             window.setTimeout(() => {
               el.classList.remove('reveal-pending', 'revealed');
               el.style.transitionDelay = '';
-            }, 1100);
+            }, el.closest('[data-fast-reveal]') ? 300 : 1100);
           });
         }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
         document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
           const siblings = el.parentElement ? Array.from(el.parentElement.children) : [el];
-          el.style.transitionDelay = `${(siblings.indexOf(el) % 4) * 80}ms`;
+          const stagger = el.closest('[data-fast-reveal]') ? 20 : 80;
+          el.style.transitionDelay = `${(siblings.indexOf(el) % 4) * stagger}ms`;
           el.classList.add('reveal-pending');
           reveal.observe(el);
         });
