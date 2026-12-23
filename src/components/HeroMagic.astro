@@ -68,20 +68,17 @@ const hr = getLocale(Astro.url) === 'hr';
 <defs>
 <linearGradient id="glass-in"><stop stop-color="#93d2ca"/><stop offset=".23" stop-color="#e0f6ee"/><stop offset=".54" stop-color="#c5ebea"/><stop offset=".84" stop-color="#a8dcd7"/><stop offset="1" stop-color="#7cbcb7"/></linearGradient>
 <linearGradient id="lilac-in" x2="0" y2="1"><stop stop-color="#a594ea"/><stop offset=".65" stop-color="#c5bafa"/><stop offset="1" stop-color="#b8aff3" stop-opacity=".12"/></linearGradient>
-<linearGradient id="deep-in" x2="0" y2="1"><stop stop-color="#246e69"/><stop offset="1" stop-color="#6eb6b0"/></linearGradient>
+<linearGradient id="deep-in" x2="0" y2="1"><stop stop-color="#357b74"/><stop offset="1" stop-color="#81beb5"/></linearGradient>
 </defs>
 <path d="M72.5 137V122 C72.5 99 57 87 54 67 H126 C123 87 107.5 99 107.5 122 V137" fill="url(#glass-in)" stroke="#1f6b5c" stroke-width="1.5"/>
 <path d="M61 69 C65 87 78 100 79 120 Q90 124 101 120 C102 100 115 87 119 69Z" fill="url(#lilac-in)"/>
 <path d="M60 75 C63 87 73 97 75 110" stroke="white" opacity=".82" stroke-width="1.65" fill="none"/>
-<ellipse cx="90" cy="67" rx="37" ry="7.5" fill="#def5ec" stroke="#1f6b5c" stroke-width="1.35"/>
+<ellipse cx="90" cy="67" rx="37" ry="6.8" fill="#afd8d0" stroke="#1f6b5c" stroke-width="1.2"/>
 <ellipse cx="90" cy="67" rx="32.5" ry="4.65" fill="url(#deep-in)"/>
-<path d="M61 65 Q72 61 91 61" stroke="white" stroke-width="1.3" fill="none"/>
 <rect x="71" y="130" width="38" height="10" rx="4.8" fill="url(#rh-polish-alloy)" stroke="#1f6b5c" stroke-width="1.35"/>
 <path d="M80 135H100" stroke="#33bcbd" stroke-width="1.4"/>
 </g>
 <g class="input-ideas" clip-path="url(#rh-input-mouth-clip)" aria-hidden="true"><g class="input-idea document" transform="translate(42 28) rotate(-14) scale(1.35)"><path d="M-9 -12 H3 L9 -6 V12 H-9Z" fill="#f5f7f4"/><path d="M3 -12 V-6 H9 M-5 -2 H5 M-5 3 H5 M-5 8 H1" fill="none"/></g><g class="input-idea image-card" transform="translate(88 7) rotate(5) scale(1.35)"><rect x="-12" y="-9" width="24" height="18" rx="2.5" fill="#d8eff0"/><circle cx="5" cy="-3" r="2" fill="#00c9df" stroke="none"/><path d="M-9 6 L-3 -1 L2 4 L5 1 L9 6" fill="none"/></g><g class="input-idea document" transform="translate(138 30) rotate(14) scale(1.35)"><path d="M-9 -12 H3 L9 -6 V12 H-9Z" fill="#e4defa"/><path d="M3 -12 V-6 H9 M-5 -2 H5 M-5 3 H5 M-5 8 H1" fill="none"/></g><g class="input-idea image-card" transform="translate(151 44) rotate(9) scale(1.35)"><rect x="-12" y="-9" width="24" height="18" rx="2.5" fill="#e4defa"/><circle cx="5" cy="-3" r="2" fill="#00c9df" stroke="none"/><path d="M-9 6 L-3 -1 L2 4 L5 1 L9 6" fill="none"/></g></g>
-<path class="input-front-lip" d="M53 67 A37 7.5 0 0 0 127 67" aria-hidden="true"/>
-<path class="input-front-inner-lip" d="M57.5 67 A32.5 4.65 0 0 0 122.5 67" fill="none" stroke="#1f6b5c" stroke-width="1" aria-hidden="true"/>
 <g aria-hidden="true" stroke="#1f6b5c" stroke-linecap="round" stroke-linejoin="round">
 <g class="pipe-couplings" fill="url(#rh-alloy)" stroke-width="3"><rect x="135" y="239" width="27" height="42" rx="7"/><rect x="376" y="99" width="26" height="42" rx="7"/><rect x="434" y="298" width="42" height="27" rx="7"/><rect x="335" y="419" width="27" height="42" rx="7"/></g>
 <g class="pipe-fasteners" stroke-width="2" fill="#a9cbc0"><circle cx="148" cy="244" r="2"/><circle cx="148" cy="276" r="2"/><circle cx="389" cy="104" r="2"/><circle cx="389" cy="136" r="2"/><circle cx="439" cy="311" r="2"/><circle cx="471" cy="311" r="2"/><circle cx="348" cy="424" r="2"/><circle cx="348" cy="456" r="2"/></g>
@@ -187,7 +184,6 @@ const hr = getLocale(Astro.url) === 'hr';
 .hero-machine .input-ideas{opacity:0;pointer-events:none;stroke:#408d80;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;fill:#edf3ed;transition:opacity .25s ease}
 .hero-machine.input-ready .input-ideas{opacity:.92}
 .hero-machine .input-ideas .image-card{fill:#e4defa}
-.hero-machine .input-front-lip{fill:none;stroke:#1f6b5c;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .hero-machine #rh-cardiogram .original-monitor-feet{display:none}
 @media(prefers-reduced-motion:reduce){.hero-machine .input-ideas{transition:none}}
 
