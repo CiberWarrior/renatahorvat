@@ -30,6 +30,13 @@ const en = {
   'cta.button': 'Send an enquiry',
 
   'card.visit': '{title}: visit the website (opens in a new tab)',
+  'gallery.preview': 'Preview',
+  'gallery.desktop': 'Desktop',
+  'gallery.mobile': 'Mobile',
+  'gallery.close': 'Close preview',
+  'gallery.all': 'All work',
+  'gallery.previous': 'Previous project',
+  'gallery.next': 'Next project',
   'card.case': 'About the project',
 
   'footer.location': 'Zagreb',
@@ -179,6 +186,13 @@ const hr: Record<UiKey, string> = {
   'cta.button': 'Pošaljite upit',
 
   'card.visit': '{title}: posjetite web-stranicu (otvara se u novoj kartici)',
+  'gallery.preview': 'Pregled',
+  'gallery.desktop': 'Računalo',
+  'gallery.mobile': 'Mobitel',
+  'gallery.close': 'Zatvori pregled',
+  'gallery.all': 'Svi radovi',
+  'gallery.previous': 'Prethodni projekt',
+  'gallery.next': 'Sljedeći projekt',
   'card.case': 'O projektu',
 
   'footer.location': 'Zagreb',

@@ -1,0 +1,63 @@
+---
+import { serviceGroups, services } from '../i18n/services';
+import { getLocale, pageHref, stripLocale, useTranslations } from '../i18n/utils';
+
+interface Props { mobile?: boolean }
+const { mobile = false } = Astro.props;
+const locale = getLocale(Astro.url);
+const t = useTranslations(locale);
+const c = services[locale];
+const href = pageHref('/services', locale);
+const all = locale === 'hr' ? 'Sve usluge' : 'All services';
+const active = stripLocale(Astro.url.pathname) === '/services';
+---
+<details data-services class="group/services">
+  <summary class:list={[
+    'flex cursor-pointer list-none items-center gap-1 font-medium uppercase tracking-[.08em] hover:text-sci group-open/services:text-sci',
+    mobile ? 'justify-between py-3 text-sm' : 'py-1 text-[13px] underline-offset-[8px]',
+    active ? 'text-sci lg:underline lg:decoration-2' : mobile ? 'text-ink' : 'text-ink-soft',
+  ]}>
+    {t('nav.services')}
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" class="motion-safe:transition-transform group-open/services:rotate-180">
+      <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </summary>
+  <div class="panel overflow-y-auto rounded-xl border border-rule bg-surface lg:absolute lg:top-full lg:left-1/2 lg:max-h-[calc(100dvh-6rem)] lg:w-[56rem] lg:-translate-x-1/2 lg:rounded-2xl lg:shadow-xl">
+    {mobile && <a class="flex min-h-12 items-center justify-between border-b border-rule bg-sci-soft px-5 py-3 font-medium text-sci-dark hover:underline lg:px-6"
+       href={href} aria-current={active ? 'page' : undefined}>
+      {all} <span aria-hidden="true">→</span>
+    </a>}
+    <div class="grid gap-3 p-3 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-rule lg:px-1 lg:py-5">
+      {serviceGroups.map((ids, i) => (
+        <div class="lg:px-3">
+          <p class="mb-1 flex items-center gap-2 px-2 py-1 font-mono text-xs uppercase tracking-wider text-ink-soft">
+            <span aria-hidden="true" class:list={['size-2 rounded-full', ['bg-sci','bg-[#a789e5]','bg-[#65babc]'][i]]}></span>
+            {c.groups[i]}
+          </p>
+          <ul>
+            {ids.map(id => (
+              <li>
+                <a class="flex min-h-11 items-center rounded-lg px-2 py-2 text-sm font-medium text-ink transition-colors hover:bg-sci-soft hover:text-sci-dark focus-visible:bg-sci-soft lg:text-[15px]"
+                   href={href + '#' + (id === 'ai' ? 'automation' : id)}>
+                  {c.items[id][0]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    {!mobile && <a class="flex min-h-12 items-center justify-between border-t border-rule bg-sci-soft px-5 py-3 font-medium text-sci-dark hover:underline lg:px-6"
+       href={href} aria-current={active ? 'page' : undefined}>
+      {all} <span aria-hidden="true">→</span>
+    </a>}
+  </div>
+</details>
+<style>
+  @media (max-width: 63.999rem) { summary:focus-visible { outline-offset: -2px; } }
+  summary::-webkit-details-marker { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] .panel { animation: reveal .16s ease-out; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(-5px); } }
+  }
+</style>

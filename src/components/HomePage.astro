@@ -1,4 +1,5 @@
 ---
+import ProjectGallery from './ProjectGallery.astro';
 import Testimonial from './Testimonial.astro';
 import { caseStudies } from '../i18n/caseStudies';
 import Layout from '../layouts/Layout.astro';
@@ -140,5 +141,6 @@ const pageKeywords = t('home.keywords');
 
   <ContactCta location="homepage_bottom" illustration light />
 
+  <ProjectGallery />
   <Footer />
 </Layout>

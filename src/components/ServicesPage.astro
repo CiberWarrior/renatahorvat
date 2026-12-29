@@ -4,21 +4,25 @@ import Layout from '../layouts/Layout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import ServiceArt from './ServiceArt.astro';
-import { services } from '../i18n/services';
+import { services, serviceGroups, type ServiceId } from '../i18n/services';
 import { getLocale, pageHref, useTranslations } from '../i18n/utils';
 
 const locale = getLocale(Astro.url);
 const t = useTranslations(locale);
 const c = services[locale];
 const contact = (text: string) => pageHref('/contact', locale) + '?message=' + encodeURIComponent(text) + '#message';
-const links = [
-  ['web', pageHref('/work/mirisni-potpisi', locale)],
-  ['graphic', pageHref('/work', locale)],
-  ['book', pageHref('/work/genetika', locale)],
-  ['conference', pageHref('/work/ist2027', locale)],
-  ['ai', '#ai'],
-  ['ads', contact(c.ads)]
-] as const;
+const quiz = (need: string) => pageHref('/quiz', locale) + '?need=' + need;
+const links: Record<ServiceId, string> = {
+  web: pageHref('/work/mirisni-potpisi', locale),
+  shop: quiz('shop'),
+  apps: quiz('apps'),
+  graphic: pageHref('/work', locale),
+  book: pageHref('/work/genetika', locale),
+  conference: pageHref('/work/ist2027', locale),
+  ai: '#ai',
+  booking: quiz('booking'),
+  ads: contact(c.ads),
+};
 ---
 <Layout title={c.title} description={c.intro}>
   <Header />
@@ -32,19 +36,23 @@ const links = [
       <StudioFilm />
     </div>
     <div class:list={['grid md:grid-cols-2 lg:grid-cols-3', 'mt-14 gap-6 lg:mt-20 lg:gap-8']}>
-      {c.items.map(([title, body, link], i) => (
-        <article class:list={['flex flex-col rounded-xl border border-rule bg-surface px-6', 'py-7']}>
-          <ServiceArt kind={links[i][0]} />
-          <h2 class="font-serif text-[1.65rem] font-medium leading-tight text-balance">{title}</h2>
-          <p class="mt-3 mb-5 leading-relaxed text-ink-soft">{body}</p>
-          <div class="mt-auto grid justify-items-start gap-2 border-t border-rule pt-4 font-medium text-sci">
-            {links[i][0] === 'ads' && <a class="hover:underline" href={pageHref('/work', locale) + '#bike-demo'}>{locale === 'hr' ? 'Pogledajte primjer oglasa' : 'See a sample ad'} →</a>}
-            {links[i][0] === 'web' && <a class="hover:underline" href={pageHref('/work/herbarium', locale)}>{locale === 'hr' ? 'Istražite digitalnu zbirku' : 'Explore a digital collection'} →</a>}
-            {links[i][0] === 'conference' && <a class="hover:underline" href={pageHref('/', locale) + '#meetflow'}>{c.platform} →</a>}
-            <a class="hover:underline" href={links[i][1]}>{link} <span aria-hidden="true">{links[i][0] === 'ai' ? '↓' : '→'}</span></a>
-          </div>
-        </article>
-      ))}
+      {serviceGroups.flat().map(id => {
+        const [title, body, link] = c.items[id];
+        return (
+          <article id={id === 'ai' ? 'automation' : id} tabindex="-1" class="flex scroll-mt-24 flex-col rounded-xl border border-rule bg-surface px-6 py-7 target:border-sci target:ring-4 target:ring-sci-soft">
+            <ServiceArt kind={id} />
+            <h2 class="font-serif text-[1.65rem] font-medium leading-tight text-balance">{title}</h2>
+            <p class="mt-3 mb-5 leading-relaxed text-ink-soft">{body}</p>
+            <div class="mt-auto grid justify-items-start gap-2 border-t border-rule pt-4 font-medium text-sci">
+              {id === 'booking' && <a class="hover:underline" href={pageHref('/small-business', locale) + '#bike-demo'}>{locale === 'hr' ? 'Isprobajte odabir termina' : 'Try the booking demo'} →</a>}
+              {id === 'ads' && <a class="hover:underline" href={pageHref('/work', locale) + '#bike-demo'}>{locale === 'hr' ? 'Pogledajte primjer oglasa' : 'See a sample ad'} →</a>}
+              {id === 'apps' && <a class="hover:underline" href={pageHref('/work/herbarium', locale)}>{locale === 'hr' ? 'Istražite digitalnu zbirku' : 'Explore a digital collection'} →</a>}
+              {id === 'conference' && <a class="hover:underline" href={pageHref('/', locale) + '#meetflow'}>{c.platform} →</a>}
+              <a class="hover:underline" href={links[id]}>{link} <span aria-hidden="true">{id === 'ai' ? '↓' : '→'}</span></a>
+            </div>
+          </article>
+        );
+      })}
     </div>
     <section id="review" class="mt-10 flex scroll-mt-24 flex-col gap-5 border-y border-rule py-8 md:flex-row md:items-center md:justify-between md:gap-10">
       <div class="max-w-2xl">
