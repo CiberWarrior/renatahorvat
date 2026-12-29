@@ -1,0 +1,108 @@
+---
+import { getLocale, useTranslations } from '../i18n/utils';
+const t = useTranslations(getLocale(Astro.url));
+---
+<dialog id="project-gallery" aria-labelledby="gallery-title" class="m-auto w-[min(94vw,62rem)] max-w-none overflow-y-auto rounded-2xl bg-surface text-ink shadow-2xl">
+  <div class="flex items-center justify-between gap-1 border-b border-rule p-2 sm:px-5">
+    <div class="flex rounded-full bg-paper p-1 text-sm font-medium">
+      <button type="button" data-device="desktop" aria-pressed="true">{t('gallery.desktop')}</button>
+      <button type="button" data-device="mobile" aria-pressed="false">{t('gallery.mobile')}</button>
+    </div>
+    <button type="button" autofocus data-close aria-label={t('gallery.close')} class="grid size-11 shrink-0 place-items-center rounded-full text-2xl hover:bg-sci-soft">×</button>
+  </div>
+  <div class="stage grid place-items-center overflow-hidden bg-sci-soft px-3 py-4 sm:px-6 sm:py-6">
+    <img alt="" class="rounded-lg border border-rule bg-surface shadow-lg" />
+  </div>
+  <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-4 sm:px-6 sm:py-5">
+    <div aria-live="polite" aria-atomic="true" class="min-w-0 flex-[1_1_22rem]">
+      <h2 id="gallery-title" class="font-serif text-xl font-medium leading-tight text-balance sm:text-2xl"></h2>
+      <a class="inline-block pt-2 font-medium text-sci hover:underline">{t('card.case')} →</a>
+    </div>
+    <div data-controls class="flex items-center gap-3">
+      <button type="button" data-prev aria-label={t('gallery.previous')}>←</button>
+      <span class="font-mono text-sm tabular-nums text-ink-soft" data-position></span>
+      <button type="button" data-next aria-label={t('gallery.next')}>→</button>
+    </div>
+  </div>
+</dialog>
+<style>
+  :global(html:has(#project-gallery[open])) { overflow: hidden; }
+  dialog { max-height: 94dvh; }
+  dialog::backdrop { background: #0c2622bf; }
+  button { cursor: pointer; }
+  [data-device] { min-height: 44px; padding: 0 .85rem; border-radius: 2rem; }
+  [aria-pressed=true] { color: white; background: var(--color-sci); }
+  [data-controls] button {
+    border: 1px solid var(--color-rule);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    color: var(--color-sci);
+    font-size: 1.3rem;
+  }
+  [data-controls] button:hover, [aria-pressed=false]:hover { background: var(--color-sci-soft); }
+  .stage { grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: min(57dvh, 49vw, 32rem); }
+  .stage:has(img[data-mobile]) { height: clamp(12rem, 94dvh - 17rem, 36rem); }
+  img { max-height: 100%; max-width: 100%; object-fit: contain; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] { animation: enter .2s ease-out; }
+    @keyframes enter { from { opacity: 0; translate: 0 6px; } }
+  }
+</style>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#project-gallery');
+  if (dialog && typeof dialog.showModal === 'function') {
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-preview-project]'));
+    const devices = dialog.querySelectorAll<HTMLButtonElement>('[data-device]');
+    const image = dialog.querySelector('img')!;
+    const title = dialog.querySelector('h2')!;
+    const link = dialog.querySelector('a')!;
+    const controls = dialog.querySelector<HTMLElement>('[data-controls]')!;
+    const position = dialog.querySelector('[data-position]')!;
+    let slides: HTMLButtonElement[] = [];
+    let index = 0;
+    let mobile = false;
+
+    function display() {
+      const current = slides[index];
+      const card = current.closest('article')!;
+      title.textContent = card.querySelector('h3')!.textContent;
+      link.href = card.querySelector('a')!.href;
+      image.src = (mobile ? current.dataset.mobile : current.dataset.image)!;
+      image.toggleAttribute('data-mobile', mobile);
+      devices.forEach(button => button.setAttribute('aria-pressed', String((button.dataset.device === 'mobile') === mobile)));
+      position.textContent = (index + 1) + ' / ' + slides.length;
+      controls.hidden = slides.length < 2;
+    }
+    function step(delta: number) {
+      index = (index + delta + slides.length) % slides.length;
+      display();
+    }
+    buttons.forEach(button => {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        slides = buttons.filter(item => !item.closest('[hidden]'));
+        index = slides.indexOf(button);
+        mobile = matchMedia('(max-width: 40rem)').matches;
+        display();
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      });
+    });
+    devices.forEach(button => button.addEventListener('click', () => {
+      mobile = button.dataset.device === 'mobile';
+      display();
+    }));
+    dialog.querySelector('[data-prev]')!.addEventListener('click', () => step(-1));
+    dialog.querySelector('[data-next]')!.addEventListener('click', () => step(1));
+    dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') step(-1);
+      if (event.key === 'ArrowRight') step(1);
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

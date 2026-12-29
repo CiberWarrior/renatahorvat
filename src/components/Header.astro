@@ -1,4 +1,5 @@
 ---
+import ServicesMenu from './ServicesMenu.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { getAlternates, getLocale, pageHref, stripLocale, useTranslations } from '../i18n/utils';
 
@@ -8,6 +9,7 @@ const t = useTranslations(locale);
 // `label` is the English name sent to analytics, so reports stay comparable across languages
 const navItems = [
   { path: "/", label: "Home", text: t('nav.home') },
+  { path: "/small-business", label: "Small business", text: t('nav.business') },
   { path: "/services", label: "Services", text: t('nav.services') },
   { path: "/work", label: "Work", text: t('nav.work') },
   { path: "/prices", label: "Pricing", text: t('nav.pricing') },
@@ -25,11 +27,12 @@ const hasOtherLanguage = getAlternates(Astro.url).length > 1;
       </a>
 
       <!-- Desktop Navigation -->
-      <ul class="hidden items-center gap-4 lg:flex lg:gap-7">
+      <ul class="hidden items-center gap-4 lg:flex lg:gap-5 xl:gap-7">
         {navItems.map((item) => {
           const isActive = item.path === '/'
             ? currentPath === '/'
             : currentPath.startsWith(item.path);
+          if (item.path === '/services') return <li><ServicesMenu /></li>;
           return (
             <li>
               <a
@@ -70,6 +73,7 @@ const hasOtherLanguage = getAlternates(Astro.url).length > 1;
           const isActiveMobile = item.path === '/'
             ? currentPath === '/'
             : currentPath.startsWith(item.path);
+          if (item.path === '/services') return <li><ServicesMenu mobile /></li>;
           return (
             <li>
               <a
@@ -91,41 +95,45 @@ const hasOtherLanguage = getAlternates(Astro.url).length > 1;
 </header>
 
 <script>
-      // Mobile menu toggle
-      document.addEventListener('DOMContentLoaded', function() {
-        const button = document.getElementById('mobile-menu-button');
-        const menu = document.getElementById('mobile-menu');
-        
-        if (button && menu) {
-          button.addEventListener('click', function() {
-            const isHidden = menu.classList.contains('hidden');
-            menu.classList.toggle('hidden');
-            button.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-            if (isHidden) {
-              const firstLink = menu.querySelector('.mobile-nav-link');
-              if (firstLink instanceof HTMLElement) firstLink.focus();
-            } else {
-              (button as HTMLElement).focus();
-            }
-          });
+  const button = document.getElementById('mobile-menu-button');
+  const menu = document.getElementById('mobile-menu');
+  const dropdowns = document.querySelectorAll<HTMLDetailsElement>('header [data-services]');
+  function closeMenus() {
+    dropdowns.forEach(dropdown => dropdown.open = false);
+    menu?.classList.add('hidden');
+    button?.setAttribute('aria-expanded', 'false');
+  }
 
-          // Auto-close menu when a link is clicked
-          menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
-            link.addEventListener('click', function() {
-              menu.classList.add('hidden');
-              button.setAttribute('aria-expanded', 'false');
-              (button as HTMLElement).focus();
-            });
-          });
+  button?.addEventListener('click', () => {
+    if (!menu?.classList.contains('hidden')) return closeMenus();
+    menu.classList.remove('hidden');
+    menu.scrollTop = 0;
+    button.setAttribute('aria-expanded', 'true');
+  });
 
-          // Close on Escape for keyboard users
-          document.addEventListener('keydown', function(e) {
-            if (e.key !== 'Escape') return;
-            if (menu.classList.contains('hidden')) return;
-            menu.classList.add('hidden');
-            button.setAttribute('aria-expanded', 'false');
-            (button as HTMLElement).focus();
-          });
-        }
-      });
+  function dismiss(event: Event) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (!target.closest('header nav') || (event.type === 'click' && target.closest('a'))) {
+      closeMenus();
+      return;
+    }
+    dropdowns.forEach(dropdown => {
+      if (!dropdown.contains(target)) dropdown.open = false;
+    });
+  }
+  document.addEventListener('click', dismiss);
+  document.addEventListener('focusin', dismiss);
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const open = Array.from(dropdowns).find(dropdown => dropdown.open);
+    if (open) {
+      open.open = false;
+      open.querySelector('summary')?.focus();
+    } else if (button?.getAttribute('aria-expanded') === 'true') {
+      closeMenus();
+      button.focus();
+    }
+  });
+  matchMedia('(min-width: 64rem)').addEventListener('change', closeMenus);
 </script>

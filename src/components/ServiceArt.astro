@@ -1,5 +1,6 @@
 ---
-interface Props { kind: 'web' | 'graphic' | 'ads' | 'ai' | 'book' | 'conference' }
+import type { ServiceId } from '../i18n/services';
+interface Props { kind: ServiceId }
 const { kind } = Astro.props;
 const id = 'studio-' + kind;
 const pipe = 'url(#' + id + '-pipe)';
@@ -17,6 +18,9 @@ function gear(teeth: number) {
   return points.join(' ');
 }
 const tubes = {
+  shop: 'M49 49v37q0 12 12 12h33q12 0 12-12V65',
+  apps: 'M62 50H46q-9 0-9 9v20q0 9 9 9h122q12 0 12-12V48',
+  booking: 'M55 50v32q0 13 13 13h78q13 0 13-13V49',
   ai: 'M58 62V84Q58 98 72 98H83Q93 98 93 86V62Q93 48 109 48H146',
   book: 'M65 90H48Q35 90 35 77V66M160 75H170Q182 75 182 59V46',
   conference: 'M67 86V96Q67 108 79 108H103Q115 108 115 96V46Q115 29 132 29H149Q161 29 161 41V64',
@@ -38,6 +42,45 @@ const tubes = {
   <ellipse cx="110" cy="120" rx="79" ry="3" fill="#e1ebe6" stroke="none"/>
   <path d="M30 77C7 46 41 17 74 31Q102 5 133 25C172 8 212 43 192 75Q200 107 164 112H62Q24 110 30 77Z" fill="#e5eee9" stroke="none"/>
   <g stroke-width="12"><path d={tubes[kind]}/><path d={tubes[kind]} stroke={pipe} stroke-width="9.3"/><path d={tubes[kind]} stroke="#fff" opacity=".32" stroke-width="2" transform="translate(-1 -1)"/></g>
+  {kind === 'shop' && <g>
+    <rect x="83" y="46" width="90" height="52" rx="5" fill="#fbfcfa"/>
+    <path d="M92 29h72l10 19H82Z" fill={pipe}/>
+    {Array.from({ length: 6 }, (_, i) => (
+      <path d={`M${82 + i*15.4} 48v3a7.7 7.7 0 0 0 15.4 0v-3Z`} fill={i%2 ? '#f5f2ff' : iris}/>
+    ))}
+    <rect x="95" y="66" width="23" height="32" rx="2" fill={pipe}/>
+    <rect x="127" y="66" width="36" height="23" rx="3" fill="#e8e1fe"/>
+    <path d="m144 72-7 8m14-5-6 7"/>
+    <g class="float">
+      <path d="M36 32h27l4 27H32Z" fill={iris}/>
+      <path d="M43 37V27a6.5 6.5 0 1 1 13 0v10"/>
+    </g>
+    <use href={'#'+id+'-star'} x="179" y="23"/>
+  </g>}
+  {kind === 'apps' && <g>
+    <rect x="58" y="26" width="98" height="73" rx="8" fill="#fbfcfa"/>
+    <path d="M58 42h98M87 42v57M67 52h12m-12 9h8m-8 9h12"/>
+    <circle cx="68" cy="34" r="2" fill={iris}/><circle cx="76" cy="34" r="2" fill={pipe}/>
+    <rect x="96" y="50" width="50" height="12" rx="3" fill={pipe}/>
+    <path d="M96 72h43M96 80h28M96 88h34"/>
+    <g class="float">
+      <rect x="141" y="59" width="42" height="47" rx="6" fill={iris}/>
+      <path d="M151 76h22m-22 8h13m-13 8h18" stroke="white" stroke-width="2.5"/>
+    </g>
+    <use href={'#'+id+'-star'} x="181" y="36"/>
+  </g>}
+  {kind === 'booking' && <g>
+    <rect x="53" y="29" width="99" height="74" rx="8" fill="#fbfcfa"/>
+    <path d="M53 48V37q0-8 8-8h83q8 0 8 8v11Z" fill={pipe}/>
+    <path d="M76 22v13m52-13v13" stroke-width="4"/>
+    {Array.from({ length: 8 }, (_, i) => (
+      <rect x={65+i%4*20} y={57+Math.floor(i/4)*20} width="12" height="12" rx="3" fill={i===5 ? iris : '#dff4ef'}/>
+    ))}
+    <circle cx="157" cy="79" r="25" fill={iris}/>
+    <circle cx="157" cy="79" r="19" fill="#fbfcfa"/>
+    <path d="M157 66v13l10 5" stroke-width="2.5"/>
+    <use class="float" href={'#'+id+'-star'} x="177" y="36"/>
+  </g>}
   {kind === 'web' && <g>
     <g transform="translate(95 24)">
       <path d="M0-17V17"/>

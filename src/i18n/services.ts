@@ -1,16 +1,28 @@
+export const serviceGroups = [
+  ['web', 'shop', 'apps'],
+  ['ai', 'booking', 'ads'],
+  ['graphic', 'book', 'conference'],
+] as const;
+
+export type ServiceId = typeof serviceGroups[number][number];
+
 export const services = {
   hr: {
     title: 'Usluge · Web, dizajn i automatizacija | Renata Horvat',
     intro: 'Dobar dizajn počinje razumijevanjem ljudi. Zato prije prve skice želim upoznati vaš posao, vaše korisnike i ono što im želite olakšati.',
     heading: 'Što možemo', emphasis: 'napraviti zajedno?',
-    items: [
-      ['Web-stranice i web-trgovine', 'Dizajniram i dorađujem web-stranice, izrađujem manje web-trgovine i razvijam aplikacije po mjeri. Za istraživače i ustanove izrađujem digitalne zbirke s pretraživim bazama podataka.', 'Pogledajte Mirisne potpise'],
-      ['Grafički dizajn i ilustracije', 'Dizajniram logotipe i promotivne materijale. Znanstvene podatke prikazujem infografikama, a najviše me veseli kad jednim crtežom objasnim cijeli proces.', 'Pogledajte moje radove'],
-      ['Digitalni udžbenici', 'Vaš rukopis pretvaram u digitalni udžbenik s pretraživim poglavljima, ilustracijama i kvizovima za ponavljanje.', 'Otvorite projekt Genetika'],
-      ['Web-stranice i alati za konferencije', 'Izrađujem web-stranice konferencija i razvijam MeetFlow, platformu za prijave sudionika, predaju sažetaka, recenzije i izdavanje potvrda.', 'Pogledajte projekt IST 2027'],
-      ['AI i automatizacija poslovanja', 'Klijenti mogu sami rezervirati termin, a chatbot im odgovara na česta pitanja i kad se ne možete javiti.', 'Pogledajte kako to radi'],
-      ['Oglašavanje i društvene mreže', 'Za male tvrtke i obrtnike osmišljavam objave, vodim profile i oglašavam usluge na Facebooku i Googleu.', 'Pošaljite upit za kampanju']
-    ],
+    groups: ['Web i aplikacije', 'Poslovanje i promocija', 'Dizajn i znanje'],
+    items: {
+      web: ['Izrada web-stranica', 'Izrađujem nove web-stranice i dorađujem postojeće kako bi posjetitelji lako pronašli vaše usluge i javili vam se.', 'Pogledajte Mirisne potpise'],
+      shop: ['Izrada manjih web-trgovina', 'Pomažem vam predstaviti proizvode i povezati narudžbe, plaćanje i dostavu.', 'Želim web-trgovinu'],
+      apps: ['Poslovne aplikacije po mjeri', 'Izrađujem alate za prijave, evidencije i pretraživanje podataka te digitalne zbirke za istraživače i ustanove.', 'Opišite svoju ideju'],
+      ai: ['AI i automatizacija poslovanja', 'Povezujem alate koje koristite. Chatbot može odgovarati na česta pitanja, a AI pripremiti odgovor na upit koji ćete pregledati prije slanja.', 'Pogledajte primjere'],
+      booking: ['Online rezervacije', 'Klijenti biraju slobodan termin na vašem webu, a potvrde i podsjetnici mogu se slati automatski.', 'Želim online rezervacije'],
+      ads: ['Oglašavanje i društvene mreže', 'Za male tvrtke i obrtnike osmišljavam objave, vodim profile i oglašavam usluge na Facebooku i Googleu.', 'Pošaljite upit za kampanju'],
+      graphic: ['Grafički dizajn i ilustracije', 'Dizajniram logotipe i promotivne materijale. Znanstvene podatke prikazujem infografikama, a najviše me veseli kad jednim crtežom objasnim cijeli proces.', 'Pogledajte moje radove'],
+      book: ['Digitalni udžbenici', 'Vaš rukopis pretvaram u digitalni udžbenik s pretraživim poglavljima, ilustracijama i kvizovima za ponavljanje.', 'Otvorite projekt Genetika'],
+      conference: ['Web-stranice i alati za konferencije', 'Izrađujem web-stranice konferencija i razvijam MeetFlow, platformu za prijave sudionika, predaju sažetaka, recenzije i izdavanje potvrda.', 'Pogledajte projekt IST 2027'],
+    },
     platform: 'Upoznajte MeetFlow',
     review: {
       title: 'Analiza postojeće web-stranice',
@@ -75,14 +87,18 @@ export const services = {
     title: 'Services · Web design, illustration and automation | Renata Horvat',
     heading: 'What can we', emphasis: 'create together?',
     intro: 'Before I start sketching, I’d like to hear about your work, who it’s for and what you’d like to make easier for them.',
-    items: [
-      ['Websites and online shops', 'I build and improve websites, set up small online shops and develop custom web apps. I also help researchers and universities publish digital collections with searchable databases.', 'Explore Fragrant Signatures'],
-      ['Graphic design and illustration', 'I design logos and print materials, draw scientific illustrations and turn research data into infographics. My favourite challenge is explaining a whole process in a single drawing.', 'Browse my work'],
-      ['Digital textbooks', 'I turn manuscripts into searchable online textbooks with illustrations, glossaries and short quizzes to help students revise.', 'See the genetics textbook'],
-      ['Conference websites and management tools', 'I build conference websites and I’m developing MeetFlow to help organisers manage registration, abstract submission, peer review and attendance certificates.', 'Explore IST 2027'],
-      ['AI and automation', 'Your clients can book appointments online and get answers to common questions from a chatbot, even when you’re busy.', 'See examples'],
-      ['Advertising and social media', 'I plan posts, manage social media accounts and run Facebook and Google Ads campaigns for small businesses and sole traders.', 'Ask about a campaign']
-    ],
+    groups: ['Web and apps', 'Business and marketing', 'Design and learning'],
+    items: {
+      web: ['Website design', 'I build and improve websites so visitors can find your services and get in touch.', 'Explore Fragrant Signatures'],
+      shop: ['Small online shops', 'I help you showcase your products and connect orders, payments and delivery.', 'Plan my online shop'],
+      apps: ['Custom business apps', 'I build tools for registrations, record keeping and data searches, including digital collections for researchers and institutions.', 'Tell me about your idea'],
+      ai: ['AI and automation', 'I connect the tools you use. A chatbot can answer common questions and AI can draft replies for you to review before sending.', 'See examples'],
+      booking: ['Online bookings', 'Clients can choose an available time on your site and receive automatic confirmations and reminders.', 'Set up online booking'],
+      ads: ['Advertising and social media', 'I plan posts, manage social media accounts and run Facebook and Google Ads campaigns for small businesses and sole traders.', 'Ask about a campaign'],
+      graphic: ['Graphic design and illustration', 'I design logos and print materials, draw scientific illustrations and turn research data into infographics. My favourite challenge is explaining a whole process in a single drawing.', 'Browse my work'],
+      book: ['Digital textbooks', 'I turn manuscripts into searchable online textbooks with illustrations, glossaries and short quizzes to help students revise.', 'See the genetics textbook'],
+      conference: ['Conference websites and management tools', 'I build conference websites and I’m developing MeetFlow to help organisers manage registration, abstract submission, peer review and attendance certificates.', 'Explore IST 2027'],
+    },
     platform: 'Discover MeetFlow',
     review: {
       title: 'Website review',
