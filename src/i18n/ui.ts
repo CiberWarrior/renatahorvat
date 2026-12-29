@@ -5,6 +5,7 @@ import type { Locale } from './config';
 const en = {
   'skip.main': 'Skip to main content',
 
+  'nav.business': 'Small business',
   'nav.services': 'Services',
   'nav.home': 'Home',
   'nav.work': 'Work',
@@ -16,11 +17,12 @@ const en = {
   'nav.mobile': 'Mobile navigation',
   'nav.language': 'Language',
 
-  'hero.eyebrow': 'Web design · Zagreb',
-  'hero.titleStart': 'I design websites that ',
-  'hero.titleEmphasis': 'tell your story.',
-  'hero.text': 'I build new websites and improve existing ones so your customers can easily find what you offer and get in touch. For education and research projects, I create digital textbooks and conference tools.',
-  'hero.talk': 'Tell me about your project',
+  'hero.eyebrow': 'Web design for small businesses · Zagreb',
+  'hero.titleStart': 'Your website can work ',
+  'hero.titleEmphasis': 'while you’re busy.',
+  'hero.text': 'I build websites where customers can explore your services, send an enquiry or book a time while you work. I also design digital textbooks and conference tools for educators and researchers.',
+  'hero.talk': 'I need a business website',
+  'hero.work': 'View my work',
 
   'cta.heading': 'Have a project in mind?',
   'cta.text':
@@ -152,6 +154,7 @@ export type UiKey = keyof typeof en;
 const hr: Record<UiKey, string> = {
   'skip.main': 'Preskočite na glavni sadržaj',
 
+  'nav.business': 'Za obrtnike',
   'nav.services': 'Usluge',
   'nav.home': 'Početna',
   'nav.work': 'Radovi',
@@ -163,11 +166,12 @@ const hr: Record<UiKey, string> = {
   'nav.mobile': 'Mobilni izbornik',
   'nav.language': 'Jezik',
 
-  'hero.eyebrow': 'Izrada web-stranica · Zagreb',
-  'hero.titleStart': 'Dizajniram web koji ',
-  'hero.titleEmphasis': 'priča vašu priču.',
-  'hero.text': 'Izrađujem nove web-stranice i dorađujem postojeće kako bi vaši klijenti lakše pronašli što nudite i kako vam se javiti. Za obrazovne i znanstvene projekte izrađujem digitalne udžbenike i alate za konferencije.',
-  'hero.talk': 'Razgovarajmo o projektu',
+  'hero.eyebrow': 'Web za obrtnike · Zagreb',
+  'hero.titleStart': 'Vaš web može raditi ',
+  'hero.titleEmphasis': 'i dok ste vi zauzeti.',
+  'hero.text': 'Izrađujem web-stranice na kojima klijenti mogu pregledati vaše usluge, poslati upit ili odabrati termin dok vi radite. Za znanost i obrazovanje izrađujem digitalne udžbenike i alate za konferencije.',
+  'hero.talk': 'Želim web za svoj posao',
+  'hero.work': 'Pogledajte moje radove',
 
   'cta.heading': 'Imate projekt na umu?',
   'cta.text':

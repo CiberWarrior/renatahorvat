@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import StudioFilm from './StudioFilm.astro';
+import BikeDemo from './BikeDemo.astro';
+import { pricesContent } from '../i18n/prices';
+import { getLocale, pageHref } from '../i18n/utils';
+
+const locale = getLocale(Astro.url);
+const prices = pricesContent[locale];
+const c = locale === 'hr' ? {
+  title: 'Web za obrtnike i male tvrtke',
+  heading: 'Vi ste u radionici.',
+  emphasis: 'Klijent bira termin.',
+  intro: 'Koje usluge nudite, gdje ste i kada mogu doći? Izradit ću vam web na kojem klijenti mogu pronaći odgovore i javiti vam se i nakon radnog vremena.',
+  example: 'Isprobajte primjer servisa bicikala',
+  packages: 'Što ulazi u cijenu weba?',
+  more: 'Cijeli cjenik',
+  extras: 'Što još mogu povezati s vašim webom?',
+  scope: 'Za ove dodatke pripremam zasebnu ponudu. Ovisno o odabranim alatima, možda će vam trebati i pretplata.',
+  items: [
+    ['Rezervacije', 'Klijent odabere uslugu i slobodan termin, a rezervacija se upiše u vaš kalendar.'],
+    ['Automatizacija', 'Nakon rezervacije klijentu može automatski stići potvrda, a dan prije termina podsjetnik.'],
+    ['Oglašavanje', 'Mogu osmisliti i voditi oglas koji klijenta vodi ravno na stranicu usluge koju traži.'],
+  ],
+  ask: 'Što vam u poslu oduzima najviše vremena?',
+  prompt: 'Dogovaranje termina, odgovaranje na ista pitanja ili nešto treće? Opišite mi kako sada radite pa ću vam predložiti što možemo pojednostaviti.',
+  message: 'Zanima me ponuda za web za moj posao.',
+} : {
+  title: 'Websites for trades and small businesses',
+  heading: 'You’re in the workshop.',
+  emphasis: 'Your customer picks a time.',
+  intro: 'What do you offer, where are you and when can I come in? I’ll build you a website where customers can find answers and get in touch even after closing time.',
+  example: 'Try the bike shop demo',
+  packages: 'What’s included in the price?',
+  more: 'Full pricing',
+  extras: 'What else can your website do?',
+  scope: 'I quote separately for these additions. Some tools may also require a subscription.',
+  items: [
+    ['Bookings', 'Customers choose a service and an available time. The booking goes straight into your calendar.'],
+    ['Automation', 'Customers can receive a confirmation automatically when they book and a reminder the day before.'],
+    ['Advertising', 'I can design and manage ads that take customers straight to the page for the service they need.'],
+  ],
+  ask: 'What would you like your website to handle?',
+  prompt: 'Tell me what you do and what most often interrupts your work. If you already have a website, send me a link.',
+  message: 'I’d like a quote for a website for my business.',
+};
+const enquiry = (message: string) => pageHref('/contact', locale) + '?message=' + encodeURIComponent(message) + '#message';
+---
+<Layout title={c.title + ' | Renata Horvat'} description={c.intro}>
+  <Header />
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <section class="grid items-center gap-8 py-12 md:grid-cols-[1.25fr_1fr] lg:gap-16 lg:py-16">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-ink-soft">{c.title}</p>
+        <h1 class="mt-4 font-serif text-4xl font-medium leading-tight text-balance sm:text-5xl">{c.heading} <em class="block text-sci">{c.emphasis}</em></h1>
+        <p class="mt-5 text-lg leading-relaxed text-ink-soft">{c.intro}</p>
+        <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a class="rounded-md bg-sci px-5 py-3 font-medium text-white hover:bg-sci-dark" href={enquiry(c.message)}>{prices.quote} →</a>
+          <a class="py-3 font-medium text-sci hover:underline" href="#bike-demo">{c.example} ↓</a>
+        </div>
+      </div>
+      <StudioFilm />
+    </section>
+    <section class="border-t border-rule py-12">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="font-serif text-3xl font-medium sm:text-4xl">{c.packages}</h2>
+        <a class="py-2 font-medium text-sci hover:underline" href={pageHref('/prices', locale)}>{c.more} →</a>
+      </div>
+      <div class="my-6 grid gap-5 md:grid-cols-2">
+        {prices.packages.map(pkg => (
+          <article class="flex flex-col rounded-xl border border-rule bg-surface p-6 sm:p-8">
+            <h3 class="font-serif text-2xl">{pkg.name}</h3>
+            <p class="mt-2 font-serif text-3xl text-sci">{prices.from}{pkg.price}</p>
+            <ul class="my-5 flex-1 list-disc space-y-2 pl-5 text-ink-soft marker:text-sci">
+              {pkg.includes.map(line => <li>{line}</li>)}
+            </ul>
+            <a class="self-start py-2 font-medium text-sci hover:underline" href={enquiry(prices.messages[pkg.need])}>{prices.quote} →</a>
+          </article>
+        ))}
+      </div>
+      <p class="text-sm text-ink-soft">{prices.notes[0]}</p>
+    </section>
+    <section class="border-y border-rule py-12">
+      <h2 class="font-serif text-3xl font-medium sm:text-4xl">{c.extras}</h2>
+      <p class="mt-4 max-w-2xl leading-relaxed text-ink-soft">{c.scope}</p>
+      <div class="mt-7 grid gap-6 md:grid-cols-3">
+        {c.items.map(([title, body]) => (
+          <div>
+            <h3 class="font-serif text-2xl text-sci">{title}</h3>
+            <p class="mt-2 leading-relaxed">{body}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-6 text-sm text-ink-soft">{prices.adNote}</p>
+    </section>
+  </div>
+  <BikeDemo />
+  <section class="border-t border-rule bg-sci-soft px-4 py-12 text-center">
+    <h2 class="font-serif text-3xl font-medium sm:text-4xl">{c.ask}</h2>
+    <p class="mx-auto my-5 max-w-xl leading-relaxed">{c.prompt}</p>
+    <a class="inline-flex rounded-md bg-sci px-5 py-3 font-medium text-white hover:bg-sci-dark" href={enquiry(c.message)}>{prices.quote} →</a>
+  </section>
+  <Footer />
+</Layout>
