@@ -1,4 +1,5 @@
 ---
+import DiatomLong from './DiatomLong.astro';
 import Testimonial from './Testimonial.astro';
 import { featuredProjects } from '../lib/projects';
 import Layout from '../layouts/Layout.astro';
@@ -85,8 +86,8 @@ const structuredData = {
         </div>
       </figure>
     )}
-    <section class="py-12 sm:py-16">
-      <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+    <section id={slug === 'diatoms' ? 'collection' : undefined} class="scroll-mt-24 py-12 sm:py-16">
+      <div class:list={['mx-auto grid max-w-6xl px-4 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:gap-x-16', slug === 'diatoms' ? 'gap-y-8' : 'gap-y-12']}>
         <div class="space-y-12">
           <div class="space-y-4">
             <h2 class="font-serif text-3xl font-medium text-ink">{c.coversHeading}</h2>
@@ -100,6 +101,11 @@ const structuredData = {
           )}
         </div>
 
+        {slug === 'diatoms' && (
+          <div class="mx-auto w-full max-w-[440px] self-center lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <DiatomLong />
+          </div>
+        )}
         <dl class="grid content-start border-t border-ink">
           {c.facts.map((fact) => (
             <div class="grid gap-1 border-b border-rule py-4">

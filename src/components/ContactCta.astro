@@ -1,8 +1,8 @@
 ---
 // Closing call to action used at the bottom of pages: text on the left, two buttons on the right
 // (a message and the quiz). On the pricing page the quiz comes first (quizFirst). On phones the buttons stack.
-// With `illustration` (home page) the buttons sit under the text and the diatom drawing takes the right side.
-import DiatomLong from './DiatomLong.astro';
+// With `illustration` (home page) the buttons sit under the text and the message machine takes the right side.
+import MessageMachine from './MessageMachine.astro';
 import { getLocale, pageHref, useTranslations } from '../i18n/utils';
 
 interface Props { heading?: string; text?: string; button?: string; href?: string; location: string; quizFirst?: boolean; illustration?: boolean; light?: boolean; }
@@ -27,7 +27,7 @@ const secondClass = light
   : 'group inline-flex items-center justify-center gap-2.5 rounded-md border border-paper/30 py-3 pl-4 pr-5 font-medium text-paper transition-colors hover:border-paper/70 hover:bg-paper/5';
 ---
 
-<section class:list={['relative overflow-hidden py-16 sm:py-20', light ? 'bg-paper text-ink' : 'bg-ink text-paper']} aria-labelledby={`cta-heading-${location}`}>
+<section id={illustration ? 'project-contact' : undefined} class:list={['relative scroll-mt-24 overflow-hidden py-16 sm:py-20', light ? 'bg-paper text-ink' : 'bg-ink text-paper']} aria-labelledby={`cta-heading-${location}`}>
   {!light && <div class="cta-texture pointer-events-none absolute inset-0" aria-hidden="true"></div>}
   <div class:list={['relative mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 md:gap-16', illustration ? 'md:grid-cols-[1.2fr_1fr] md:gap-y-8' : 'md:grid-cols-[1.3fr_1fr]']}>
     <div class="grid gap-4">
@@ -36,8 +36,8 @@ const secondClass = light
     </div>
 
     {illustration && (
-      <div class="order-last mx-auto w-full max-w-[340px] md:order-none md:col-start-2 md:row-span-2 md:row-start-1 md:ml-auto md:mr-0">
-        <DiatomLong tone={light ? 'light' : 'dark'} />
+      <div class="order-last mx-auto w-full max-w-[420px] md:order-none md:col-start-2 md:row-span-2 md:row-start-1 md:ml-auto md:mr-0">
+        <MessageMachine />
       </div>
     )}
 
