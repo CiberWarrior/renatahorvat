@@ -11,7 +11,9 @@ const hr = getLocale(Astro.url) === 'hr';
 </script>
 <svg id="rh-scene" viewBox="0 0 1000 520" role="img" aria-labelledby="rh-title" aria-describedby="rh-desc"><title id="rh-title">{hr ? 'Stroj koji pretvara zvjezdice u web stranicu' : 'A pipe machine turns colourful stars into a website'}</title><desc id="rh-desc">{hr ? 'Dokumenti ulaze u lijevak, a zvjezdice putuju cijevima i slažu web stranicu dio po dio.' : 'Documents enter a funnel, then stars travel through the machine’s pipes and assemble a website, one section at a time.'}</desc>
 <defs><linearGradient id="rh-umbrella-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b08cf5"/><stop offset="1" stop-color="#7c56e8"/></linearGradient><linearGradient id="rh-polish-tube" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#89c8c1"/><stop offset=".28" stop-color="#c0e6df"/><stop offset=".56" stop-color="#aae0d8"/><stop offset="1" stop-color="#82c5c3"/></linearGradient><linearGradient id="rh-polish-alloy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef5f1"/><stop offset=".35" stop-color="#d5e6e2"/><stop offset=".75" stop-color="#c5d2e5"/><stop offset="1" stop-color="#abc9c3"/></linearGradient><linearGradient id="rh-polish-header" x2="1" y2="1"><stop stop-color="#eef5f1"/><stop offset="1" stop-color="#d5e6e2"/></linearGradient><linearGradient id="rh-polish-image" x2="1" y2="1"><stop stop-color="#ece7f5"/><stop offset="1" stop-color="#d5d6e9"/></linearGradient><radialGradient id="rh-polish-halo"><stop stop-color="#61ddde" stop-opacity=".6"/><stop offset="1" stop-color="#61ddde" stop-opacity="0"/></radialGradient><linearGradient id="rh-tubeGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b3ded7"/><stop offset=".5" stop-color="#c4e6df"/><stop offset="1" stop-color="#a9d7d3"/></linearGradient><linearGradient id="rh-alloy" x2="0" y2="1"><stop stop-color="#f3f5fc"/><stop offset=".5" stop-color="#d8d6ed"/><stop offset="1" stop-color="#bdd9da"/></linearGradient><linearGradient id="rh-starColor" x2=".4" y2="1"><stop stop-color="#bd00fa"/><stop offset=".48" stop-color="#4338ff"/><stop offset="1" stop-color="#00cedf"/></linearGradient><path id="rh-star" d="M0 -11 Q2 -11 4 -4 L11 -3 Q14 -2 10 2 L6 6 L7 12 Q7 14 3 12 L0 10 L-7 13 Q-10 14 -9 9 L-7 3 L-12 -2 Q-14 -5 -9 -5 L-4 -5Z" fill="url(#rh-starColor)"/>
-<path id="rh-route" d="M90 135 V230 Q90 260 125 260 H270 Q305 260 305 225 V155 Q305 120 340 120 H420 Q455 120 455 155 V330 Q455 365 420 365 H230 Q195 365 195 400 Q195 440 235 440 H490 Q525 440 525 405 V275 Q525 240 555 240 H585"/><path id="rh-particle-route" d="M90 135 V230 Q90 260 125 260 H270 Q305 260 305 225 V155 Q305 120 340 120 H420 Q455 120 455 155 V330 Q455 365 420 365 H230 Q195 365 195 400 Q195 440 235 440 H490 Q525 440 525 405 V275 Q525 240 555 240 H608"/><mask id="rh-tube-interior" maskUnits="userSpaceOnUse" x="50" y="90" width="580" height="380"><use href="#rh-particle-route" fill="none" stroke="white" stroke-width="30" stroke-linecap="round"/></mask><clipPath id="rh-input-mouth-clip" clipPathUnits="userSpaceOnUse"><path d="M-30 -100 H210 V67 H122 A32 5 0 0 1 58 67 H-30Z"/></clipPath><linearGradient id="rh-web-sheen"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="rh-web-sheen-clip"><rect x="622" y="198" width="326" height="187" rx="20"/></clipPath><clipPath id="rh-rocket-body-clip"><path d="M-13 28 V-7 Q-13 -27 0 -40 Q13 -27 13 -7 V28Z"/></clipPath><clipPath id="rh-web-image-clip"><rect x="640" y="261" width="122" height="103" rx="14"/></clipPath><clipPath id="rh-web-interior"><rect x="620.9" y="157.9" width="328.2" height="228.2" rx="22.1"/></clipPath></defs><g aria-hidden="true">
+<path id="rh-route" d="M90 135 V230 Q90 260 125 260 H270 Q305 260 305 225 V155 Q305 120 340 120 H420 Q455 120 455 155 V330 Q455 365 420 365 H230 Q195 365 195 400 Q195 440 235 440 H490 Q525 440 525 405 V275 Q525 240 555 240 H585"/><path id="rh-particle-route" d="M90 135 V230 Q90 260 125 260 H270 Q305 260 305 225 V155 Q305 120 340 120 H420 Q455 120 455 155 V330 Q455 365 420 365 H230 Q195 365 195 400 Q195 440 235 440 H490 Q525 440 525 405 V275 Q525 240 555 240 H608"/><mask id="rh-tube-interior" maskUnits="userSpaceOnUse" x="50" y="90" width="580" height="380"><use href="#rh-particle-route" fill="none" stroke="white" stroke-width="30" stroke-linecap="round"/></mask><clipPath id="rh-input-mouth-clip" clipPathUnits="userSpaceOnUse"><path d="M-30 -100 H210 V67 H122 A32 5 0 0 1 58 67 H-30Z"/></clipPath><linearGradient id="rh-web-sheen"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="rh-web-sheen-clip"><rect x="622" y="198" width="326" height="187" rx="20"/></clipPath><clipPath id="rh-rocket-body-clip"><path d="M-13 28 V-7 Q-13 -27 0 -40 Q13 -27 13 -7 V28Z"/></clipPath><clipPath id="rh-web-image-clip"><rect x="640" y="261" width="122" height="103" rx="14"/></clipPath><clipPath id="rh-web-interior"><rect x="620.9" y="157.9" width="328.2" height="228.2" rx="22.1"/></clipPath><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#081b3c"/><stop offset="1" stop-color="#154260"/></linearGradient>
+<linearGradient id="trail"><stop stop-color="#9f66ff"/><stop offset=".5" stop-color="#f9fcff"/><stop offset="1" stop-color="#11fff4"/></linearGradient>
+<pattern id="grid" width="9" height="8" patternUnits="userSpaceOnUse"><path d="M9 0H0V8" fill="none" stroke="#90cfff" opacity=".37"/></pattern></defs><g aria-hidden="true">
 
 <g aria-hidden="true">
 <path id="rh-machine-background" transform="translate(-14 -15) scale(1.045 1.075)" d="M46 306 Q14 231 59 179 Q21 125 73 99 Q132 50 182 109 Q202 67 260 83 Q302 45 341 92 Q367 29 408 35 Q450 18 476 50 Q493 74 453 102 Q520 76 544 153 Q592 171 569 224 Q607 282 567 346 Q583 418 529 458 H99 Q36 442 60 379Z" fill="#e0eae3"/>
@@ -22,17 +24,16 @@ const hr = getLocale(Astro.url) === 'hr';
 
 
 
-<g aria-hidden="true" id="rh-cardiogram" transform="translate(76.08 271.96) scale(.54)"><path class="ink original-monitor-feet" d="M236 99 V113 M259 99 V113" fill="none"/>
-
-<rect class="ink" x="181" y="26" width="134" height="75" rx="13" fill="#bfa8fa"/>
-<rect x="190" y="35" width="116" height="50" rx="7" fill="#e7f5ec" stroke="#1f6b5c" stroke-width="2.5"/>
-<path d="M191 51 H305 M191 68 H305 M211 36 V84 M230 36 V84 M249 36 V84 M268 36 V84 M287 36 V84" stroke="#1f6b5c" stroke-width="1" opacity=".12"/>
-<path id="rh-ecg-line" d="M197 62 H223 L231 59 L238 64 L247 48 L254 75 L262 62 H300" fill="none" stroke="#1f6b5c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M197 62 H223 L231 59 L238 64 L247 48 L254 75 L262 62 H300" class="ecg-trace" pathLength="100" fill="none" stroke="#00bed1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<g aria-hidden="true" font-family="ui-monospace, monospace" font-size="4.6" fill="#1f6b5c" opacity=".72"><text x="198" y="44">const idea = data;</text><text x="198" y="80">render(web);</text><text x="276" y="44">&lt;/&gt;</text><text x="274" y="80">f(x)</text></g><circle cx="204" cy="93" r="3" fill="#00c9df"/><circle cx="216" cy="93" r="3" fill="#8160ec"/><path d="M280 93 H299" stroke="#1f6b5c" stroke-width="3" stroke-linecap="round"/>
+<g id="holo" transform="translate(165 285)">
+<path d="M6 38H84L58 53H32Z" fill="#39dcee" opacity=".23"/>
+<rect x="28" y="51" width="34" height="3" rx="1.5" fill="#29d3ed"/>
+<rect width="90" height="39" rx="6" fill="url(#glass)" stroke="#59e6ee" stroke-width="1.6"/>
+<rect x="4" y="4" width="82" height="31" fill="url(#grid)"/>
+<path d="M5 19H26L35 11L43 28L53 14L60 19H85" id="wave" fill="none" stroke="#5bffec" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="0" cy="0" id="scan" r="2" fill="white"/>
 </g>
-
 <g id="rh-rocket" transform="translate(118 383)">
+<g class="rocket-body">
 <path class="rocket-flame" d="M-8 34 Q-11 46 0 58 Q11 46 8 34Z" fill="#ad8aed" stroke="#1f6b5c" stroke-width="1.5"/>
 <path class="rocket-flame" d="M-4 34 Q-5 43 0 49 Q5 43 4 34Z" fill="#00c9df"/>
 <path class="ink" d="M-13 8 Q-26 15 -26 33 L-11 25 M13 8 Q26 15 26 33 L11 25" fill="#b9a0ef"/>
@@ -40,25 +41,26 @@ const hr = getLocale(Astro.url) === 'hr';
 <path class="ink" d="M-13 28 V-7 Q-13 -27 0 -40 Q13 -27 13 -7 V28Z" fill="none"/>
 <path d="M-12.107 -17 H12.107" fill="none" stroke="#1f6b5c" stroke-width="1.1"/>
 <circle class="ink" cy="0" r="8" fill="#00c9df"/>
-<circle cy="0" r="3.5" fill="#b7f1ee"/>
+<circle class="rocket-window" cy="0" r="3.5" fill="#b7f1ee"/>
 <rect class="ink" x="-11" y="26" width="22" height="8" rx="3" fill="#b9a0ef"/>
 <path d="M0 14 V23" stroke="#1f6b5c" stroke-width="1.5" stroke-linecap="round"/>
+</g>
 </g>
 <circle cx="142" cy="126" r="7" fill="#bc00f1"/><circle cx="503" cy="127" r="9" fill="#00c9df"/><circle cx="279" cy="325" r="6" fill="#8160ec"/>
 </g><ellipse class="ground" cx="320" cy="495" rx="250" ry="15"/>
 <g id="rh-machine-base" stroke="#1f6b5c" stroke-width="1.5" stroke-linejoin="round">
 <path d="M248 440 V480 H262 V440 M480 440 V480 H494 V440" fill="url(#rh-alloy)"/>
 <rect x="220" y="480" width="330" height="11" rx="5.5" fill="url(#rh-alloy)"/>
-</g><ellipse class="ground web-shadow" cx="786" cy="464" rx="177" ry="12"/><use href="#rh-route" class="pipeOuter"/><use href="#rh-route" class="pipeInner"/><g id="rh-contained-stars" mask="url(#rh-tube-interior)" aria-hidden="true"></g><use href="#rh-route" fill="none" stroke="#bfe6dc" stroke-width="30" opacity=".12"/><use href="#rh-route" class="polish-pipe-edge" transform="translate(0 7)"/><use href="#rh-route" class="polish-pipe-glint" transform="translate(0 -7)"/><g class="connection-detail" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+</g><ellipse class="ground web-shadow" cx="786" cy="464" rx="177" ry="12"/><use href="#rh-route" class="pipeOuter"/><use href="#rh-route" class="pipeInner"/><g id="pulse" mask="url(#rh-tube-interior)"></g><g id="rh-contained-stars" mask="url(#rh-tube-interior)" aria-hidden="true"></g><use href="#rh-route" fill="none" stroke="#bfe6dc" stroke-width="30" opacity=".12"/><use href="#rh-route" class="polish-pipe-edge" transform="translate(0 7)"/><use href="#rh-route" class="polish-pipe-glint" transform="translate(0 -7)"/><g class="connection-detail" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
 <!-- Compact monitor hangs from two short sockets on the left pipe. -->
 <path d="M192 278 V286 M228 278 V286" fill="none" stroke="#1f6b5c" stroke-width="2.6"/>
 <path d="M192 279 V285 M228 279 V285" fill="none" stroke="#84ccc4" stroke-width="1"/>
 <rect x="189" y="276" width="6" height="4" rx="1.3" fill="url(#rh-polish-alloy)" stroke="#1f6b5c" stroke-width="1"/>
 <rect x="225" y="276" width="6" height="4" rx="1.3" fill="url(#rh-polish-alloy)" stroke="#1f6b5c" stroke-width="1"/>
 <!-- Rocket umbilical bends around the fin into a socket on the pipe. -->
-<path d="M133 395 H149 Q158 395 158 404 V408 Q158 417 167 417 H179" fill="none" stroke="#1f6b5c" stroke-width="4.2"/>
+<g id="dock"><path d="M133 395 H149 Q158 395 158 404 V408 Q158 417 167 417 H179" fill="none" stroke="#1f6b5c" stroke-width="4.2"/>
 <path d="M133 395 H149 Q158 395 158 404 V408 Q158 417 167 417 H179" fill="none" stroke="#84ccc4" stroke-width="1.4"/>
-<rect x="127" y="390" width="8" height="10" rx="2.5" fill="url(#rh-polish-alloy)" stroke="#1f6b5c" stroke-width="1.5"/>
+<rect x="127" y="390" width="8" height="10" rx="2.5" fill="#c6e8df" stroke="#1f6b5c" stroke-width="1.5"/></g>
 <rect x="176" y="411" width="10" height="12" rx="3" fill="url(#rh-polish-alloy)" stroke="#1f6b5c" stroke-width="1.5"/>
 <path d="M180 415 V419" stroke="#00bacb" stroke-width="1.6"/>
 </g>
@@ -130,7 +132,10 @@ const hr = getLocale(Astro.url) === 'hr';
 <g class="arrival-highlights" clip-path="url(#rh-web-interior)" aria-hidden="true" pointer-events="none" fill="none" stroke="#00bacb" stroke-width="1.2"><rect class="arrival-highlight" x="626" y="163" width="318" height="28" rx="14" opacity="0"/><rect class="arrival-highlight" x="640" y="215" width="290" height="29" rx="7" opacity="0"/><rect class="arrival-highlight" x="640" y="261" width="122" height="103" rx="14" opacity="0"/><rect class="arrival-highlight" x="780" y="269" width="150" height="47" rx="6" opacity="0"/><rect class="arrival-highlight" x="784" y="337" width="110" height="27" rx="13.5" opacity="0"/></g>
 <g clip-path="url(#rh-web-sheen-clip)" aria-hidden="true" pointer-events="none"><rect class="web-sheen" x="570" y="197" width="80" height="190" fill="url(#rh-web-sheen)"/></g></g>
 <g class="spark"><use href="#rh-star" transform="translate(957 131) scale(1.1)"/><use href="#rh-star" transform="translate(606 398) scale(.65)"/><path d="M974 162 V172 M969 167 H979" stroke="#1f6b5c" stroke-width="2" stroke-linecap="round"/></g>
-<g id="rh-stars" aria-hidden="true"></g><g class="motion-echoes" aria-hidden="true"><g transform="translate(608 240)"><circle class="outlet-echo" r="14"/></g><g transform="translate(642 177)"><circle class="arrival-echo" r="15"/></g><g transform="translate(775 230)"><circle class="arrival-echo" r="15"/></g><g transform="translate(700 310)"><circle class="arrival-echo" r="15"/></g><g transform="translate(852 307)"><circle class="arrival-echo" r="15"/></g><g transform="translate(839 350)"><circle class="arrival-echo" r="15"/></g></g><g class="umbrella" transform="translate(350 40)" data-phase="0"><path d="M0 -30 V27 Q0 37 -8 37 Q-14 37 -14 30" fill="none" stroke="#15211e" stroke-width="2.6" stroke-linecap="round"/><path class="canopy" d="M-35 0 Q-22.75 -32 0 -32 Q22.75 -32 35 0 Q26.25 -10 17.5 0 Q8.75 -10 0 0 Q-8.75 -10 -17.5 0 Q-26.25 -10 -35 0Z" fill="url(#rh-umbrella-gradient)"/><path class="ribs" d="M0 -32 Q-15.4 -14 -17.5 0 Q-8.75 -10 0 0 Q8.75 -10 17.5 0 Q15.4 -14 0 -32Z" fill="#fff" fill-opacity=".22"/><circle cx="0" cy="-33" r="2.8" fill="#15211e"/></g></g></svg>
+<g id="rings" transform="translate(455 260)" stroke-width="2" fill="none"></g><g id="pixels"></g><g id="rh-stars" aria-hidden="true"></g><g class="motion-echoes" aria-hidden="true"><g transform="translate(608 240)"><circle class="outlet-echo" r="14"/></g><g transform="translate(642 177)"><circle class="arrival-echo" r="15"/></g><g transform="translate(775 230)"><circle class="arrival-echo" r="15"/></g><g transform="translate(700 310)"><circle class="arrival-echo" r="15"/></g><g transform="translate(852 307)"><circle class="arrival-echo" r="15"/></g><g transform="translate(839 350)"><circle class="arrival-echo" r="15"/></g></g><g class="umbrella" transform="translate(350 40)" data-phase="0"><path d="M0 -30 V27 Q0 37 -8 37 Q-14 37 -14 30" fill="none" stroke="#15211e" stroke-width="2.6" stroke-linecap="round"/><path class="canopy" d="M-35 0 Q-22.75 -32 0 -32 Q22.75 -32 35 0 Q26.25 -10 17.5 0 Q8.75 -10 0 0 Q-8.75 -10 -17.5 0 Q-26.25 -10 -35 0Z" fill="url(#rh-umbrella-gradient)"/><path class="ribs" d="M0 -32 Q-15.4 -14 -17.5 0 Q-8.75 -10 0 0 Q8.75 -10 17.5 0 Q15.4 -14 0 -32Z" fill="#fff" fill-opacity=".22"/><circle cx="0" cy="-33" r="2.8" fill="#15211e"/></g></g></svg>
+  <button type="button" class="rocket-trigger" hidden
+    aria-label={hr ? 'Lansiraj raketu' : 'Launch rocket'}
+    title={hr ? 'Lansiraj raketu' : 'Launch rocket'}></button>
 </div>
 <style is:global>
 .hero-machine svg{display:block;width:100%;height:auto;overflow:visible}.hero-machine .line{stroke:#1f6b5c;stroke-linecap:round;stroke-linejoin:round}.hero-machine .part{opacity:1}.hero-machine .active .part{opacity:0}.hero-machine .active .part.show{opacity:1}.hero-machine .working{transform-box:fill-box;transform-origin:center}@keyframes spin{to{transform:rotate(360deg)}}.hero-machine .lamp{fill:#e5eee8}.hero-machine .spark{opacity:0;transition:opacity .3s}.hero-machine .finished .spark{opacity:1}.hero-machine .line{stroke-width:4.5;fill:none}.hero-machine .line[fill="#fff"]{fill:#fff}.hero-machine .line[fill="#bda4f9"]{fill:#bda4f9}.hero-machine .line[fill="#f5f7f4"]{fill:#f5f7f4}.hero-machine .thin{stroke-width:3}.hero-machine .pipeOuter{fill:none;stroke:#1f6b5c;stroke-width:42;stroke-linecap:round}.hero-machine .pipeInner{fill:none;stroke-linecap:round;stroke:#d9f4ee;stroke-width:32}.hero-machine .pipeLight{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:.8}.hero-machine .part{transform-box:fill-box;transform-origin:center;transform:translateY(8px) scale(.94);transition:opacity .35s,transform .65s cubic-bezier(.22,1.12,.36,1)}.hero-machine .part.show{transform:translateY(0) scale(1)}.hero-machine .active .wobble{transform-box:fill-box;transform-origin:bottom center;animation:wobble 2.8s ease-in-out infinite alternate}.hero-machine .active .lamp{animation:glow 2.4s ease-in-out infinite alternate}.hero-machine .active .needle{transform-box:fill-box;transform-origin:bottom left;animation:needle 2.2s ease-in-out infinite alternate}
@@ -219,53 +224,514 @@ const hr = getLocale(Astro.url) === 'hr';
 @media(prefers-reduced-motion:reduce){.hero-machine .finished .web-sheen{animation:none}.hero-machine.polished .web-frame{transition:none}}
 .hero-machine #rh-rocket .ink{stroke-width:1.3}
 .hero-machine .umbrella .ink,.hero-machine .umbrella .ribs{stroke-width:1.5}
-.hero-machine #rh-rocket > path:not(.ink){stroke-width:1.2}
+.hero-machine .rocket-body > path:not(.ink){stroke-width:1.2}
 .hero-machine #rh-web .web-divider{stroke-width:1.8;stroke-linecap:butt}
 @media(prefers-reduced-motion:reduce){.hero-machine .arrival-highlights{display:none}}
+.hero-machine #rh-scene .star-halo{opacity:1}
+#rh-scene :is(#pulse,#scan,#pixels,#wave){filter:drop-shadow(0 0 3px #24eef6)}
+#rh-scene #rings{filter:drop-shadow(0 0 3px #9065ff88)}
+#rh-scene .part{transition:none!important}
+#rh-scene .part *{animation:none!important}
+#rh-scene .rocket-flame{animation:none;transition:none;opacity:1}
+@media(max-width:600px){
+  #rh-scene .spark { display:none; }
+}
+
+.hero-machine { position:relative; }
+/* Place the native button over the rocket in each SVG viewBox. */
+.hero-machine .rocket-trigger {
+  position:absolute; left:11.8%; top:72.57%; transform:translate(-50%, -50%);
+  width:6%; height:17%; min-width:44px; min-height:44px;
+  cursor:pointer; border-radius:40%; background:transparent;
+}
+/* Keep the hint independent of the SVG flight path and the stationary hit target. */
+.hero-machine:has(.rocket-trigger:is(:hover, :focus-visible)) #rh-rocket:not(.flying) {
+  filter:drop-shadow(0 0 5px #9471ef);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #rh-rocket:not(.flying) .rocket-body { animation:rocket-nudge 6s ease-in-out infinite; }
+  #rh-rocket:not(.flying) .rocket-window { animation:rocket-glint 6s ease-in-out infinite; }
+  #rh-rocket { transition:translate .24s ease-out; }
+  .hero-machine:has(.rocket-trigger:focus-visible) #rh-rocket:not(.flying) { translate:0 -6px; }
+  @media (hover:hover) {
+    .hero-machine:has(.rocket-trigger:hover) #rh-rocket:not(.flying) { translate:0 -6px; }
+  }
+  @keyframes rocket-nudge {
+    0%, 41%, 54%, 100% { transform:translate(0,0); }
+    45% { transform:translate(-1px,-1.8px); }
+    49% { transform:translate(1px,-1px); }
+  }
+  @keyframes rocket-glint {
+    0%, 39%, 57%, 100% { fill:#b7f1ee; filter:none; }
+    47% { fill:white; filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 6px #00efff); }
+  }
+}
+@media(max-width:600px) {
+  .hero-machine .rocket-trigger { left:19.39%; top:48.625%; width:9%; height:11.5%; }
+}
+.hero-machine.is-paused #rh-scene *:not(.rocket-body, .rocket-window),
+.hero-machine.offscreen #rh-scene * { animation-play-state:paused!important; }
 </style>
 <script is:inline>
 const root = document.querySelector('.hero-machine');
 if (root) {
+  const scene = root.querySelector('#rh-scene'),
+    route = root.querySelector('#rh-particle-route'),
+    container = root.querySelector('#rh-stars'),
+    inside = root.querySelector('#rh-contained-stars'),
+    inputGroup = root.querySelector('.input-ideas'),
+    parts = [...root.querySelectorAll('#rh-web .part')],
+    reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const ns = 'http://www.w3.org/2000/svg',
+    length = route.getTotalLength(),
+    pathSamples = Array.from({ length: 701 }, (_, i) => route.getPointAtLength((i / 700) * length));
+  const STAR_TRAVEL = 7.4,
+    DOC_TRAVEL = 2.45,
+    DOC_STAGGER = 0.95,
+    targets = [
+      { x: 642, y: 177 },
+      { x: 775, y: 230 },
+      { x: 700, y: 310 },
+      { x: 852, y: 307 },
+      { x: 839, y: 350 },
+    ],
+    arrivals = Array.from({ length: 5 }, (_, g) => 0.35 + g * 3 * 0.55 + STAR_TRAVEL),
+    endTime = 0.35 + 14 * 0.55 + STAR_TRAVEL + 1.4 + 0.7;
+  let frame = 0,
+    particles = [],
+    elapsed = 0,
+    lastTime = 0,
+    inView = false,
+    started = false;
+  const clamp = (x) => Math.max(0, Math.min(1, x)),
+    ease = (x) => 1 - Math.pow(1 - x, 3);
+  function makeParticle(i) {
+    const group = Math.floor(i / 3),
+      lane = i % 3,
+      node = document.createElementNS(ns, 'g'),
+      shape = document.createElementNS(ns, 'use');
+    node.classList.add('star-particle');
+    shape.setAttribute('href', '#rh-star');
+    const halo = document.createElementNS(ns, 'circle');
+    halo.classList.add('star-halo');
+    halo.setAttribute('r', '22');
+    halo.setAttribute('fill', 'url(#rh-polish-halo)');
+    node.append(halo, shape);
+    node.style.opacity = 0;
+    inside.append(node);
+    return { node, group, lane, delay: 0.35 + i * 0.55, size: 0.8 + lane * 0.04, rotates: i % 2 === 1 };
+  }
+  const inputFan = [
+    { x: 42, y: 28, angle: -14 },
+    { x: 88, y: 7, angle: 5 },
+    { x: 138, y: 30, angle: 14 },
+    { x: 151, y: 44, angle: 9 },
+  ];
+  const inputIdeas = [...inputGroup.querySelectorAll('.input-idea')].map((node, i) => ({
+    node,
+    ...inputFan[i],
+    delay: i * DOC_STAGGER,
+  }));
+  function drawInputs(t, staticView = false) {
+    for (const [i, item] of inputIdeas.entries()) {
+      const age = t - item.delay;
+      if (staticView || age < 0) {
+        item.node.style.opacity = '1';
+        item.node.setAttribute(
+          'transform',
+          'translate(' + item.x + ' ' + item.y + ') rotate(' + item.angle + ') scale(1.35)',
+        );
+        continue;
+      }
+      const u = clamp(age / DOC_TRAVEL),
+        v = Math.pow(u, 1.12),
+        q = 1 - v,
+        endX = 90 + (i % 2 === 0 ? -4 : 4),
+        align = clamp(v / 0.62),
+        x = item.x + (endX - item.x) * align * align * (3 - 2 * align),
+        cy = Math.min(item.y + 12, 39),
+        y = q * q * q * item.y + 3 * q * q * v * cy + 3 * q * v * v * 38 + v * v * v * 98,
+        scale = 1.35 - 0.43 * v,
+        angle = item.angle * (1 - 0.65 * v) + Math.sin(Math.PI * v) * 5 * (i % 2 === 0 ? 1 : -1);
+      item.node.style.opacity = u >= 1 ? '0' : '1';
+      item.node.setAttribute(
+        'transform',
+        'translate(' +
+          x.toFixed(2) +
+          ' ' +
+          y.toFixed(2) +
+          ') rotate(' +
+          angle.toFixed(1) +
+          ') scale(' +
+          scale.toFixed(3) +
+          ')',
+      );
+    }
+  }
+  const umbrellas = [...root.querySelectorAll('.umbrella')].map((node) => ({
+    phase: Number(node.dataset.phase),
+    canopy: node.querySelector('.canopy'),
+    ribs: node.querySelector('.ribs'),
+  }));
+  function drawUmbrellas(t, settled = false) {
+    for (const umbrella of umbrellas) {
+      const phase = umbrella.phase,
+        end = endTime;
+      let open = settled ? 1 : 0.5 - 0.5 * Math.cos(((t + phase) * Math.PI * 2) / 6.4);
+      if (t > end - 2) {
+        const blend = ease(clamp((t - (end - 2)) / 2));
+        open += (1 - open) * blend;
+      }
+      const w = 5 + 30 * open,
+        y = 20 * (1 - open),
+        inner = w / 3,
+        peak = -32;
+      const half = w / 2,
+        dip = y - 10 * open,
+        quarter = w / 4;
+      umbrella.canopy.setAttribute(
+        'd',
+        `M${-w} ${y} Q${-w * 0.65} ${peak} 0 ${peak} Q${w * 0.65} ${peak} ${w} ${y} Q${w * 0.75} ${dip} ${half} ${y} Q${quarter} ${dip} 0 ${y} Q${-quarter} ${dip} ${-half} ${y} Q${-w * 0.75} ${dip} ${-w} ${y}Z`,
+      );
+      umbrella.ribs.setAttribute(
+        'd',
+        `M0 ${peak} Q${-w * 0.44} ${peak + (y - peak) * 0.36} ${-half} ${y} Q${-quarter} ${dip} 0 ${y} Q${quarter} ${dip} ${half} ${y} Q${w * 0.44} ${peak + (y - peak) * 0.36} 0 ${peak}Z`,
+      );
+    }
+  }
+  const gauge = root.querySelector('.gauge-pointer'),
+    antennaMotion = root.querySelector('#rh-antenna-motion'),
+    microNeedles = [...root.querySelectorAll('.micro-needle')].map((node) => ({
+      node,
+      rate: Number(node.dataset.rate),
+    })),
+    outletEcho = root.querySelector('.outlet-echo'),
+    arrivalEchoes = [...root.querySelectorAll('.arrival-echo')],
+    arrivalHighlights = [...root.querySelectorAll('.arrival-highlight')];
+  function echo(node, age, duration, strength) {
+    const u = clamp(age / duration),
+      visible = age >= 0 && age < duration;
+    node.style.opacity = visible ? String(strength * Math.sin(Math.PI * u)) : 0;
+    node.style.transform = `scale(${0.6 + u * 0.9})`;
+  }
+  function drawEchoes(t) {
+    let latest = -10;
+    for (const particle of particles) {
+      const age = t - particle.delay - STAR_TRAVEL;
+      if (age >= 0) latest = age;
+    }
+    echo(outletEcho, latest, 0.5, 0.42);
+    arrivalEchoes.forEach((node, i) => echo(node, t - arrivals[i] - 0.85, 0.7, 0.36));
+    arrivalHighlights.forEach((node, i) => {
+      const age = t - (0.35 + i * 3 * 0.55 + STAR_TRAVEL + 1.4),
+        u = clamp(age / 0.75);
+      node.style.opacity = age >= 0 && age < 0.75 ? String(0.45 * Math.sin(Math.PI * u)) : '0';
+    });
+  }
+  const wheels = [...root.querySelectorAll('.working')].map((node) => ({
+    node,
+    duration: node.classList.contains('gear-main')
+      ? 12
+      : node.classList.contains('gear-small')
+        ? 9
+        : node.classList.contains('gear-tiny')
+          ? 7
+          : 10,
+    direction: node.classList.contains('reverse') ? -1 : 1,
+    phase: Number(node.dataset.phase || 0),
+  }));
+  wheels.forEach((w) => (w.node.style.animation = 'none'));
+  function drawWheels(t) {
+    const ramp = 1.2,
+      duration = 2.4,
+      brake = endTime - duration,
+      u = clamp((t - brake) / duration);
+    const clock =
+      t < ramp
+        ? (t * t) / (2 * ramp)
+        : Math.min(t, brake) - ramp / 2 + duration * (u - u * u + (u * u * u) / 3);
+    wheels.forEach((w) =>
+      w.node.setAttribute('transform', `rotate(${w.phase + (w.direction * 360 * clock) / w.duration})`),
+    );
+    microNeedles.forEach(({ node, rate }) =>
+      node.setAttribute('transform', `rotate(${(clock * rate) % 360})`),
+    );
+    antennaMotion.setAttribute(
+      'transform',
+      `rotate(${2 * Math.sin((clock * Math.PI * 2) / 3.2) * (1 - ease(clamp((t - (endTime - 1.8)) / 1.8)))} 282 419)`,
+    );
+  }
+  function drawGauge(t) {
+    const angle = -3 + 15 * Math.sin((t * Math.PI) / 5),
+      settle = ease(clamp((t - (endTime - 1.8)) / 1.8));
+    gauge.setAttribute('transform', `rotate(${angle + (-8 - angle) * settle})`);
+  }
+  const $ = (id) => root.querySelector('#' + id);
+  function add(parent, tag, attrs) {
+    const node = document.createElementNS(ns, tag);
+    for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, val);
+    parent.append(node);
+    return node;
+  }
+  const compact = matchMedia('(max-width: 600px)');
+  function resize() {
+    scene.setAttribute('viewBox', compact.matches ? '-10 -6 660 800' : '0 -6 1000 536');
+    // On phones the output sits below the machine, with the shadow just under the browser.
+    $('rh-web').setAttribute('transform', compact.matches ? 'translate(-465 373)' : 'translate(0 0)');
+    root
+      .querySelector('.web-shadow')
+      .setAttribute('transform', compact.matches ? 'translate(-465 315)' : 'translate(0 0)');
+  }
+  resize();
+  compact.addEventListener('change', () => {
+    resize();
+    if (started && elapsed < endTime) render(elapsed);
+  });
+  // Orbiting lights around the vertical pipe.
+  const bands = [-15, 0, 15].map((dy, i) => {
+    const group = add($('rings'), 'g', { transform: 'translate(0 ' + dy + ')' });
+    add(group, 'path', { d: 'M-19 -5 A34 8 0 1 0 19 -5', stroke: i === 1 ? '#977aff' : '#19c4d5' });
+    add(group, 'path', { d: 'M-33 2 Q-25 9 10 8', stroke: 'white', 'stroke-width': 1 });
+    return add(group, 'circle', {
+      r: 3,
+      fill: i === 1 ? '#bc8aff' : '#0fe0ea',
+      stroke: 'white',
+      'stroke-width': 1,
+    });
+  });
+  const packetColors = ['#21cadd', '#ab73ff', '#47efd9', '#7451dd'];
+  // Each star leaves a short light trail and releases eight pixels at the outlet.
+  function createPackets() {
+    particles = Array.from({ length: 15 }, (_, i) => {
+      const p = makeParticle(i);
+      p.trail = add($('pulse'), 'path', {
+        fill: 'none',
+        stroke: i % 2 ? '#99ffff' : '#cab3ff',
+        'stroke-linecap': 'round',
+        'stroke-width': 5,
+      });
+      p.bits = Array.from({ length: 8 }, (_, j) =>
+        add($('pixels'), 'rect', { width: 5, height: 5, rx: 1, fill: packetColors[(i + j) % 4] }),
+      );
+      return p;
+    });
+  }
+  function at(u) {
+    return pathSamples[Math.round(clamp(u) * 700)];
+  }
+  function position(node, x, y) {
+    node.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+  }
+  function render(t) {
+    const end = t >= endTime;
+    scene.classList.toggle('finished', end);
+    scene.classList.toggle('active', !end);
+    drawWheels(t);
+    drawInputs(t);
+    drawUmbrellas(t, end);
+    drawGauge(t);
+    const points = Array.from({ length: 81 }, (_, i) => {
+      const a = i * 0.19 - t * 4;
+      return 20 + Math.sin(a) * 8 * Math.pow(Math.sin(a * 0.51), 2) + Math.sin(a * 2.7) * 3;
+    });
+    $('wave').setAttribute('d', points.map((y, i) => (i ? 'L' : 'M') + (5 + i) + ' ' + y).join(''));
+    const k = Math.floor(t * 40) % 81;
+    position($('scan'), 5 + k, points[k]);
+    bands.forEach((point, i) => {
+      const a = t * 3 + i * 1.95;
+      position(point, Math.cos(a) * 34, Math.sin(a) * 8);
+      point.style.opacity = Math.sin(a) < 0 ? 0.2 : 1;
+    });
 
-const scene=root.querySelector('#rh-scene'),route=root.querySelector('#rh-particle-route'),container=root.querySelector('#rh-stars'),inside=root.querySelector('#rh-contained-stars'),inputGroup=root.querySelector('.input-ideas'),parts=[...root.querySelectorAll('#rh-web .part')],reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const ns='http://www.w3.org/2000/svg',length=route.getTotalLength(),pathSamples=reduced.matches?[]:Array.from({length:701},(_,i)=>route.getPointAtLength(i/700*length));
-const STAR_TRAVEL=7.4,DOC_TRAVEL=2.45,DOC_STAGGER=.95,targets=[{x:642,y:177},{x:775,y:230},{x:700,y:310},{x:852,y:307},{x:839,y:350}],arrivals=Array.from({length:5},(_,g)=>.35+(g===1?0:g)*3*.55+STAR_TRAVEL),endTime=.35+14*.55+STAR_TRAVEL+1.4+.7;let frame=0,particles=[],elapsed=0,lastTime=0,inView=false,started=false,observer;
-const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-x,3);
-function makeParticle(i){const group=Math.floor(i/3),lane=i%3,node=document.createElementNS(ns,'g'),shape=document.createElementNS(ns,'use');node.classList.add('star-particle');shape.setAttribute('href','#rh-star');const halo=document.createElementNS(ns,'circle');halo.classList.add('star-halo');halo.setAttribute('r','22');halo.setAttribute('fill','url(#rh-polish-halo)');node.append(halo,shape);node.style.opacity=0;inside.append(node);return{node,group,lane,delay:.35+i*.55,size:.8+lane*.04,rotates:i%2===1};}
-const inputFan=[{x:42,y:28,angle:-14},{x:88,y:7,angle:5},{x:138,y:30,angle:14},{x:151,y:44,angle:9}];
-const inputIdeas=[...inputGroup.querySelectorAll('.input-idea')].map((node,i)=>({node,...inputFan[i],delay:i*DOC_STAGGER}));
-function drawInputs(t,staticView=false){for(const [i,item] of inputIdeas.entries()){const age=t-item.delay;if(staticView||age<0){item.node.style.opacity='1';item.node.setAttribute('transform','translate('+item.x+' '+item.y+') rotate('+item.angle+') scale(1.35)');continue}const u=clamp(age/DOC_TRAVEL),v=Math.pow(u,1.12),q=1-v,endX=90+(i%2===0?-4:4),align=clamp(v/.62),x=item.x+(endX-item.x)*align*align*(3-2*align),
-cy=Math.min(item.y+12,39),y=q*q*q*item.y+3*q*q*v*cy+3*q*v*v*38+v*v*v*98,scale=1.35-.43*v,angle=item.angle*(1-.65*v)+Math.sin(Math.PI*v)*5*(i%2===0?1:-1);item.node.style.opacity=u>=1?'0':'1';item.node.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+angle.toFixed(1)+') scale('+scale.toFixed(3)+')');}}
-const umbrellas=[...root.querySelectorAll('.umbrella')].map(node=>({phase:Number(node.dataset.phase),canopy:node.querySelector('.canopy'),ribs:node.querySelector('.ribs')}));
-function drawUmbrellas(t,settled=false){for(const umbrella of umbrellas){const phase=umbrella.phase,end=endTime;let open=settled?1:(.5-.5*Math.cos((t+phase)*Math.PI*2/6.4));if(t>end-2){const blend=ease(clamp((t-(end-2))/2));open+= (1-open)*blend;}const w=5+30*open,y=20*(1-open),inner=w/3,peak=-32;
-const half=w/2,dip=y-10*open,quarter=w/4;umbrella.canopy.setAttribute('d',`M${-w} ${y} Q${-w*.65} ${peak} 0 ${peak} Q${w*.65} ${peak} ${w} ${y} Q${w*.75} ${dip} ${half} ${y} Q${quarter} ${dip} 0 ${y} Q${-quarter} ${dip} ${-half} ${y} Q${-w*.75} ${dip} ${-w} ${y}Z`);
-umbrella.ribs.setAttribute('d',`M0 ${peak} Q${-w*.44} ${peak+(y-peak)*.36} ${-half} ${y} Q${-quarter} ${dip} 0 ${y} Q${quarter} ${dip} ${half} ${y} Q${w*.44} ${peak+(y-peak)*.36} 0 ${peak}Z`);}}
-const outline=root.querySelector('.web-outline'),gauge=root.querySelector('.gauge-pointer'),antennaMotion=root.querySelector('#rh-antenna-motion'),microNeedles=[...root.querySelectorAll('.micro-needle')].map(node=>({node,rate:Number(node.dataset.rate)})),outletEcho=root.querySelector('.outlet-echo'),arrivalEchoes=[...root.querySelectorAll('.arrival-echo')],arrivalHighlights=[...root.querySelectorAll('.arrival-highlight')];
-function echo(node,age,duration,strength){const u=clamp(age/duration),visible=age>=0&&age<duration;node.style.opacity=visible?String(strength*Math.sin(Math.PI*u)):0;node.style.transform=`scale(${.6+u*.9})`;}
-function drawEchoes(t){let latest=-10;for(const particle of particles){const age=t-particle.delay-STAR_TRAVEL;if(age>=0)latest=age;}echo(outletEcho,latest,.5,.42);arrivalEchoes.forEach((node,i)=>echo(node,t-arrivals[i]-.85,.7,.36));arrivalHighlights.forEach((node,i)=>{const age=t-(.35+i*3*.55+STAR_TRAVEL+1.4),u=clamp(age/.75);node.style.opacity=age>=0&&age<.75?String(.45*Math.sin(Math.PI*u)):'0';});}
-const wheels=[...root.querySelectorAll('.working')].map(node=>({node,duration:node.classList.contains('gear-main')?12:node.classList.contains('gear-small')?9:node.classList.contains('gear-tiny')?7:10,direction:node.classList.contains('reverse')?-1:1,phase:Number(node.dataset.phase||0)}));
-wheels.forEach(w=>w.node.style.animation='none');
-const decorations=[...root.querySelectorAll('.wobble,.lamp,.needle,.ecg-trace,.tech-light,.rocket-flame,.gauge-pointer,.spark,.web-sheen,.web-ink')];
-function pauseMotion(){cancelAnimationFrame(frame);frame=0;lastTime=0;decorations.forEach(node=>node.style.animationPlayState='paused');}
-function resumeMotion(){if(document.hidden||!inView||!scene.classList.contains('active'))return;decorations.forEach(node=>node.style.animationPlayState='running');if(!frame){lastTime=0;frame=requestAnimationFrame(tick);}}
-function drawWheels(t){const ramp=1.2,duration=2.4,brake=endTime-duration,u=clamp((t-brake)/duration);
-const clock=t<ramp?t*t/(2*ramp):Math.min(t,brake)-ramp/2+duration*(u-u*u+u*u*u/3);wheels.forEach(w=>w.node.setAttribute('transform',`rotate(${w.phase+w.direction*360*clock/w.duration})`));microNeedles.forEach(({node,rate})=>node.setAttribute('transform',`rotate(${(clock*rate)%360})`));antennaMotion.setAttribute('transform',`rotate(${2*Math.sin(clock*Math.PI*2/3.2)*(1-ease(clamp((t-(endTime-1.8))/1.8)))} 282 419)`);}
-function drawGauge(t){const angle=-3+15*Math.sin(t*Math.PI/5),settle=ease(clamp((t-(endTime-1.8))/1.8));gauge.setAttribute("transform",`rotate(${angle+(-8-angle)*settle})`);}
-function start(){started=true;scene.classList.remove('prepared');root.classList.remove('input-ready');cancelAnimationFrame(frame);arrivalHighlights.forEach(node=>node.style.opacity='0');outletEcho.style.opacity=0;arrivalEchoes.forEach(node=>node.style.opacity=0);elapsed=0;lastTime=0;outline.style.strokeDashoffset="0";drawWheels(0);container.replaceChildren();inside.replaceChildren();parts.forEach(p=>p.classList.remove('show'));scene.classList.remove('finished');scene.classList.add('active');if(reduced.matches){finish();return}root.classList.add('input-ready');drawInputs(0,true);particles=Array.from({length:15},(_,i)=>makeParticle(i));frame=0;resumeMotion();}
-function tick(now){frame=0;if(document.hidden||!inView){pauseMotion();return}if(!lastTime)lastTime=now;if(!document.hidden)elapsed+=Math.min((now-lastTime)/1000,.06);lastTime=now;const t=elapsed;drawInputs(t);drawWheels(t);drawEchoes(t);drawUmbrellas(t);drawGauge(t);
-for(const particle of particles){if(particle.retired)continue;const {node,group,lane,delay,size,rotates}=particle;const age=t-delay;if(age<0){node.style.opacity=0;continue}let x,y,opacity=1,scale=size;const travel=STAR_TRAVEL;if(age>=travel+1.4){node.remove();particle.retired=true;continue}
-if(age<travel){const position=clamp(age/travel)*700,index=Math.floor(position),blend=position-index,a=pathSamples[index],b=pathSamples[Math.min(index+1,700)];x=a.x+(b.x-a.x)*blend;y=a.y+(b.y-a.y)*blend;opacity=clamp(age/.2);}
-else{if(node.parentNode!==container)container.append(node);const release=delay+travel,arrival=release+1.4,u=clamp((t-release)/(arrival-release)),v=ease(u),target=targets[group],spread=Math.sin(Math.PI*u),angle=lane/3*Math.PI*2;
-x=608+(target.x-608)*v+Math.cos(angle)*spread*14;y=240+(target.y-240)*v+Math.sin(angle)*spread*20-24*Math.sin(Math.PI*u);scale=size*(1+.08*spread)*(1-.7*Math.pow(u,5));opacity=1-Math.pow(u,8);}
-node.style.opacity=opacity;node.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(rotates?age*28:0).toFixed(1)}) scale(${scale.toFixed(3)})`);}
-parts.forEach((part,i)=>{if(t>=arrivals[i])part.classList.add('show')});if(t<endTime)frame=requestAnimationFrame(tick);else finish();}
-function finish(){started=true;observer?.disconnect();cancelAnimationFrame(frame);frame=0;scene.classList.remove('prepared');root.classList.remove('input-ready');drawInputs(endTime);cancelAnimationFrame(frame);arrivalHighlights.forEach(node=>node.style.opacity='0');outletEcho.style.opacity=0;arrivalEchoes.forEach(node=>node.style.opacity=0);outline.style.strokeDashoffset="0";if(!reduced.matches)drawWheels(endTime);antennaMotion.setAttribute('transform','rotate(0 282 419)');drawUmbrellas(0,true);gauge.setAttribute("transform","rotate(-8)");container.replaceChildren();inside.replaceChildren();parts.forEach(p=>p.classList.add('show'));scene.classList.remove('active');scene.classList.add('finished');}
-reduced.addEventListener('change',()=>{if(reduced.matches)finish();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseMotion();else resumeMotion();});
-if(reduced.matches||typeof IntersectionObserver==='undefined')finish();else{root.classList.add('input-ready');drawInputs(0,true);drawUmbrellas(0);scene.classList.add('prepared');observer=new IntersectionObserver(entries=>{const entry=entries[entries.length-1];inView=entry.isIntersecting&&entry.intersectionRatio>=.2;if(inView){if(!started)start();else resumeMotion();}else pauseMotion();},{threshold:[0,.2]});observer.observe(root);}
-root.dataset.heroReady='true';
-root.style.removeProperty('visibility');
+    for (const p of particles) {
+      const age = t - p.delay,
+        u = age / STAR_TRAVEL,
+        release = age - STAR_TRAVEL;
+      const on = u >= 0 && u < 1;
+      p.node.style.opacity = on ? clamp(age * 5) : 0;
+      p.trail.style.opacity = on ? 0.8 : 0;
+      if (on) {
+        const pos = u * 700,
+          index = Math.floor(pos),
+          blend = pos - index;
+        const from = pathSamples[index],
+          to = pathSamples[index + 1];
+        const x = from.x + (to.x - from.x) * blend,
+          y = from.y + (to.y - from.y) * blend;
+        p.node.setAttribute(
+          'transform',
+          'translate(' +
+            x +
+            ' ' +
+            y +
+            ') rotate(' +
+            (p.rotates ? age * 28 : 0) +
+            ') scale(' +
+            p.size +
+            ')',
+        );
+        p.trail.setAttribute(
+          'd',
+          Array.from({ length: 15 }, (_, i) => {
+            const q = at(u - i * 0.0021);
+            return (i ? 'L' : 'M') + q.x + ' ' + q.y;
+          }).join(''),
+        );
+      }
 
-
+      const active = release >= 0 && release < 1.38;
+      if (active !== p.visible) {
+        p.visible = active;
+        p.bits.forEach((b) => (b.style.display = active ? '' : 'none'));
+      }
+      if (!active) continue;
+      const dest = targets[p.group];
+      p.bits.forEach((bit, j) => {
+        const v = clamp((release - j * 0.035) / 1.12),
+          a = (Math.PI * j) / 4 + p.lane;
+        const spread = Math.sin(v * Math.PI),
+          delta = compact.matches ? 1 : 0;
+        const x =
+          608 + (dest.x - 465 * delta - 608) * v + Math.cos(a) * spread * 24 + delta * 90 * spread;
+        const y =
+          240 + (dest.y + 373 * delta - 240) * v + Math.sin(a) * spread * 24 - (1 - delta) * 32 * spread;
+        position(bit, x, y);
+        bit.style.opacity = clamp(10 * v) * clamp((1 - v) * 8);
+      });
+    }
+    drawEchoes(t);
+    parts.forEach((part, i) => {
+      const u = clamp((t - arrivals[i] - (i === 0 ? 0 : 0.72)) / 0.68);
+      part.classList.toggle('show', u > 0);
+      part.style.opacity = i === 0 ? 0.34 + 0.66 * u : u;
+    });
+  }
+  let playing = !reduced.matches,
+    flight = -1;
+  const rocket = $('rh-rocket');
+  function launch() {
+    if (flight >= 0) return;
+    rocket.classList.add('flying');
+    flight = 0;
+    lastTime = 0;
+    wake();
+  }
+  // Disconnect, clear the elbow of the pipe, then return to the same socket.
+  function fly(t) {
+    const u = clamp(t / 3.3),
+      h = Math.sin(Math.PI * u) ** 2;
+    const x = 118 - 88 * (1 - (1 - h) ** 5),
+      y = 383 - 202 * h;
+    rocket.setAttribute(
+      'transform',
+      'translate(' + x + ' ' + y + ') rotate(' + -23 * Math.sin(2 * Math.PI * u) * (1 - h) ** 2 + ')',
+    );
+    $('dock').style.opacity = clamp(1 - 10 * h);
+    rocket.querySelectorAll('.rocket-flame').forEach((el) => {
+      el.style.opacity = 1;
+      el.style.transform = 'scale(1,' + (1 + 0.23 * Math.sin(t * 35)) + ')';
+    });
+    if (u === 1) {
+      flight = -1;
+      rocket.classList.remove('flying');
+    }
+  }
+  const trigger = root.querySelector('.rocket-trigger');
+  trigger.onclick = launch;
+  trigger.hidden = false;
+  function syncMotion() {
+    root.classList.toggle('is-paused', !playing);
+    root.classList.toggle('offscreen', !inView || document.hidden);
+  }
+  function clearPackets() {
+    container.replaceChildren();
+    inside.replaceChildren();
+    $('pulse').replaceChildren();
+    $('pixels').replaceChildren();
+    particles = [];
+  }
+  function finish() {
+    started = true;
+    playing = false;
+    elapsed = endTime;
+    scene.classList.remove('prepared');
+    root.classList.remove('input-ready');
+    clearPackets();
+    render(elapsed);
+    syncMotion();
+  }
+  function start() {
+    started = true;
+    elapsed = 0;
+    lastTime = 0;
+    playing = true;
+    scene.classList.remove('prepared');
+    root.classList.add('input-ready');
+    clearPackets();
+    createPackets();
+    render(0);
+    syncMotion();
+    wake();
+  }
+  function wake() {
+    if (!frame && inView && !document.hidden && (playing || flight >= 0))
+      frame = requestAnimationFrame(tick);
+  }
+  function tick(now) {
+    frame = 0;
+    if (!inView || document.hidden) return;
+    const dt = lastTime ? Math.min(0.06, (now - lastTime) / 1000) : 0;
+    lastTime = now;
+    if (playing) {
+      elapsed += dt;
+      if (elapsed >= endTime) finish();
+      else render(elapsed);
+    }
+    if (flight >= 0) {
+      flight += dt;
+      fly(flight);
+    }
+    wake();
+  }
+  function sync() {
+    lastTime = 0;
+    if (!inView || document.hidden) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    } else if (!started) start();
+    else wake();
+    syncMotion();
+  }
+  document.addEventListener('visibilitychange', sync);
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) {
+      fly(3.3);
+      finish();
+    }
+  });
+  if (reduced.matches) finish();
+  else {
+    root.classList.add('input-ready');
+    drawInputs(0, true);
+    drawUmbrellas(0);
+    scene.classList.add('prepared');
+  }
+  if (typeof IntersectionObserver === 'undefined') {
+    inView = true;
+    sync();
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        inView = entry.isIntersecting && entry.intersectionRatio >= 0.2;
+        sync();
+      },
+      { threshold: [0, 0.2] },
+    );
+    observer.observe(root);
+  }
+  syncMotion();
+  root.dataset.heroReady = 'true';
+  root.style.removeProperty('visibility');
 }
 </script>
